@@ -58,11 +58,13 @@ namespace FPS
         [SerializeField] private float _slideJumpHeightMultiplier = 1.3f;
         [SerializeField] private float _slideJumpHorizontalBoost = 3f;
 
-        //[Header("Ground Detection")]
-        //[SerializeField] private LayerMask _groundLayers = default;
-        //[SerializeField] private float _groundProbeDistance = 0.3f;
-        //[SerializeField] private float _groundStickForce = 5f;
-        //[SerializeField] private float _groundProbeRadius = 0.9f;
+        [Header("Ground Detection")]
+        [SerializeField] private LayerMask _groundLayers = ~0;
+        [SerializeField, Min(0.01f)] private float _groundProbeDistance = 0.35f;
+        [SerializeField, Min(0f)] private float _groundStickForce = 5f;
+        [SerializeField, Range(0.5f, 1f)] private float _groundProbeRadius = 0.9f;
+
+        private Vector3 _groundNormal = Vector3.up;
 
         private CharacterController _controller;
 
@@ -155,7 +157,59 @@ namespace FPS
 
         private void CheckGround()
         {
-            _isGrounded = _controller.isGrounded;
+            _groundNormal = Vector3.up;
+
+            bool canCheckGround = _verticalVelocity <= 0.1f && !_isDashing;
+
+            if (!canCheckGround)
+            {
+                _isGrounded = false;
+                UpdateCoyoteTime(Time.deltaTime);
+                return;
+            }
+
+            Bounds bounds = _controller.bounds;
+
+            float radius = Mathf.Max(
+                bounds.extents.x,
+                bounds.extents.z
+            );
+
+            float probeRadius = radius * _groundProbeRadius;
+
+            Vector3 probeOrigin = new Vector3(
+                bounds.center.x,
+                bounds.min.y + radius + _controller.skinWidth,
+                bounds.center.z
+            );
+
+            float probeDistance = _groundProbeDistance + _controller.skinWidth;
+
+            bool groundDetected = Physics.SphereCast(
+                probeOrigin,
+                probeRadius,
+                Vector3.down,
+                out RaycastHit hit,
+                probeDistance,
+                _groundLayers,
+                QueryTriggerInteraction.Ignore
+            );
+
+            if (groundDetected)
+            {
+                float slopeAngle = Vector3.Angle(hit.normal, Vector3.up);
+
+                _isGrounded = slopeAngle <= _controller.slopeLimit;
+
+                if (_isGrounded)
+                {
+                    _groundNormal = hit.normal;
+                }
+            }
+            else
+            {
+                _isGrounded = _controller.isGrounded;
+            }
 
             if (_isGrounded)
             {
@@ -163,9 +217,9 @@ namespace FPS
                 _jumpsRemaining = _maxJumps;
                 _hasJumpedSinceGround = false;
 
-                if (_verticalVelocity < 0f)
+                if (_verticalVelocity <= 0f)
                 {
-                    _verticalVelocity = -2f;
+                    _verticalVelocity = -_groundStickForce;
                 }
             }
             else
@@ -173,58 +227,6 @@ namespace FPS
                 UpdateCoyoteTime(Time.deltaTime);
             }
         }
-
-        //private void CheckGround()
-        //{
-        //    bool canCheckGround = _verticalVelocity <= 0.1f;
-
-        //    bool groundDetected = false;
-
-        //    if (canCheckGround)
-        //    {
-        //        float radius = _controller.radius *
-        //                       Mathf.Max(transform.lossyScale.x, transform.lossyScale.z);
-
-        //        float probeRadius = radius * _groundProbeRadius;
-
-        //        Vector3 capsuleBottom = transform.TransformPoint(
-        //            _controller.center - Vector3.up * (_controller.height * 0.5f)
-        //        );
-
-        //        Vector3 probeOrigin = capsuleBottom + transform.up * radius;
-
-        //        float probeDistance = radius + _groundProbeDistance;
-
-        //        if (Physics.SphereCast(
-        //            probeOrigin,
-        //            probeRadius,
-        //            -transform.up,
-        //            out RaycastHit hit,
-        //            probeDistance,
-        //            _groundLayers,
-        //            QueryTriggerInteraction.Ignore))
-        //        {
-        //            float slopeAngle = Vector3.Angle(hit.normal, transform.up);
-
-        //            groundDetected = slopeAngle <= _controller.slopeLimit;
-        //        }
-        //    }
-
-        //    _isGrounded = canCheckGround &&
-        //                  (_controller.isGrounded || groundDetected);
-
-        //    if (_isGrounded)
-        //    {
-        //        _coyoteTimeCounter = _coyoteTime;
-
-        //        _jumpsRemaining = _maxJumps;
-        //        _hasJumpedSinceGround = false;
-        //    }
-        //    else
-        //    {
-        //        UpdateCoyoteTime(Time.deltaTime);
-        //    }
-        //}
 
         private void CalculateMovement()
         {
@@ -313,25 +315,11 @@ namespace FPS
 
         private void UpdateVerticalVelocity(float deltaTime)
         {
-            //if (!_isGrounded)
-            //{
-            //    Debug.Log($"fodase");
-            //}
-
-            if (_isGrounded && _verticalVelocity <= 0f /*&& _groundAngle > 0*/)
+            if (_isGrounded && _verticalVelocity <= 0f)
             {
-                //_verticalVelocity = -_groundStickForce;
-                //_isOnRamp = true;
-                //Debug.Log($"stick");
+                _verticalVelocity = -_groundStickForce;
                 return;
             }
-
-            //if (_isOnRamp && _groundAngle <= 10)
-            //{
-            //    _isOnRamp = false;
-            //    _verticalVelocity = -2f;
-            //    Debug.Log($"unstick");
-            //}
 
             float gravityMultiplier = 1f;
 
@@ -346,20 +334,6 @@ namespace FPS
 
             _verticalVelocity -= _gravity * gravityMultiplier * deltaTime;
         }
-
-        //bool _isOnRamp = false;
-        //public float _groundAngle;
-        //Vector3 groundNormal = Vector3.up;
-
-        //void OnControllerColliderHit(ControllerColliderHit hit)
-        //{
-        //    // Ignore walls and ceilings, only care about surfaces facing up
-        //    if (hit.normal.y > 0.1f)
-        //    {
-        //        groundNormal = hit.normal;
-        //        _groundAngle = Vector3.Angle(hit.normal, Vector3.up);
-        //    }
-        //}
 
         #endregion
 
@@ -421,10 +395,23 @@ namespace FPS
             {
                 UpdateVerticalVelocity(deltaTime);
             }
+            else if (_isGrounded && _verticalVelocity <= 0f)
+            {
+                _verticalVelocity = -_groundStickForce;
+            }
 
-            Vector3 velocity = _dashDirection * _dashSpeed;
+            Vector3 dashVelocity = _dashDirection * _dashSpeed;
 
-            velocity.y = _verticalVelocity;
+            if (_isGrounded && _verticalVelocity <= 0f)
+            {
+                dashVelocity = Vector3.ProjectOnPlane(
+                    dashVelocity,
+                    _groundNormal
+                ).normalized * _dashSpeed;
+            }
+
+            Vector3 velocity = dashVelocity +
+                               Vector3.up * _verticalVelocity;
 
             CollisionFlags collisionFlags = _controller.Move(
                 velocity * deltaTime
@@ -811,7 +798,23 @@ namespace FPS
 
         private void ApplyMovement(float deltaTime)
         {
-            Vector3 velocity = _horizontalVelocity +
+            Vector3 horizontalVelocity = _horizontalVelocity;
+
+            if (_isGrounded && _verticalVelocity <= 0f)
+            {
+                Vector3 slopeVelocity = Vector3.ProjectOnPlane(
+                    horizontalVelocity,
+                    _groundNormal
+                );
+
+                if (slopeVelocity.sqrMagnitude > 0.0001f)
+                {
+                    horizontalVelocity = slopeVelocity.normalized *
+                                         horizontalVelocity.magnitude;
+                }
+            }
+
+            Vector3 velocity = horizontalVelocity +
                                Vector3.up * _verticalVelocity;
 
             CollisionFlags collisionFlags = _controller.Move(
@@ -827,7 +830,7 @@ namespace FPS
             if ((collisionFlags & CollisionFlags.Below) != 0 &&
                 _verticalVelocity < 0f)
             {
-                _verticalVelocity = -2f;
+                _verticalVelocity = -_groundStickForce;
             }
 
             _isGrounded = _controller.isGrounded;
