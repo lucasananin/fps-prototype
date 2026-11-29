@@ -124,10 +124,10 @@ namespace FPS
             UpdateDashCooldown(deltaTime);
             UpdateSlideCooldown(deltaTime);
 
-            if (!_isDashing && !_isSliding)
-            {
-                HandleDashInput();
-            }
+            //if (!_isDashing && !_isSliding)
+            //{
+            //    HandleDashInput();
+            //}
 
             if (_isDashing)
             {

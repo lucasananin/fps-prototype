@@ -83,15 +83,16 @@ namespace FPS
             {
                 var _colliderHit = _explosionResults[i];
 
-                if (_colliderHit.TryGetComponent(out Health _healthBehaviour))
+                if (_colliderHit.TryGetComponent(out Health _health))
                 {
                     //if (!_stats.CanDamageSource && HasHitSource(_colliderHit.gameObject)) continue;
                     if (HasObstacleBetween(_point, _colliderHit.transform.position)) continue;
 
+                    var _instigator = _shootInfo.EntitySource.gameObject;
                     var _damage = _shootInfo.GetExplosiveDamage();
-                    //var _damageModel = new DamageModel(_shootModel.EntitySource, transform.position, _damage);
-                    var _damageInfo = new DamageInfo(_damage, gameObject, _shootInfo.EntitySource.gameObject, _colliderHit.ClosestPoint(_point), transform.forward);
-                    _healthBehaviour.TakeDamage(_damageInfo);
+                    var _hitDirection = (_colliderHit.transform.position - transform.position).normalized;
+                    var _damageInfo = new DamageInfo(_damage, gameObject, _instigator, _colliderHit.ClosestPoint(_point), _hitDirection);
+                    _health.TakeDamage(_damageInfo);
                 }
             }
 
