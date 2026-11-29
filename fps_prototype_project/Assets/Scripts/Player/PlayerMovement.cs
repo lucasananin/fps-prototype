@@ -335,6 +335,16 @@ namespace FPS
             _verticalVelocity -= _gravity * gravityMultiplier * deltaTime;
         }
 
+        public void Launch(float launchHeight)
+        {
+            _verticalVelocity = Mathf.Sqrt(2f * _gravity * launchHeight);
+            _isGrounded = false;
+            _hasJumpedSinceGround = true;
+
+            if (_jumpsRemaining > 0)
+                _jumpsRemaining--;
+        }
+
         #endregion
 
         #region Dash
