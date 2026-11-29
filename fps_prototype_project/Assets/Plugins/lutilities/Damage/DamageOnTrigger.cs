@@ -13,7 +13,7 @@ namespace lutilities.Damage
         [Header("Source")]
         [SerializeField] private GameObject _instigator;
 
-        private readonly HashSet<Health> _hitTargets = new();
+        private readonly HashSet<AbstractHealth> _hitTargets = new();
         private Collider _collider;
 
         private void Awake()
@@ -27,7 +27,7 @@ namespace lutilities.Damage
 
         private void OnTriggerEnter(Collider other)
         {
-            Health health = other.GetComponentInParent<Health>();
+            AbstractHealth health = other.GetComponentInParent<AbstractHealth>();
 
             if (health == null || !health.IsAlive()) return;
 

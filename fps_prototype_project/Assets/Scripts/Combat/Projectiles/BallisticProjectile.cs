@@ -64,7 +64,7 @@ namespace FPS
 
                 if (HasHitSource(_colliderHit.gameObject)) continue;
                 if (_collidersHit.Contains(_colliderHit)) continue;
-                if (_colliderHit.TryGetComponent(out Health _health) && !HasDamageableTag(_colliderHit.gameObject)) continue;
+                if (_colliderHit.TryGetComponent(out HealthPiece _health) && !HasDamageableTag(_colliderHit.gameObject)) continue;
 
                 if (HasChanceToToBounce() && _health == null /*&& HasBounceTag(_colliderHit.gameObject)*/)
                 {

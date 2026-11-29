@@ -25,7 +25,7 @@ namespace lutilities.Damage
 
         private void OnTriggerStay(Collider other)
         {
-            Health health = other.GetComponentInParent<Health>();
+            AbstractHealth health = other.GetComponentInParent<AbstractHealth>();
 
             if (health == null || !health.IsAlive())
                 return;
@@ -47,13 +47,13 @@ namespace lutilities.Damage
 
         private void OnTriggerExit(Collider other)
         {
-            Health health = other.GetComponentInParent<Health>();
+            AbstractHealth health = other.GetComponentInParent<AbstractHealth>();
 
             if (health != null)
                 _damageTimers.Remove(health);
         }
 
-        private void ApplyDamage(Health health, Collider other)
+        private void ApplyDamage(AbstractHealth health, Collider other)
         {
             DamageInfo damageInfo = new DamageInfo(
                 amount: _damagePerTick,
@@ -66,6 +66,6 @@ namespace lutilities.Damage
             health.TakeDamage(damageInfo);
         }
 
-        private readonly System.Collections.Generic.Dictionary<Health, float> _damageTimers = new();
+        private readonly System.Collections.Generic.Dictionary<AbstractHealth, float> _damageTimers = new();
     }
 }

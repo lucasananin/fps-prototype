@@ -85,7 +85,7 @@ namespace FPS
                 var _colliderHit = _explosionResults[i];
 
                 //if (!_stats.CanDamageSource && HasHitSource(_colliderHit.gameObject)) continue;
-                if (!_colliderHit.TryGetComponent(out Health _health)) continue;
+                if (!_colliderHit.TryGetComponent(out AbstractHealth _health)) continue;
 
                 float _damageMultiplier = 1f;
 
@@ -115,6 +115,16 @@ namespace FPS
             var _rayHitCount = Physics.RaycastNonAlloc(_origin, _vector.normalized, _obstacleResults, _vector.magnitude, _so.ObstacleLayerMask);
             bool _hitObstacle = _rayHitCount > 0;
             return _hitObstacle;
+        }
+
+        protected void TryDamage(HealthPiece _health, RaycastHit _raycastHit, float _hitDistance)
+        {
+            if (_health == null) return;
+
+            var _instigator = _shootInfo.EntitySource.gameObject;
+            var _damage = _shootInfo.GetDamage(_hitDistance);
+            var _damageInfo = new DamageInfo(_damage, gameObject, _instigator, _raycastHit.point, transform.forward);
+            _health.TakeDamage(_damageInfo);
         }
 
         //private void TryAutoRotate()
@@ -155,16 +165,6 @@ namespace FPS
         //        }
         //    }
         //}
-
-        protected void TryDamage(Health _health, RaycastHit _raycastHit, float _hitDistance)
-        {
-            if (_health == null) return;
-
-            var _instigator = _shootInfo.EntitySource.gameObject;
-            var _damage = _shootInfo.GetDamage(_hitDistance);
-            var _damageInfo = new DamageInfo(_damage, gameObject, _instigator, _raycastHit.point, transform.forward);
-            _health.TakeDamage(_damageInfo);
-        }
 
         public float GetExplosionRadius()
         {

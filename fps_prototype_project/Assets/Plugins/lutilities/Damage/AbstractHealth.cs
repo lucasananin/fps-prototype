@@ -4,7 +4,7 @@ using UnityEngine.Events;
 
 namespace lutilities.Damage
 {
-    public abstract class Health : MonoBehaviour
+    public abstract class AbstractHealth : MonoBehaviour
     {
         [Header("Health")]
         [SerializeField, Min(1f)] protected float _maxHealth = 100f;
@@ -20,10 +20,10 @@ namespace lutilities.Damage
         protected bool _isDead;
 
         // C# events (code subscriptions)
-        public event UnityAction<Health, DamageInfo> DamageTaken;
-        public event UnityAction<Health, float> Healed;
-        public event UnityAction<Health> Died;
-        public event UnityAction<Health, float, float> HealthChanged;
+        public event UnityAction<AbstractHealth, DamageInfo> DamageTaken;
+        public event UnityAction<AbstractHealth, float> Healed;
+        public event UnityAction<AbstractHealth> Died;
+        public event UnityAction<AbstractHealth, float, float> HealthChanged;
 
         // Read-only properties
         public float MaxHealth => _maxHealth;
