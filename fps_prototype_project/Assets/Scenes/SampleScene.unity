@@ -1722,7 +1722,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!136 &612923011
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -1798,7 +1798,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 612923010}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 49fca068fe163d9479ec991bb8b93bfe, type: 3}
   m_Name: 
@@ -2989,6 +2989,7 @@ GameObject:
   - component: {fileID: 787119909}
   - component: {fileID: 787119910}
   - component: {fileID: 787119911}
+  - component: {fileID: 787119912}
   m_Layer: 6
   m_Name: Player
   m_TagString: Player
@@ -3295,6 +3296,23 @@ MonoBehaviour:
     m_Bits: 1
   _probeDistance: 0.35
   _probeRadius: 0.9
+--- !u!114 &787119912
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 787119897}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 61f8ebc7bd14fea4c819a49d9aa8ab11, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FPS.PlayerSlideOffEnemies
+  _slideOffLayers:
+    serializedVersion: 2
+    m_Bits: 64
+  _slideSpeed: 6
+  _minSurfaceNormalY: 0.3
 --- !u!1 &787292430
 GameObject:
   m_ObjectHideFlags: 0
