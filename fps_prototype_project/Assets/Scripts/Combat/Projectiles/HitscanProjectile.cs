@@ -43,7 +43,7 @@ public class HitscanProjectile : AbstractProjectile
             if (HasHitSource(_colliderHit.gameObject)) continue;
             if (_colliderHit.TryGetComponent(out Health _health) && !HasDamageableTag(_colliderHit.gameObject)) continue;
 
-            TryDamage(_health, _raycastHit);
+            TryDamage(_health, _raycastHit, _raycastHit.distance);
 
             _collidersHit.Add(_raycastHit);
             SendRaycastHitEvent(_raycastHit);

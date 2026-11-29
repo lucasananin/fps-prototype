@@ -1716,6 +1716,7 @@ GameObject:
   - component: {fileID: 612923012}
   - component: {fileID: 612923011}
   - component: {fileID: 612923014}
+  - component: {fileID: 612923015}
   m_Layer: 6
   m_Name: Scarecrow
   m_TagString: Enemy
@@ -1808,6 +1809,44 @@ MonoBehaviour:
   _pointB: {fileID: 912142339}
   _speed: 3
   _waitTime: 0.5
+--- !u!114 &612923015
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 612923010}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 32a17275a7fd18a42b5d15d84721fce0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp-firstpass::lutilities.Damage.HealthComponent
+  _maxHealth: 10
+  _startAtFullHealth: 1
+  _onDamageTaken:
+    m_PersistentCalls:
+      m_Calls: []
+  _onHealed:
+    m_PersistentCalls:
+      m_Calls: []
+  _onDied:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 612923010}
+        m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
+        m_MethodName: SetActive
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+  _onHealthChanged:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!1 &615117847
 GameObject:
   m_ObjectHideFlags: 0

@@ -22,8 +22,10 @@ MonoBehaviour:
     _triggerType: 1
     _damage: 1
     _explosiveDamage: 1
+    _useLastShotBonus: 0
     _lastShotMultiplier: 5
-    maxBonusDistance: 5
+    _useDistanceBonus: 0
+    maxBonusDistance: 10
     minDamageMultiplier: 1
     maxDamageMultiplier: 10
     _fireRate: 0.1

@@ -37,6 +37,8 @@ namespace FPS
 
         public int GetDistanceDamage(float _hitDistance)
         {
+            if (!_weaponSource.SO.Stats.UseDistanceBonus) return 1;
+
             var _stats = _weaponSource.SO.Stats;
 
             // Outside the bonus area: no bonus

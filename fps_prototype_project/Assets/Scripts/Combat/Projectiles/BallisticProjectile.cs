@@ -24,6 +24,7 @@ namespace FPS
 
         private readonly RaycastHit[] _results = new RaycastHit[9];
         private Vector3 _velocity;
+        private Vector3 _muzzlePosition = default;
 
         private void Awake()
         {
@@ -79,7 +80,7 @@ namespace FPS
                 else
                 {
                     _collidersHit.Add(_colliderHit);
-                    TryDamage(_health, _raycastHit);
+                    TryDamage(_health, _raycastHit, CalculateHitDistance(_raycastHit.point));
                     SendRaycastHitEvent(_raycastHit);
                     IncreasePierceCount();
 
@@ -102,6 +103,7 @@ namespace FPS
         {
             base.Init(_newShootModel);
             //_speedMultiplier = Random.Range(_stats.MoveSpeedRange.x, _stats.MoveSpeedRange.y);
+            _muzzlePosition = transform.position;
             _moveSpeed = _stats.MoveSpeed;
             _velocity = transform.forward * _moveSpeed;
             _collidersHit.Clear();
@@ -158,6 +160,11 @@ namespace FPS
             _velocity = Vector3.Reflect(_velocity, _raycastHit.normal) * _stats.BounceEnergyKept;
             transform.rotation = Quaternion.LookRotation(_velocity.normalized, Vector3.up);
             IncreaseBounceCount();
+        }
+
+        private float CalculateHitDistance(Vector3 _hitPoint)
+        {
+            return _shootInfo.WeaponSource.SO.Stats.UseDistanceBonus ? (_hitPoint - _muzzlePosition).magnitude : 1;
         }
 
         //public float GetAccelerationCurveValue()

@@ -78,22 +78,32 @@ namespace FPS
         public void Explode(Vector3 _point)
         {
             int _hits = Physics.OverlapSphereNonAlloc(_point, _stats.ExplosionRadius, _explosionResults, _so.LayerMask);
+            float _halfRadius = _stats.ExplosionRadius * 0.5f;
 
             for (int i = 0; i < _hits; i++)
             {
                 var _colliderHit = _explosionResults[i];
 
-                if (_colliderHit.TryGetComponent(out Health _health))
-                {
-                    //if (!_stats.CanDamageSource && HasHitSource(_colliderHit.gameObject)) continue;
-                    if (HasObstacleBetween(_point, _colliderHit.transform.position)) continue;
+                //if (!_stats.CanDamageSource && HasHitSource(_colliderHit.gameObject)) continue;
+                if (!_colliderHit.TryGetComponent(out Health _health)) continue;
 
-                    var _instigator = _shootInfo.EntitySource.gameObject;
-                    var _damage = _shootInfo.GetExplosiveDamage();
-                    var _hitDirection = (_colliderHit.transform.position - transform.position).normalized;
-                    var _damageInfo = new DamageInfo(_damage, gameObject, _instigator, _colliderHit.ClosestPoint(_point), _hitDirection);
-                    _health.TakeDamage(_damageInfo);
-                }
+                float _damageMultiplier = 1f;
+
+                // 1. Far away: beyond half the radius -> half damage
+                Vector3 _closestPoint = _colliderHit.ClosestPoint(_point);
+                float _distance = Vector3.Distance(_point, _closestPoint);
+                if (_distance > _halfRadius)
+                    _damageMultiplier *= 0.5f;
+
+                // 2. Obstacle between -> half damage
+                if (HasObstacleBetween(_point, _colliderHit.transform.position))
+                    _damageMultiplier *= 0.5f;
+
+                var _instigator = _shootInfo.EntitySource.gameObject;
+                var _damage = _shootInfo.GetExplosiveDamage() * _damageMultiplier;
+                var _hitDirection = (_colliderHit.transform.position - transform.position).normalized;
+                var _damageInfo = new DamageInfo(_damage, gameObject, _instigator, _closestPoint, _hitDirection);
+                _health.TakeDamage(_damageInfo);
             }
 
             OnExplode?.Invoke();
@@ -146,12 +156,12 @@ namespace FPS
         //    }
         //}
 
-        protected void TryDamage(Health _health, RaycastHit _raycastHit)
+        protected void TryDamage(Health _health, RaycastHit _raycastHit, float _hitDistance)
         {
             if (_health == null) return;
 
             var _instigator = _shootInfo.EntitySource.gameObject;
-            var _damage = _shootInfo.GetDamage(_raycastHit.distance);
+            var _damage = _shootInfo.GetDamage(_hitDistance);
             var _damageInfo = new DamageInfo(_damage, gameObject, _instigator, _raycastHit.point, transform.forward);
             _health.TakeDamage(_damageInfo);
         }

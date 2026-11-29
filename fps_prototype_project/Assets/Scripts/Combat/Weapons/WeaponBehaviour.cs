@@ -1,4 +1,5 @@
 using System.Collections;
+using TMPro;
 using UnityEngine;
 using UnityEngine.Events;
 
@@ -209,6 +210,8 @@ namespace FPS
 
         private bool IsLastShot()
         {
+            if (!_so.Stats.UseLastShotBonus) return false;
+
             var _isLastShotBeforeOverheat = _currentHeat + _so.Stats.HeatPerShot >= _so.Stats.MaxHeat;
             var _isLastShotFromMagazine = _so.UseMagazine() ? _magazineAmmo - _so.Stats.AmmoPerShot <= 0 : _ammoHandler.GetAmmoAmount(_so.AmmoSO) - _so.Stats.AmmoPerShot <= 0;
             return _isLastShotBeforeOverheat || _isLastShotFromMagazine;
