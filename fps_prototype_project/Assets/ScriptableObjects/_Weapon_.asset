@@ -29,8 +29,10 @@ MonoBehaviour:
     minDamageMultiplier: 1
     maxDamageMultiplier: 10
     _fireRate: 0.1
-    _chargeDuration: 0
-    _maxHeat: 0
+    _useCharge: 0
+    _chargeDuration: 1
+    _useHeat: 0
+    _maxHeat: 100
     _heatPerShot: 3
     _heatDecreasePerSecond: 10
     _overheatDuration: 2

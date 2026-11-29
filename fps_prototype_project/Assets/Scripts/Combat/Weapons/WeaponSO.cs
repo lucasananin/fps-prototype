@@ -30,12 +30,12 @@ namespace FPS
 
         public bool HasChargeTime()
         {
-            return _stats.ChargeDuration > 0;
+            return _stats.UseCharge && _stats.ChargeDuration > 0;
         }
 
         public bool CanOverheat()
         {
-            return _stats.MaxHeat > 0;
+            return _stats.UseHeat && _stats.MaxHeat > 0;
         }
 
         public float GetPullTriggerTotalTime()
@@ -110,12 +110,14 @@ namespace FPS
         [SerializeField, Range(0.01f, 2f)] float _fireRate = 0.1f;
 
         [Header("// Charge")]
+        [SerializeField] bool _useCharge = false;
         [SerializeField, Range(0f, 2f)] float _chargeDuration = 0f;
 
         [Header("// Heat")]
-        [SerializeField, Range(0f, 99f)] float _maxHeat = 0f;
-        [SerializeField, Range(0f, 99f)] float _heatPerShot = 0f;
-        [SerializeField, Range(0f, 99f)] float _heatDecreasePerSecond = 0f;
+        [SerializeField] bool _useHeat = false;
+        [SerializeField, Range(0f, 100f)] float _maxHeat = 0f;
+        [SerializeField, Range(0f, 100f)] float _heatPerShot = 0f;
+        [SerializeField, Range(0f, 100f)] float _heatDecreasePerSecond = 0f;
         [SerializeField, Range(0f, 9f)] float _overheatDuration = 0f;
         [SerializeField, Range(1f, 9f)] float _overheatDecreaseMultiplier = 2f;
 
@@ -153,7 +155,11 @@ namespace FPS
         public float MaxDamageMultiplier { get => maxDamageMultiplier; }
 
         public float FireRate { get => _fireRate; }
+
+        public bool UseCharge { get => _useCharge; }
         public float ChargeDuration { get => _chargeDuration; }
+
+        public bool UseHeat { get => _useHeat; }
         public float MaxHeat { get => _maxHeat; }
         public float HeatPerShot { get => _heatPerShot; }
         public float HeatDecreasePerSecond { get => _heatDecreasePerSecond; }

@@ -307,7 +307,7 @@ namespace FPS
 
         protected bool HasEnoughChargeTimer()
         {
-            //if (!_so.HasChargeTime()) return true;
+            if (!_so.HasChargeTime()) return true;
             return _chargeTimer >= _so.Stats.ChargeDuration;
         }
 
