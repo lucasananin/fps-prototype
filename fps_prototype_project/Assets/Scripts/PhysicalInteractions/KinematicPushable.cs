@@ -32,7 +32,7 @@ namespace FPS
         [SerializeField, Range(0f, 1f)] private float _groundNormalY = 0.7f;
 
         [Header("Collision")]
-        [SerializeField] private LayerMask _collisionLayers = ~0;
+        [SerializeField] private LayerMask _collisionLayers = default;
         [SerializeField, Range(1, 8)] private int _depenetrationIterations = 3;
 
         private const int MaxOverlaps = 16;
