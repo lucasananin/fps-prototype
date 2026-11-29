@@ -81,6 +81,7 @@ namespace FPS
         private float _dashCooldownCounter;
 
         private int _jumpsRemaining;
+        private bool _isForcedLaunch;
 
         private bool _isGrounded;
         private bool _hasJumpedSinceGround;
@@ -138,7 +139,7 @@ namespace FPS
             {
                 if (TryPerformSlideJump())
                 {
-                    UpdateVerticalVelocity(deltaTime);
+                    UpdateVerticalVelocity();
                     ApplyMovement(deltaTime);
                     return;
                 }
@@ -150,7 +151,7 @@ namespace FPS
             HandleCrouchInput();
             HandleJump();
 
-            UpdateVerticalVelocity(deltaTime);
+            UpdateVerticalVelocity();
             ApplyHorizontalMovement(deltaTime);
             ApplyMovement(deltaTime);
         }
@@ -313,11 +314,12 @@ namespace FPS
             }
         }
 
-        private void UpdateVerticalVelocity(float deltaTime)
+        private void UpdateVerticalVelocity()
         {
             if (_isGrounded && _verticalVelocity <= 0f)
             {
                 _verticalVelocity = -_groundStickForce;
+                _isForcedLaunch = false;
                 return;
             }
 
@@ -326,20 +328,23 @@ namespace FPS
             if (_verticalVelocity < 0f)
             {
                 gravityMultiplier = _fallMultiplier;
+                _isForcedLaunch = false;
             }
-            else if (!_playerInput.JumpHeld)
+            else if (!_playerInput.JumpHeld && !_isForcedLaunch)
             {
                 gravityMultiplier = _jumpReleaseGravityMultiplier;
             }
 
-            _verticalVelocity -= _gravity * gravityMultiplier * deltaTime;
+            _verticalVelocity -= _gravity * gravityMultiplier * Time.deltaTime;
         }
 
         public void Launch(float launchHeight)
         {
             _verticalVelocity = Mathf.Sqrt(2f * _gravity * launchHeight);
+
             _isGrounded = false;
             _hasJumpedSinceGround = true;
+            _isForcedLaunch = true;
 
             if (_jumpsRemaining > 0)
                 _jumpsRemaining--;
@@ -403,7 +408,7 @@ namespace FPS
         {
             if (_dashUsesGravity)
             {
-                UpdateVerticalVelocity(deltaTime);
+                UpdateVerticalVelocity();
             }
             else if (_isGrounded && _verticalVelocity <= 0f)
             {
@@ -631,7 +636,7 @@ namespace FPS
                 _slideFriction * deltaTime
             );
 
-            UpdateVerticalVelocity(deltaTime);
+            UpdateVerticalVelocity();
             ApplyMovement(deltaTime);
 
             bool shouldEndSlide =
