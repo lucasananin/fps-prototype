@@ -49,7 +49,8 @@ namespace FPS
                 _velocity += _stats.GravityMultiplier * Time.fixedDeltaTime * Physics.gravity;
 
             var _displacement = _velocity * Time.fixedDeltaTime;
-            var _hits = Physics.SphereCastNonAlloc(transform.position, _dummyCollider.radius, _displacement.normalized, _results, _displacement.magnitude, _so.LayerMask);
+            var _hits = Physics.SphereCastNonAlloc(transform.position, _dummyCollider.radius, _displacement.normalized, 
+                _results, _displacement.magnitude, _so.LayerMask, _triggerInteraction);
             var _nextPosition = _rb.position + _displacement;
 
             if (_hits > 1)

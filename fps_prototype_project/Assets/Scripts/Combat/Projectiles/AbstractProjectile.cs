@@ -18,8 +18,9 @@ namespace FPS
         [SerializeField] protected int _bounceCount = 0;
         [SerializeField] protected List<string> _tagsList = null;
 
-        private readonly Collider[] _explosionResults = new Collider[9];
-        private readonly RaycastHit[] _obstacleResults = new RaycastHit[9];
+        protected readonly Collider[] _explosionResults = new Collider[9];
+        protected readonly RaycastHit[] _obstacleResults = new RaycastHit[9];
+        protected QueryTriggerInteraction _triggerInteraction = QueryTriggerInteraction.Collide;
         //private readonly List<AbstractEntity> _entitiesFound = new();
 
         public event UnityAction<ShootInfo> OnInit = null;

@@ -28,7 +28,8 @@ public class HitscanProjectile : AbstractProjectile
         base.Init(_newShootModel);
         _collidersHit.Clear();
 
-        int _hits = Physics.SphereCastNonAlloc(transform.position, _dummyCollider.radius, transform.forward, _results, _stats.MaxCastDistance, _so.LayerMask);
+        int _hits = Physics.SphereCastNonAlloc(transform.position, _dummyCollider.radius, transform.forward,
+            _results, _stats.MaxCastDistance, _so.LayerMask, _triggerInteraction);
 
         if (_hits > 1)
         {

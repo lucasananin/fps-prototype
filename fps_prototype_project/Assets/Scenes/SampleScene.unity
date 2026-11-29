@@ -490,7 +490,7 @@ GameObject:
   - component: {fileID: 120581187}
   - component: {fileID: 120581186}
   - component: {fileID: 120581189}
-  m_Layer: 8
+  m_Layer: 7
   m_Name: Cube_3
   m_TagString: Enemy
   m_Icon: {fileID: 0}
@@ -527,7 +527,7 @@ BoxCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
@@ -657,7 +657,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: ff8d644f80013ca4fb80d5b0ccd415ea, type: 3}
       propertyPath: m_Layer
-      value: 7
+      value: 31
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: ff8d644f80013ca4fb80d5b0ccd415ea, type: 3}
       propertyPath: m_IsActive
@@ -665,7 +665,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6551238392589077143, guid: ff8d644f80013ca4fb80d5b0ccd415ea, type: 3}
       propertyPath: m_Layer
-      value: 7
+      value: 31
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -795,7 +795,7 @@ GameObject:
   - component: {fileID: 201753451}
   - component: {fileID: 201753454}
   - component: {fileID: 201753453}
-  m_Layer: 7
+  m_Layer: 31
   m_Name: Weapon_Base
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1205,7 +1205,7 @@ Camera:
   m_Depth: -1
   m_CullingMask:
     serializedVersion: 2
-    m_Bits: 375
+    m_Bits: 503
   m_RenderingPath: -1
   m_TargetTexture: {fileID: 0}
   m_TargetDisplay: 0
@@ -1226,7 +1226,7 @@ Transform:
   m_GameObject: {fileID: 330585543}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 3, z: 0}
+  m_LocalPosition: {x: 0, y: 2, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -1323,7 +1323,7 @@ GameObject:
   - component: {fileID: 408297032}
   - component: {fileID: 408297031}
   - component: {fileID: 408297034}
-  m_Layer: 8
+  m_Layer: 7
   m_Name: Cube
   m_TagString: Enemy
   m_Icon: {fileID: 0}
@@ -1360,7 +1360,7 @@ BoxCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
@@ -2377,7 +2377,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 2a0f29ed298527f40a85a736ac901c30, type: 3}
       propertyPath: m_Layer
-      value: 7
+      value: 31
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 2a0f29ed298527f40a85a736ac901c30, type: 3}
       propertyPath: m_IsActive
@@ -2552,7 +2552,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 13b74b46469fdeb449479c578165ee54, type: 3}
       propertyPath: m_Layer
-      value: 7
+      value: 31
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 13b74b46469fdeb449479c578165ee54, type: 3}
       propertyPath: m_IsActive
@@ -2560,7 +2560,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6551238392589077143, guid: 13b74b46469fdeb449479c578165ee54, type: 3}
       propertyPath: m_Layer
-      value: 7
+      value: 31
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -2875,7 +2875,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 3b72a7f023ef21e43a850523ac23ecd4, type: 3}
       propertyPath: m_Layer
-      value: 7
+      value: 31
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 3b72a7f023ef21e43a850523ac23ecd4, type: 3}
       propertyPath: m_IsActive
@@ -2945,7 +2945,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 163c7dda3ee6e3d4cb3e85b674291e87, type: 3}
       propertyPath: m_Layer
-      value: 7
+      value: 31
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 163c7dda3ee6e3d4cb3e85b674291e87, type: 3}
       propertyPath: m_IsActive
@@ -3432,7 +3432,7 @@ Transform:
   m_GameObject: {fileID: 787119897}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 1.5, z: 0}
+  m_LocalPosition: {x: 0, y: 0.5, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -3917,7 +3917,7 @@ GameObject:
   - component: {fileID: 862710939}
   - component: {fileID: 862710941}
   - component: {fileID: 862710940}
-  m_Layer: 7
+  m_Layer: 31
   m_Name: Sphere_MuzzleFlash
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4125,7 +4125,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 0e69f2f226dce1c43b0ed31d6550320a, type: 3}
       propertyPath: m_Layer
-      value: 7
+      value: 31
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 0e69f2f226dce1c43b0ed31d6550320a, type: 3}
       propertyPath: m_IsActive
@@ -4669,7 +4669,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1240224901}
-  m_Layer: 7
+  m_Layer: 31
   m_Name: Muzzle
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4704,7 +4704,7 @@ GameObject:
   - component: {fileID: 1299020193}
   - component: {fileID: 1299020192}
   - component: {fileID: 1299020195}
-  m_Layer: 8
+  m_Layer: 7
   m_Name: Cube_1
   m_TagString: Enemy
   m_Icon: {fileID: 0}
@@ -4741,7 +4741,7 @@ BoxCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
@@ -4980,7 +4980,7 @@ Camera:
   m_Depth: 0
   m_CullingMask:
     serializedVersion: 2
-    m_Bits: 128
+    m_Bits: 2147483648
   m_RenderingPath: -1
   m_TargetTexture: {fileID: 0}
   m_TargetDisplay: 0
@@ -5505,7 +5505,7 @@ GameObject:
   - component: {fileID: 1604774623}
   - component: {fileID: 1604774622}
   - component: {fileID: 1604774625}
-  m_Layer: 8
+  m_Layer: 7
   m_Name: Cube_2
   m_TagString: Enemy
   m_Icon: {fileID: 0}
@@ -5542,7 +5542,7 @@ BoxCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
@@ -5879,7 +5879,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -6884815727347347827, guid: 4f40b16999a76af46bb3bcf2444873a9, type: 3}
       propertyPath: m_Layer
-      value: 7
+      value: 31
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 4f40b16999a76af46bb3bcf2444873a9, type: 3}
       propertyPath: m_Name
@@ -5887,7 +5887,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 4f40b16999a76af46bb3bcf2444873a9, type: 3}
       propertyPath: m_Layer
-      value: 7
+      value: 31
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 4f40b16999a76af46bb3bcf2444873a9, type: 3}
       propertyPath: m_IsActive
@@ -5895,7 +5895,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6551238392589077143, guid: 4f40b16999a76af46bb3bcf2444873a9, type: 3}
       propertyPath: m_Layer
-      value: 7
+      value: 31
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

@@ -13,7 +13,6 @@ TagManager:
   - Water
   - UI
   - Entity
-  - Viewmodel
   - Damageable
   - 
   - 
@@ -38,6 +37,7 @@ TagManager:
   - 
   - 
   - 
+  - Viewmodel
   m_SortingLayers:
   - name: Default
     uniqueID: 0
