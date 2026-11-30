@@ -1,4 +1,3 @@
-using System.Collections.Generic;
 using lutilities.Damage;
 using lutilities.General;
 using UnityEngine;
@@ -7,7 +6,8 @@ namespace FPS
 {
     public class BallisticProjectile : AbstractProjectile
     {
-        [SerializeField] List<Collider> _collidersHit = default;
+        //[SerializeField] List<Collider> _collidersHit = default;
+        //[SerializeField] List<AbstractHealth> _healthsHit = default;
         //[SerializeField] Vector3 _defaultVelocity = default;
         //[SerializeField] float _accelerationTime = 0f;
         [SerializeField] float _moveSpeed = 0f;
@@ -49,7 +49,7 @@ namespace FPS
                 _velocity += _stats.GravityMultiplier * Time.fixedDeltaTime * Physics.gravity;
 
             var _displacement = _velocity * Time.fixedDeltaTime;
-            var _hits = Physics.SphereCastNonAlloc(transform.position, _dummyCollider.radius, _displacement.normalized, 
+            var _hits = Physics.SphereCastNonAlloc(transform.position, _dummyCollider.radius, _displacement.normalized,
                 _results, _displacement.magnitude, _so.LayerMask, _triggerInteraction);
             var _nextPosition = _rb.position + _displacement;
 
@@ -63,8 +63,11 @@ namespace FPS
                 var _raycastHit = _results[i];
                 var _colliderHit = _raycastHit.collider;
 
+                _colliderHit.transform.root.TryGetComponent(out AbstractHealth _mainHealth);
+
                 if (HasHitSource(_colliderHit.gameObject)) continue;
-                if (_collidersHit.Contains(_colliderHit)) continue;
+                if (_mainHealth != null && _healthsHit.Contains(_mainHealth)) continue;
+                //if (_collidersHit.Contains(_colliderHit)) continue;
                 if (_colliderHit.TryGetComponent(out HealthPiece _health) && !HasDamageableTag(_colliderHit.gameObject)) continue;
 
                 if (HasChanceToToBounce() && _health == null /*&& HasBounceTag(_colliderHit.gameObject)*/)
@@ -80,7 +83,11 @@ namespace FPS
                 }
                 else
                 {
-                    _collidersHit.Add(_colliderHit);
+
+                    if (_mainHealth != null)
+                        _healthsHit.Add(_mainHealth);
+
+                    //_collidersHit.Add(_colliderHit);
                     TryDamage(_health, _raycastHit, CalculateHitDistance(_raycastHit.point));
                     SendRaycastHitEvent(_raycastHit);
                     IncreasePierceCount();
@@ -107,7 +114,8 @@ namespace FPS
             _muzzlePosition = transform.position;
             _moveSpeed = _stats.MoveSpeed;
             _velocity = transform.forward * _moveSpeed;
-            _collidersHit.Clear();
+            //_collidersHit.Clear();
+            _healthsHit.Clear();
             //UpdateScale();
             //InitAccelerationParameters();
         }

@@ -21,7 +21,7 @@ MonoBehaviour:
   _stats:
     _triggerType: 1
     _damage: 1
-    _explosiveDamage: 1
+    _explosiveDamage: 10
     _useLastShotBonus: 0
     _lastShotMultiplier: 5
     _useDistanceBonus: 0

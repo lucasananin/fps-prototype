@@ -41,8 +41,14 @@ public class HitscanProjectile : AbstractProjectile
             var _raycastHit = _results[i];
             var _colliderHit = _raycastHit.collider;
 
+            _colliderHit.transform.root.TryGetComponent(out AbstractHealth _mainHealth);
+
             if (HasHitSource(_colliderHit.gameObject)) continue;
+            if (_mainHealth != null && _healthsHit.Contains(_mainHealth)) continue;
             if (_colliderHit.TryGetComponent(out HealthPiece _health) && !HasDamageableTag(_colliderHit.gameObject)) continue;
+
+            if (_mainHealth != null)
+                _healthsHit.Add(_mainHealth);
 
             TryDamage(_health, _raycastHit, _raycastHit.distance);
 

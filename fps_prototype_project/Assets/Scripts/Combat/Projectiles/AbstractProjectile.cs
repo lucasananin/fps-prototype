@@ -21,6 +21,7 @@ namespace FPS
         protected readonly Collider[] _explosionResults = new Collider[9];
         protected readonly RaycastHit[] _obstacleResults = new RaycastHit[9];
         protected QueryTriggerInteraction _triggerInteraction = QueryTriggerInteraction.Collide;
+        protected List<AbstractHealth> _healthsHit = new();
         //private readonly List<AbstractEntity> _entitiesFound = new();
 
         public event UnityAction<ShootInfo> OnInit = null;
@@ -78,7 +79,7 @@ namespace FPS
 
         public void Explode(Vector3 _point)
         {
-            int _hits = Physics.OverlapSphereNonAlloc(_point, _stats.ExplosionRadius, _explosionResults, _so.LayerMask);
+            int _hits = Physics.OverlapSphereNonAlloc(_point, _stats.ExplosionRadius, _explosionResults, _so.EntityLayerMask);
             float _halfRadius = _stats.ExplosionRadius * 0.5f;
 
             for (int i = 0; i < _hits; i++)
@@ -86,7 +87,7 @@ namespace FPS
                 var _colliderHit = _explosionResults[i];
 
                 //if (!_stats.CanDamageSource && HasHitSource(_colliderHit.gameObject)) continue;
-                if (!_colliderHit.TryGetComponent(out AbstractHealth _health)) continue;
+                if (!_colliderHit.transform.root.TryGetComponent(out AbstractHealth _health)) continue;
 
                 float _damageMultiplier = 1f;
 

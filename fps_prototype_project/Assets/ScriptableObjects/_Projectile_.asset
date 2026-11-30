@@ -16,6 +16,9 @@ MonoBehaviour:
   _layerMask:
     serializedVersion: 2
     m_Bits: 129
+  _entityLayerMask:
+    serializedVersion: 2
+    m_Bits: 64
   _obstacleLayerMask:
     serializedVersion: 2
     m_Bits: 1
