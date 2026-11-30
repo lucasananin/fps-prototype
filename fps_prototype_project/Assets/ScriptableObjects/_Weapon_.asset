@@ -53,12 +53,12 @@ MonoBehaviour:
     _shotsPerBurst: 0
   _projectileStats:
     _destroyTimeRange: {x: 3, y: 3}
-    _explosionRadius: 3
+    _explosionRadius: 5
     _explodeOnHitAny: 0
-    _explodeOnHitEntity: 0
+    _explodeOnHitDamageable: 0
     _explodeOnStop: 0
     _explodeOnTimerEnd: 0
-    _maxPierceCount: 2
+    _maxPierceCount: 1
     _moveSpeed: 100
     _bounceChance: 0
     _maxBounces: 1

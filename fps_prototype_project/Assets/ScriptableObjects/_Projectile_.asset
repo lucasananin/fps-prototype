@@ -12,13 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 798617e1a5167f5408b196fd26490e41, type: 3}
   m_Name: _Projectile_
   m_EditorClassIdentifier: Assembly-CSharp::FPS.ProjectileSO
-  _prefab: {fileID: 4686243445508069299, guid: 32ee2b97e357af74dbd466dd0ddf491c, type: 3}
+  _prefab: {fileID: 4789089623247058025, guid: dc700368112c00947bcb033fe7fc4ff5, type: 3}
   _layerMask:
     serializedVersion: 2
     m_Bits: 129
-  _entityLayerMask:
-    serializedVersion: 2
-    m_Bits: 64
   _obstacleLayerMask:
     serializedVersion: 2
     m_Bits: 1

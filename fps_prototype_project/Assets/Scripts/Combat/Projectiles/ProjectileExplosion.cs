@@ -1,3 +1,4 @@
+using lutilities.Damage;
 using UnityEngine;
 
 namespace FPS
@@ -34,7 +35,7 @@ namespace FPS
             {
                 Explode(_raycastHit.point);
             }
-            else if (_projectile.Stats.ExplodeOnHitEntity && HasHitEntity(_raycastHit))
+            else if (_projectile.Stats.ExplodeOnHitDamageable && HasHitDamageable(_raycastHit))
             {
                 Explode(_raycastHit.point);
             }
@@ -68,10 +69,11 @@ namespace FPS
             //}
         }
 
-        private bool HasHitEntity(RaycastHit _raycastHit)
+        private bool HasHitDamageable(RaycastHit _raycastHit)
         {
-            return _raycastHit.collider.TryGetComponent(out AbstractEntity _)
-                || _raycastHit.collider.transform.parent.TryGetComponent(out AbstractEntity _);
+            return _raycastHit.collider.transform.root.TryGetComponent(out AbstractHealth _);
+            //return _raycastHit.collider.transform.root.TryGetComponent(out AbstractEntity _);
+            //return _raycastHit.collider.TryGetComponent(out AbstractEntity _) || _raycastHit.collider.transform.parent.TryGetComponent(out AbstractEntity _);
         }
     }
 }

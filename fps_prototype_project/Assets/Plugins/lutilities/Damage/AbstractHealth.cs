@@ -16,7 +16,7 @@ namespace lutilities.Damage
         [SerializeField] private UnityEvent _onDied = new();
         [SerializeField] private HealthChangedEvent _onHealthChanged = new();
 
-        public float _currentHealth;
+        protected float _currentHealth;
         protected bool _isDead;
 
         // C# events (code subscriptions)

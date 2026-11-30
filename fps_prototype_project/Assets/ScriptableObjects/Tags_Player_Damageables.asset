@@ -13,4 +13,5 @@ MonoBehaviour:
   m_Name: Tags_Player_Damageables
   m_EditorClassIdentifier: Assembly-CSharp-firstpass::lutilities.TagCollections.TagCollection
   _tags:
+  - _value: Untagged
   - _value: Enemy
