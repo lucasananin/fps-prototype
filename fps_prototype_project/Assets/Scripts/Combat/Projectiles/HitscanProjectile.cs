@@ -26,15 +26,12 @@ public class HitscanProjectile : AbstractProjectile
     public override void Init(ShootInfo _newShootModel)
     {
         base.Init(_newShootModel);
-        //_collidersHit.Clear();
 
         int _hits = Physics.SphereCastNonAlloc(transform.position, _dummyCollider.radius, transform.forward,
             _results, _stats.MaxCastDistance, _so.LayerMask, _triggerInteraction);
 
         if (_hits > 1)
-        {
             CollectionMethods.SortByDistance(_results, transform.position, hit => hit.collider == null ? Vector3.positiveInfinity : hit.point);
-        }
 
         for (int i = 0; i < _hits; i++)
         {
@@ -55,7 +52,7 @@ public class HitscanProjectile : AbstractProjectile
             SendRaycastHitEvent(_raycastHit);
             IncreasePierceCount();
 
-            if (HasReachedMaxPierceCount() || _healthPiece == null /*HasBlockPierceTag(_colliderHit.gameObject)*/)
+            if (HasReachedMaxPierceCount() || _healthPiece == null)
             {
                 break;
             }

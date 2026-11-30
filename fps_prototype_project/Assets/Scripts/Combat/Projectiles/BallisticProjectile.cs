@@ -6,8 +6,6 @@ namespace FPS
 {
     public class BallisticProjectile : AbstractProjectile
     {
-        //[SerializeField] List<Collider> _collidersHit = default;
-        //[SerializeField] List<AbstractHealth> _healthsHit = default;
         //[SerializeField] Vector3 _defaultVelocity = default;
         //[SerializeField] float _accelerationTime = 0f;
         [SerializeField] float _moveSpeed = 0f;
@@ -15,12 +13,6 @@ namespace FPS
         [Header("// Ballistic - Properties")]
         [SerializeField] Rigidbody _rb = null;
         [SerializeField] SphereCollider _dummyCollider = null;
-        //[SerializeField] Transform _renderTransform = null;
-
-        //[Header("// Gravity")]
-        //[SerializeField] bool _useGravity = true;
-        //[SerializeField] float _gravityMultiplier = 1f;   // 0 = straight line, 1 = realistic, >1 = heavier
-        //[SerializeField, Range(0f, 1f)] float _bounceEnergyKept = 1f; // optional: lose speed on bounces
 
         private readonly RaycastHit[] _results = new RaycastHit[9];
         private Vector3 _velocity;
@@ -54,26 +46,22 @@ namespace FPS
             var _nextPosition = _rb.position + _displacement;
 
             if (_hits > 1)
-            {
                 CollectionMethods.SortByDistance(_results, transform.position, hit => hit.collider == null ? Vector3.positiveInfinity : hit.point);
-            }
 
             for (int i = 0; i < _hits; i++)
             {
                 var _raycastHit = _results[i];
                 var _colliderHit = _raycastHit.collider;
 
-                //_colliderHit.transform.root.TryGetComponent(out AbstractHealth _mainHealth);
 
                 if (HasHitSource(_colliderHit.gameObject)) continue;
-                //if (_collidersHit.Contains(_colliderHit)) continue;
                 if (_colliderHit.TryGetComponent(out HealthPiece _healthPiece) && !HasDamageableTag(_colliderHit.gameObject)) continue;
 
                 AbstractHealth _mainHealth = null;
                 if (_healthPiece != null) _mainHealth = _healthPiece.Health;
                 if (_mainHealth != null && _healthsHit.Contains(_mainHealth)) continue;
 
-                if (HasChanceToToBounce() && _healthPiece == null /*&& HasBounceTag(_colliderHit.gameObject)*/)
+                if (HasChanceToToBounce() && _healthPiece == null)
                 {
                     TryBounce(_raycastHit);
 
@@ -88,12 +76,11 @@ namespace FPS
                 {
                     if (_mainHealth != null) _healthsHit.Add(_mainHealth);
 
-                    //_collidersHit.Add(_colliderHit);
                     TryDamage(_healthPiece, _raycastHit, CalculateHitDistance(_raycastHit.point));
                     SendRaycastHitEvent(_raycastHit);
                     IncreasePierceCount();
 
-                    if (HasReachedMaxPierceCount() || _healthPiece == null /*|| HasBlockPierceTag(_colliderHit.gameObject)*/)
+                    if (HasReachedMaxPierceCount() || _healthPiece == null)
                     {
                         DestroyThis();
                         break;
@@ -115,8 +102,6 @@ namespace FPS
             _muzzlePosition = transform.position;
             _moveSpeed = _stats.MoveSpeed;
             _velocity = transform.forward * _moveSpeed;
-            //_collidersHit.Clear();
-            //_healthsHit.Clear();
             //UpdateScale();
             //InitAccelerationParameters();
         }

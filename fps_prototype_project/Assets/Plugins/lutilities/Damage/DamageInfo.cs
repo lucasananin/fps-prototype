@@ -31,5 +31,10 @@ namespace lutilities.Damage
             _hitPoint = hitPoint;
             _hitDirection = hitDirection;
         }
+
+        public void MultiplyAmount(float _multiplier)
+        {
+            _amount *= _multiplier;
+        }
     }
 }

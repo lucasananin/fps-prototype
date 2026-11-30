@@ -55,7 +55,7 @@ MonoBehaviour:
     _destroyTimeRange: {x: 3, y: 3}
     _explosionRadius: 5
     _explodeOnHitAny: 0
-    _explodeOnHitDamageable: 1
+    _explodeOnHitDamageable: 0
     _explodeOnStop: 0
     _explodeOnTimerEnd: 0
     _maxPierceCount: 1

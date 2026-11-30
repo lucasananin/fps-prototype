@@ -5,6 +5,7 @@ namespace lutilities.Damage
     public class HealthPiece : MonoBehaviour
     {
         [SerializeField] AbstractHealth _health = null;
+        [SerializeField] float _damageMultiplier = 1;
 
         public AbstractHealth Health { get => _health; }
 
@@ -22,6 +23,7 @@ namespace lutilities.Damage
         public void TakeDamage(DamageInfo _damageInfo)
         {
             //Debug.Log($"{name} took {_damageInfo.Amount} damage!", this);
+            _damageInfo.MultiplyAmount(_damageMultiplier);
             _health.TakeDamage(_damageInfo);
         }
     }
