@@ -22,6 +22,7 @@ namespace FPS
         protected readonly RaycastHit[] _obstacleResults = new RaycastHit[9];
         protected QueryTriggerInteraction _triggerInteraction = QueryTriggerInteraction.Collide;
         protected List<AbstractHealth> _healthsHit = new();
+        protected List<AbstractHealth> _healthsExploded = new();
         //private readonly List<AbstractEntity> _entitiesFound = new();
 
         public event UnityAction<ShootInfo> OnInit = null;
@@ -41,6 +42,8 @@ namespace FPS
             _shootInfo = _shootInfoValue;
             _so = _shootInfoValue.ProjectileSO;
             _stats = _shootInfoValue.WeaponSource.SO.ProjectileStats;
+            _healthsHit.Clear();
+            _healthsExploded.Clear();
             UpdateTagsList();
             SetDestroyTimer();
             //TryAutoRotate();
@@ -79,7 +82,7 @@ namespace FPS
 
         public void Explode(Vector3 _point)
         {
-            int _hits = Physics.OverlapSphereNonAlloc(_point, _stats.ExplosionRadius, _explosionResults, _so.EntityLayerMask);
+            int _hits = Physics.OverlapSphereNonAlloc(_point, _stats.ExplosionRadius, _explosionResults, _so.LayerMask);
             float _halfRadius = _stats.ExplosionRadius * 0.5f;
 
             for (int i = 0; i < _hits; i++)
@@ -87,7 +90,10 @@ namespace FPS
                 var _colliderHit = _explosionResults[i];
 
                 //if (!_stats.CanDamageSource && HasHitSource(_colliderHit.gameObject)) continue;
-                if (!_colliderHit.transform.root.TryGetComponent(out AbstractHealth _health)) continue;
+                if (!_colliderHit.transform.root.TryGetComponent(out AbstractHealth _mainHealth)) continue;
+                if (_mainHealth != null && _healthsExploded.Contains(_mainHealth)) continue;
+
+                _healthsExploded.Add(_mainHealth);
 
                 float _damageMultiplier = 1f;
 
@@ -105,7 +111,7 @@ namespace FPS
                 var _damage = _shootInfo.GetExplosiveDamage() * _damageMultiplier;
                 var _hitDirection = (_colliderHit.transform.position - transform.position).normalized;
                 var _damageInfo = new DamageInfo(_damage, gameObject, _instigator, _closestPoint, _hitDirection);
-                _health.TakeDamage(_damageInfo);
+                _mainHealth.TakeDamage(_damageInfo);
             }
 
             OnExplode?.Invoke();

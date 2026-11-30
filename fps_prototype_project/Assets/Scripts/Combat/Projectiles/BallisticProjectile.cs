@@ -115,7 +115,7 @@ namespace FPS
             _moveSpeed = _stats.MoveSpeed;
             _velocity = transform.forward * _moveSpeed;
             //_collidersHit.Clear();
-            _healthsHit.Clear();
+            //_healthsHit.Clear();
             //UpdateScale();
             //InitAccelerationParameters();
         }

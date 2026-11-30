@@ -11,7 +11,7 @@ public class HitscanProjectile : AbstractProjectile
     [SerializeField] SphereCollider _dummyCollider = null;
 
     private readonly RaycastHit[] _results = new RaycastHit[9];
-    private readonly List<RaycastHit> _collidersHit = new();
+    private readonly List<RaycastHit> _hitsList = new();
 
     public event UnityAction<List<RaycastHit>> OnCastEnd = null;
 
@@ -26,7 +26,7 @@ public class HitscanProjectile : AbstractProjectile
     public override void Init(ShootInfo _newShootModel)
     {
         base.Init(_newShootModel);
-        _collidersHit.Clear();
+        //_collidersHit.Clear();
 
         int _hits = Physics.SphereCastNonAlloc(transform.position, _dummyCollider.radius, transform.forward,
             _results, _stats.MaxCastDistance, _so.LayerMask, _triggerInteraction);
@@ -52,7 +52,7 @@ public class HitscanProjectile : AbstractProjectile
 
             TryDamage(_health, _raycastHit, _raycastHit.distance);
 
-            _collidersHit.Add(_raycastHit);
+            _hitsList.Add(_raycastHit);
             SendRaycastHitEvent(_raycastHit);
             IncreasePierceCount();
 
@@ -62,7 +62,7 @@ public class HitscanProjectile : AbstractProjectile
             }
         }
 
-        OnCastEnd?.Invoke(_collidersHit);
+        OnCastEnd?.Invoke(_hitsList);
         StartCoroutine(DestroyRoutine());
     }
 }
