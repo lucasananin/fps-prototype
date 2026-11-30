@@ -9,6 +9,7 @@ namespace FPS
         [SerializeField] private PlayerInputReader _inputReader;
         [SerializeField] private AimFriction _aimFriction;
         [SerializeField] private AimStickiness _aimStickiness;
+        [SerializeField] private AimZoom _aimZoom;
 
         [Header("Look Settings")]
         [SerializeField] private float _mouseSensitivity = 0.1f;
@@ -56,6 +57,9 @@ namespace FPS
 
             var sensitivity = isMouse ? _mouseSensitivity : _gamepadSensitivity;
             sensitivity *= GetFrictionMultiplier(isMouse);
+
+            if (_aimZoom != null)
+                sensitivity *= _aimZoom.SensitivityMultiplier;
 
             float horizontalInput = lookInput.x * sensitivity * deltaTime;
             float verticalInput = lookInput.y * sensitivity * deltaTime;

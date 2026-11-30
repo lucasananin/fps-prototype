@@ -604,7 +604,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp-firstpass::FPS.HealthPiece
   _health: {fileID: 612923015}
-  _damageMultiplier: 10
+  _damageMultiplier: 2
 --- !u!1001 &174543758
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3417,6 +3417,7 @@ MonoBehaviour:
   _inputReader: {fileID: 787119901}
   _aimFriction: {fileID: 787119908}
   _aimStickiness: {fileID: 787119909}
+  _aimZoom: {fileID: 787119913}
   _mouseSensitivity: 0.1
   _gamepadSensitivity: 150
   _minPitch: -90
@@ -3691,6 +3692,7 @@ MonoBehaviour:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+  _aimSensitivityMultiplier: 0.25
 --- !u!1 &787292430
 GameObject:
   m_ObjectHideFlags: 0
