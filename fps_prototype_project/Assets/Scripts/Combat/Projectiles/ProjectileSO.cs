@@ -37,7 +37,7 @@ namespace FPS
         //[SerializeField] bool _canDamageSource = false;
 
         [Header("// Piercing")]
-        [SerializeField, Range(1, 99)] int _maxPierceCount = 1;
+        [SerializeField, Range(1, 10)] int _maxPierceCount = 1;
         //[SerializeField] TagCollection _blockPierceTags = null;
 
         //[Header("// Auto Aim")]

@@ -41,22 +41,21 @@ public class HitscanProjectile : AbstractProjectile
             var _raycastHit = _results[i];
             var _colliderHit = _raycastHit.collider;
 
-            _colliderHit.transform.root.TryGetComponent(out AbstractHealth _mainHealth);
-
             if (HasHitSource(_colliderHit.gameObject)) continue;
+            if (_colliderHit.TryGetComponent(out HealthPiece _healthPiece) && !HasDamageableTag(_colliderHit.gameObject)) continue;
+
+            AbstractHealth _mainHealth = null;
+            if (_healthPiece != null) _mainHealth = _healthPiece.Health;
             if (_mainHealth != null && _healthsHit.Contains(_mainHealth)) continue;
-            if (_colliderHit.TryGetComponent(out HealthPiece _health) && !HasDamageableTag(_colliderHit.gameObject)) continue;
+            if (_mainHealth != null) _healthsHit.Add(_mainHealth);
 
-            if (_mainHealth != null)
-                _healthsHit.Add(_mainHealth);
-
-            TryDamage(_health, _raycastHit, _raycastHit.distance);
+            TryDamage(_healthPiece, _raycastHit, _raycastHit.distance);
 
             _hitsList.Add(_raycastHit);
             SendRaycastHitEvent(_raycastHit);
             IncreasePierceCount();
 
-            if (HasReachedMaxPierceCount() || _health == null /*HasBlockPierceTag(_colliderHit.gameObject)*/)
+            if (HasReachedMaxPierceCount() || _healthPiece == null /*HasBlockPierceTag(_colliderHit.gameObject)*/)
             {
                 break;
             }

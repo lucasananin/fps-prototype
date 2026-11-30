@@ -6,6 +6,8 @@ namespace lutilities.Damage
     {
         [SerializeField] AbstractHealth _health = null;
 
+        public AbstractHealth Health { get => _health; }
+
         private void OnValidate()
         {
             _health = transform.root.GetComponent<AbstractHealth>();

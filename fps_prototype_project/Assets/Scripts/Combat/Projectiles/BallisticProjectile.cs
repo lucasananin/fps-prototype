@@ -63,14 +63,17 @@ namespace FPS
                 var _raycastHit = _results[i];
                 var _colliderHit = _raycastHit.collider;
 
-                _colliderHit.transform.root.TryGetComponent(out AbstractHealth _mainHealth);
+                //_colliderHit.transform.root.TryGetComponent(out AbstractHealth _mainHealth);
 
                 if (HasHitSource(_colliderHit.gameObject)) continue;
-                if (_mainHealth != null && _healthsHit.Contains(_mainHealth)) continue;
                 //if (_collidersHit.Contains(_colliderHit)) continue;
-                if (_colliderHit.TryGetComponent(out HealthPiece _health) && !HasDamageableTag(_colliderHit.gameObject)) continue;
+                if (_colliderHit.TryGetComponent(out HealthPiece _healthPiece) && !HasDamageableTag(_colliderHit.gameObject)) continue;
 
-                if (HasChanceToToBounce() && _health == null /*&& HasBounceTag(_colliderHit.gameObject)*/)
+                AbstractHealth _mainHealth = null;
+                if (_healthPiece != null) _mainHealth = _healthPiece.Health;
+                if (_mainHealth != null && _healthsHit.Contains(_mainHealth)) continue;
+
+                if (HasChanceToToBounce() && _healthPiece == null /*&& HasBounceTag(_colliderHit.gameObject)*/)
                 {
                     TryBounce(_raycastHit);
 
@@ -83,16 +86,14 @@ namespace FPS
                 }
                 else
                 {
-
-                    if (_mainHealth != null)
-                        _healthsHit.Add(_mainHealth);
+                    if (_mainHealth != null) _healthsHit.Add(_mainHealth);
 
                     //_collidersHit.Add(_colliderHit);
-                    TryDamage(_health, _raycastHit, CalculateHitDistance(_raycastHit.point));
+                    TryDamage(_healthPiece, _raycastHit, CalculateHitDistance(_raycastHit.point));
                     SendRaycastHitEvent(_raycastHit);
                     IncreasePierceCount();
 
-                    if (HasReachedMaxPierceCount() || _health == null /*|| HasBlockPierceTag(_colliderHit.gameObject)*/)
+                    if (HasReachedMaxPierceCount() || _healthPiece == null /*|| HasBlockPierceTag(_colliderHit.gameObject)*/)
                     {
                         DestroyThis();
                         break;
