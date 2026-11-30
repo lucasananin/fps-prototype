@@ -40,8 +40,8 @@ MonoBehaviour:
     _spreadMode: 0
     _baseSpreadAngle: 0
     _spreadIncreasePerShot: 1
-    _maxAdditionalSpread: 10
-    _precisionRecoveryDelay: 0.2
+    _maxAdditionalSpread: 5
+    _precisionRecoveryDelay: 0.15
     _precisionRecoverySpeed: 30
     _recoilPitch: 1
     _recoilYaw: 0
@@ -59,7 +59,7 @@ MonoBehaviour:
     _explodeOnStop: 0
     _explodeOnTimerEnd: 0
     _maxPierceCount: 1
-    _moveSpeed: 100
+    _moveSpeed: 400
     _bounceChance: 0
     _maxBounces: 1
     _useGravity: 0
