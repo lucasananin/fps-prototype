@@ -16,6 +16,7 @@ namespace FPS
         [Header("Combat Actions")]
         [SerializeField] private InputActionReference _shootAction;
         [SerializeField] private InputActionReference _reloadAction;
+        [SerializeField] private InputActionReference _aim;
 
         private ControlSchemeTracker _controlSchemeTracker = null;
         private bool _jumpPressed;
@@ -29,6 +30,7 @@ namespace FPS
         public bool CrouchHeld { get; private set; }
         public InputAction ShootAction { get => _shootAction.action; }
         public InputAction ReloadAction { get => _reloadAction.action; }
+        public InputAction Aim { get => _aim.action; }
 
         private void Awake()
         {
