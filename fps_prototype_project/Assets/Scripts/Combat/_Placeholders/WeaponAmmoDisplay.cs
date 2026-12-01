@@ -11,7 +11,7 @@ namespace FPS
 
         private void Awake()
         {
-            _handler = FindFirstObjectByType<PlayerWeaponHandler>();
+            _handler = FindAnyObjectByType<PlayerWeaponHandler>();
         }
 
         private void LateUpdate()

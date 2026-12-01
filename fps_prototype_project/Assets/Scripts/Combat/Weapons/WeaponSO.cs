@@ -122,7 +122,7 @@ namespace FPS
         [SerializeField, Range(1f, 9f)] float _overheatDecreaseMultiplier = 2f;
 
         [Header("// Precision")]
-        [SerializeReference] ShootSpreadMode _spreadMode = default;
+        [SerializeField] ShootSpreadMode _spreadMode = default;
         [SerializeField, Range(0, 135)] float _baseSpreadAngle = 0;
         [SerializeField, Range(0f, 10f)] float _spreadIncreasePerShot = 1f;
         [SerializeField, Range(0f, 135f)] float _maxAdditionalSpread = 10f;

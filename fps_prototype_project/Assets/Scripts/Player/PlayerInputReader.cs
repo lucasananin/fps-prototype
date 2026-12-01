@@ -34,7 +34,7 @@ namespace FPS
 
         private void Awake()
         {
-            _controlSchemeTracker = FindFirstObjectByType<ControlSchemeTracker>();
+            _controlSchemeTracker = FindAnyObjectByType<ControlSchemeTracker>();
         }
 
         private void OnEnable()
