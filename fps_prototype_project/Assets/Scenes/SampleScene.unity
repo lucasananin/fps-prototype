@@ -901,7 +901,7 @@ MonoBehaviour:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
-  _smoothTime: 0.08
+  _smoothTime: 0.05
   _showDebugLine: 0
   _debugLineOffset: {x: 0.2, y: -0.15, z: 0}
   _debugLineWidth: 0.01
@@ -3471,10 +3471,35 @@ MonoBehaviour:
   _aimZoom: {fileID: 787119913}
   _mouseSensitivity: 0.1
   _gamepadSensitivity: 150
-  _minPitch: -90
-  _maxPitch: 90
+  _minPitch: -75
+  _maxPitch: 75
+  _recoilRecoveryDelay: 0
   _recoilRecoverySpeed: 1
-  _maxRecoilPitch: 15
+  _recoilRecoveryCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 2
+      outSlope: 2
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  _maxRecoilPitch: 5
   _maxRecoilYaw: 5
 --- !u!114 &787119901
 MonoBehaviour:
@@ -3603,7 +3628,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 15b8dd201c82bcc479fe90ae576775e8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FPS.AmmoHandler
-  _infiniteAmmo: 0
+  _infiniteAmmo: 1
   _initialAmmoPercentage: 10
   _soList:
   - {fileID: 11400000, guid: 1ab1f6580a9f376408bfb1cc3170c25a, type: 2}

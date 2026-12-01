@@ -41,7 +41,7 @@ MonoBehaviour:
     _baseSpreadAngle: 0
     _spreadIncreasePerShot: 1
     _maxAdditionalSpread: 5
-    _precisionRecoveryDelay: 0.15
+    _precisionRecoveryDelay: 0.12
     _precisionRecoverySpeed: 30
     _recoilPitch: 1
     _recoilYaw: 0

@@ -18,9 +18,13 @@ namespace FPS
         [SerializeField] private float _maxPitch = 90f;
 
         [Header("Recoil Settings")]
-        [SerializeField] private float _recoilRecoverySpeed = 8f;
+        [SerializeField] private float _recoilRecoveryDelay = 0.1f; // seconds after the last shot before recovery starts
+        [SerializeField] private float _recoilRecoverySpeed = 4f;
+        [SerializeField] private AnimationCurve _recoilRecoveryCurve = AnimationCurve.Linear(0f, 0.25f, 1f, 1f);
         [SerializeField] private float _maxRecoilPitch = 15f;
         [SerializeField] private float _maxRecoilYaw = 5f;
+
+        private float _lastRecoilTime = float.NegativeInfinity;
 
         private float _yaw;
         private float _pitch;
@@ -63,6 +67,13 @@ namespace FPS
 
             float horizontalInput = lookInput.x * sensitivity * deltaTime;
             float verticalInput = lookInput.y * sensitivity * deltaTime;
+
+            // in HandleLook, after computing verticalInput (positive = looking up)
+            if (verticalInput < 0f && _recoilPitch > 0f)
+            {
+                float cancel = Mathf.Min(_recoilPitch, -verticalInput);
+                _recoilPitch -= cancel;
+            }
 
             _yaw += horizontalInput;
             _pitch -= verticalInput;
@@ -108,12 +119,31 @@ namespace FPS
         {
             _recoilPitch = Mathf.Clamp(_recoilPitch + _pitchAmount, 0f, _maxRecoilPitch);
             _recoilYaw = Mathf.Clamp(_recoilYaw + _yawAmount, -_maxRecoilYaw, _maxRecoilYaw);
+            _lastRecoilTime = Time.time;
         }
 
         private void RecoverRecoil()
         {
-            _recoilPitch = Mathf.Lerp(_recoilPitch, 0f, _recoilRecoverySpeed * Time.deltaTime);
-            _recoilYaw = Mathf.Lerp(_recoilYaw, 0f, _recoilRecoverySpeed * Time.deltaTime);
+            if (Time.time < _lastRecoilTime + _recoilRecoveryDelay)
+                return;
+
+            _recoilPitch = RecoverAxis(_recoilPitch, _maxRecoilPitch);
+            _recoilYaw = RecoverAxis(_recoilYaw, _maxRecoilYaw);
+        }
+
+        private float RecoverAxis(float value, float maxValue)
+        {
+            if (value == 0f || maxValue <= 0f)
+                return 0f;
+
+            // 1 = full recoil, 0 = no recoil left
+            float remaining = Mathf.Clamp01(Mathf.Abs(value) / maxValue);
+
+            // Never let the speed reach 0, so MoveTowards always lands exactly on 0
+            float speedMultiplier = Mathf.Max(_recoilRecoveryCurve.Evaluate(remaining), 0.01f);
+
+            float step = maxValue * _recoilRecoverySpeed * speedMultiplier * Time.deltaTime;
+            return Mathf.MoveTowards(value, 0f, step);
         }
     }
 }
