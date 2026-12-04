@@ -7,7 +7,7 @@ namespace lutilities.Damage
         protected override void OnDamageTaken(DamageInfo damageInfo)
         {
             base.OnDamageTaken(damageInfo);
-            Debug.Log($"{name} took {damageInfo.Amount} damage!", this);
+            //Debug.Log($"{name} took {damageInfo.Amount} damage!", this);
         }
 
         protected override void OnDied()

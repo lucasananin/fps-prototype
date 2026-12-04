@@ -22,7 +22,7 @@ namespace lutilities.Damage
 
         public void TakeDamage(DamageInfo _damageInfo)
         {
-            //Debug.Log($"{name} took {_damageInfo.Amount} damage!", this);
+            Debug.Log($"{name} took {_damageInfo.Amount} damage!", this);
             _damageInfo.MultiplyAmount(_damageMultiplier);
             _health.TakeDamage(_damageInfo);
         }
