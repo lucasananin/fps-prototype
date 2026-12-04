@@ -53,6 +53,11 @@ namespace FPS
             {
                 _currentWeapon.ReloadMagazine();
             }
+
+            if (_input.ChangeWeapon.WasPerformedThisFrame())
+            {
+                ChangeToNextWeapon();
+            }
         }
 
         public void PullTrigger()

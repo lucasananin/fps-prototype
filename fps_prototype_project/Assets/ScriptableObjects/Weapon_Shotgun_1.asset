@@ -1,0 +1,68 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f14e637aab3370b47aa55ddc7dacfa99, type: 3}
+  m_Name: Weapon_Shotgun_1
+  m_EditorClassIdentifier: Assembly-CSharp::WeaponSO
+  _id: war-maker-mg
+  _displayName: War Maker
+  _typeName: Machine Gun
+  _prefab: {fileID: 0}
+  _projectileSO: {fileID: 11400000, guid: fcfe4f87d4505f1458db5baac5371813, type: 2}
+  _ammoSO: {fileID: 11400000, guid: 1ab1f6580a9f376408bfb1cc3170c25a, type: 2}
+  _stats:
+    _triggerType: 0
+    _damage: 1
+    _explosiveDamage: 10
+    _useLastShotBonus: 0
+    _lastShotMultiplier: 5
+    _useDistanceBonus: 1
+    maxBonusDistance: 3
+    minDamageMultiplier: 1
+    maxDamageMultiplier: 10
+    _fireRate: 0.01
+    _useCharge: 0
+    _chargeDuration: 1
+    _useHeat: 0
+    _maxHeat: 100
+    _heatPerShot: 3
+    _heatDecreasePerSecond: 10
+    _overheatDuration: 2
+    _overheatDecreaseMultiplier: 2
+    _spreadMode: 0
+    _baseSpreadAngle: 10
+    _spreadIncreasePerShot: 0
+    _maxAdditionalSpread: 0
+    _precisionRecoveryDelay: 0.12
+    _precisionRecoverySpeed: 30
+    _recoilPitch: 5
+    _recoilYaw: 0
+    _projectilesPerShot: 8
+    _ammoPerShot: 1
+    _magazineSize: 0
+    _autoFireOnFullCharge: 0
+    _burstRate: 1
+    _shotsPerBurst: 0
+  _projectileStats:
+    _destroyTimeRange: {x: 3, y: 3}
+    _explosionRadius: 5
+    _explodeOnHitAny: 0
+    _explodeOnHitDamageable: 0
+    _explodeOnStop: 0
+    _explodeOnTimerEnd: 0
+    _maxPierceCount: 1
+    _moveSpeed: 400
+    _bounceChance: 0
+    _maxBounces: 1
+    _useGravity: 0
+    _gravityMultiplier: 1
+    _bounceEnergyKept: 1
+    _maxCastDistance: 100

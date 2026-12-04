@@ -17,6 +17,7 @@ namespace FPS
         [SerializeField] private InputActionReference _shootAction;
         [SerializeField] private InputActionReference _reloadAction;
         [SerializeField] private InputActionReference _aim;
+        [SerializeField] private InputActionReference _changeWeapon;
 
         private ControlSchemeTracker _controlSchemeTracker = null;
         private bool _jumpPressed;
@@ -31,6 +32,7 @@ namespace FPS
         public InputAction ShootAction { get => _shootAction.action; }
         public InputAction ReloadAction { get => _reloadAction.action; }
         public InputAction Aim { get => _aim.action; }
+        public InputAction ChangeWeapon { get => _changeWeapon.action; }
 
         private void Awake()
         {
@@ -47,6 +49,8 @@ namespace FPS
             _crouchAction.action.Enable();
             _shootAction.action.Enable();
             _reloadAction.action.Enable();
+            _aim.action.Enable();
+            _changeWeapon.action.Enable();
 
             _jumpAction.action.performed += OnJumpPressed;
             _jumpAction.action.canceled += OnJumpReleased;
@@ -62,6 +66,8 @@ namespace FPS
             _crouchAction.action.Disable();
             _shootAction.action.Disable();
             _reloadAction.action.Disable();
+            _aim.action.Disable();
+            _changeWeapon.action.Disable();
 
             _jumpAction.action.performed -= OnJumpPressed;
             _jumpAction.action.canceled -= OnJumpReleased;

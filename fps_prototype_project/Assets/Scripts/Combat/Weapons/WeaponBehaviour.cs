@@ -1,4 +1,5 @@
 using System.Collections;
+using TMPro;
 using UnityEngine;
 using UnityEngine.Events;
 
@@ -458,6 +459,8 @@ namespace FPS
 
         public virtual void ResetRuntimeValues()
         {
+            _nextFire = _so.Stats.FireRate;
+            _nextBurst = _so.Stats.BurstRate;
             _chargeTimer = 0f;
             _isCharging = false;
             _isBursting = false;
