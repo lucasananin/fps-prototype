@@ -10,7 +10,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f14e637aab3370b47aa55ddc7dacfa99, type: 3}
-  m_Name: _Weapon_
+  m_Name: _Weapon-
   m_EditorClassIdentifier: Assembly-CSharp::WeaponSO
   _id: war-maker-mg
   _displayName: War Maker

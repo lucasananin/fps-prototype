@@ -9,9 +9,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 53192f9e31e62384ba947f86226c12c1, type: 3}
-  m_Name: Tags_Player_Damageables
-  m_EditorClassIdentifier: Assembly-CSharp-firstpass::lutilities.TagCollections.TagCollection
-  _tags:
-  - _value: Untagged
-  - _value: Enemy
+  m_Script: {fileID: 11500000, guid: 4fb0511ea4ce00c45b3442421862c039, type: 3}
+  m_Name: _Ammo-
+  m_EditorClassIdentifier: Assembly-CSharp::FPS.AmmoSO
+  _id: default
+  _displayName: Default
+  _maxAmount: 500
