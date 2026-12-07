@@ -2371,10 +2371,11 @@ GameObject:
   - component: {fileID: 612923013}
   - component: {fileID: 612923012}
   - component: {fileID: 612923011}
+  - component: {fileID: 612923017}
+  - component: {fileID: 612923016}
   - component: {fileID: 612923014}
   - component: {fileID: 612923015}
-  - component: {fileID: 612923016}
-  - component: {fileID: 612923017}
+  - component: {fileID: 612923018}
   m_Layer: 6
   m_Name: Scarecrow_1
   m_TagString: Enemy
@@ -2544,6 +2545,7 @@ MonoBehaviour:
   - rid: 3241000913535238408
   - rid: 3241000913535238409
   - rid: 3241000913535238539
+  - rid: 3241000913535238956
   m_OriginalGraph: {fileID: 0}
   m_IsInitialised: 0
   m_IsStarted: 0
@@ -2574,6 +2576,27 @@ MonoBehaviour:
           m_Value1: 850957538571196130
         Name: Animator
         m_Value: {fileID: 1401984582}
+    - rid: 3241000913535238956
+      type: {class: 'BlackboardVariable`1[[FPS.EnemyDetector, Assembly-CSharp]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 5624001417298914072
+          m_Value1: 3391860779935999905
+        Name: EnemyDetector
+        m_Value: {fileID: 612923018}
+--- !u!114 &612923018
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 612923010}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 761e070481890114083bfcd00dbe0d31, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FPS.EnemyDetector
+  _hasTarget: 0
 --- !u!1 &615117847
 GameObject:
   m_ObjectHideFlags: 0
