@@ -1804,6 +1804,14 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 7
       objectReference: {fileID: 0}
+    - target: {fileID: 5866666021909216657, guid: ce10a2a4ac53b834583e286e37c80512, type: 3}
+      propertyPath: m_Controller
+      value: 
+      objectReference: {fileID: 9100000, guid: 471206f44c06a3d4a8596c1248132ff2, type: 2}
+    - target: {fileID: 5866666021909216657, guid: ce10a2a4ac53b834583e286e37c80512, type: 3}
+      propertyPath: m_ApplyRootMotion
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 8817898888258712963, guid: ce10a2a4ac53b834583e286e37c80512, type: 3}
       propertyPath: m_Layer
       value: 7
@@ -2053,6 +2061,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 490967406}
+  - component: {fileID: 490967407}
   m_Layer: 0
   m_Name: Environment
   m_TagString: Untagged
@@ -2088,6 +2097,38 @@ Transform:
   - {fileID: 1843749020}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &490967407
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 490967405}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7a5ac11cc976e418e8d13136b07e1f52, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.AI.Navigation::Unity.AI.Navigation.NavMeshSurface
+  m_SerializedVersion: 0
+  m_AgentTypeID: 0
+  m_CollectObjects: 2
+  m_Size: {x: 10, y: 10, z: 10}
+  m_Center: {x: 0, y: 2, z: 0}
+  m_LayerMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_UseGeometry: 0
+  m_DefaultArea: 0
+  m_GenerateLinks: 0
+  m_IgnoreNavMeshAgent: 1
+  m_IgnoreNavMeshObstacle: 1
+  m_OverrideTileSize: 0
+  m_TileSize: 256
+  m_OverrideVoxelSize: 0
+  m_VoxelSize: 0.16666667
+  m_MinRegionArea: 2
+  m_NavMeshData: {fileID: 23800000, guid: e25e8007b4fb559489e0ca5b048bbc5d, type: 2}
+  m_BuildHeightMesh: 0
 --- !u!1 &508239026 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: -9070493210130169274, guid: ce10a2a4ac53b834583e286e37c80512, type: 3}
@@ -2332,6 +2373,8 @@ GameObject:
   - component: {fileID: 612923011}
   - component: {fileID: 612923014}
   - component: {fileID: 612923015}
+  - component: {fileID: 612923016}
+  - component: {fileID: 612923017}
   m_Layer: 6
   m_Name: Scarecrow_1
   m_TagString: Enemy
@@ -2462,6 +2505,75 @@ MonoBehaviour:
   _onHealthChanged:
     m_PersistentCalls:
       m_Calls: []
+--- !u!195 &612923016
+NavMeshAgent:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 612923010}
+  m_Enabled: 1
+  m_AgentTypeID: 0
+  m_Radius: 0.35
+  m_Speed: 3.5
+  m_Acceleration: 8
+  avoidancePriority: 50
+  m_AngularSpeed: 120
+  m_StoppingDistance: 0
+  m_AutoTraverseOffMeshLink: 1
+  m_AutoBraking: 1
+  m_AutoRepath: 1
+  m_Height: 2
+  m_BaseOffset: 0
+  m_WalkableMask: 1
+  m_ObstacleAvoidanceType: 4
+--- !u!114 &612923017
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 612923010}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f0038c16c34866b4f9e25c9c0dc0f7e6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.Behavior::Unity.Behavior.BehaviorGraphAgent
+  m_Graph: {fileID: -8995715498126419583, guid: 3186b95e8cb28d948827ac3d42e51f26, type: 2}
+  m_BlackboardVariableOverridesList:
+  - rid: 3241000913535238408
+  - rid: 3241000913535238409
+  - rid: 3241000913535238539
+  m_OriginalGraph: {fileID: 0}
+  m_IsInitialised: 0
+  m_IsStarted: 0
+  references:
+    version: 2
+    RefIds:
+    - rid: 3241000913535238408
+      type: {class: 'BlackboardVariable`1[[UnityEngine.GameObject, UnityEngine.CoreModule]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 1
+          m_Value1: 0
+        Name: Self
+        m_Value: {fileID: 612923010}
+    - rid: 3241000913535238409
+      type: {class: 'BlackboardVariable`1[[UnityEngine.Transform, UnityEngine.CoreModule]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 7435663890830278835
+          m_Value1: 18220949594022043824
+        Name: Target
+        m_Value: {fileID: 787119903}
+    - rid: 3241000913535238539
+      type: {class: 'BlackboardVariable`1[[UnityEngine.Animator, UnityEngine.AnimationModule]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 9063141718733529097
+          m_Value1: 850957538571196130
+        Name: Animator
+        m_Value: {fileID: 1401984582}
 --- !u!1 &615117847
 GameObject:
   m_ObjectHideFlags: 0
@@ -5404,6 +5516,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp-firstpass::lutilities.Damage.HealthPiece
   _health: {fileID: 612923015}
   _damageMultiplier: 1
+--- !u!95 &1401984582 stripped
+Animator:
+  m_CorrespondingSourceObject: {fileID: 5866666021909216657, guid: ce10a2a4ac53b834583e286e37c80512, type: 3}
+  m_PrefabInstance: {fileID: 426883687}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1477272864 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 3948933247560734027, guid: ce10a2a4ac53b834583e286e37c80512, type: 3}

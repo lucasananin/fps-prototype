@@ -13,7 +13,7 @@ namespace lutilities.Damage
         protected override void OnDied()
         {
             base.OnDied();
-            Debug.Log($"{name} died!", this);
+            //Debug.Log($"{name} died!", this);
         }
     }
 }
