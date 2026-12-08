@@ -2009,7 +2009,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &402709132
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3809,7 +3809,6 @@ MonoBehaviour:
   - rid: 3241000913535238539
   - rid: 3241000935669891290
   - rid: 3241000935669891291
-  - rid: 3241000935669891530
   m_OriginalGraph: {fileID: 0}
   m_IsInitialised: 0
   m_IsStarted: 0
@@ -3856,14 +3855,6 @@ MonoBehaviour:
           m_Value1: 11229150474223416225
         Name: Health
         m_Value: {fileID: 612923015}
-    - rid: 3241000935669891530
-      type: {class: 'BlackboardVariable`1[[OnDie, Assembly-CSharp]]', ns: Unity.Behavior, asm: Unity.Behavior}
-      data:
-        GUID:
-          m_Value0: 17038375888255362751
-          m_Value1: 13498247504229506919
-        Name: OnDie
-        m_Value: {fileID: 0}
 --- !u!114 &612923018
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -9253,7 +9244,7 @@ Camera:
     height: 1
   near clip plane: 0.01
   far clip plane: 1000
-  field of view: 45
+  field of view: 60
   orthographic: 0
   orthographic size: 5
   m_Depth: 0
@@ -11951,7 +11942,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &2110344725
 MonoBehaviour:
   m_ObjectHideFlags: 0
