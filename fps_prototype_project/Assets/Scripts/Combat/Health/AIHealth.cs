@@ -1,9 +1,10 @@
+using lutilities.Damage;
 using Unity.Behavior;
 using UnityEngine;
 
-namespace lutilities.Damage
+namespace FPS
 {
-    public class HealthComponent : AbstractHealth
+    public class AIHealth : AbstractHealth
     {
         private BehaviorGraphAgent _agent = null;
 
