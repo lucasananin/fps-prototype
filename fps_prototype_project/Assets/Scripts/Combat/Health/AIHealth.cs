@@ -1,17 +1,18 @@
 using lutilities.Damage;
 using Unity.Behavior;
-using UnityEngine;
 
 namespace FPS
 {
     public class AIHealth : AbstractHealth
     {
         private BehaviorGraphAgent _agent = null;
+        private EnemyDetector _detector = null;
 
         protected override void Awake()
         {
             base.Awake();
             _agent = GetComponent<BehaviorGraphAgent>();
+            _detector = GetComponent<EnemyDetector>();
         }
 
         protected override void OnDamageTaken(DamageInfo damageInfo)
@@ -23,6 +24,9 @@ namespace FPS
             {
                 evt.Value.SendEventMessage();
             }
+
+            if (_detector.CurrentTarget == null)
+                _detector.SetCurrentTarget(damageInfo.Instigator.GetComponentInChildren<Targetable>());
         }
 
         protected override void OnDied()

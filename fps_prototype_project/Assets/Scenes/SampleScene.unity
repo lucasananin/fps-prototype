@@ -2977,7 +2977,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f0038c16c34866b4f9e25c9c0dc0f7e6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.Behavior::Unity.Behavior.BehaviorGraphAgent
-  m_Graph: {fileID: -8995715498126419583, guid: 1aa6cca6854f63940b07e7d525ad6d23, type: 2}
+  m_Graph: {fileID: -8995715498126419583, guid: 6bbd9076de9ae054b8b2d3c4d525a706, type: 2}
   m_BlackboardVariableOverridesList:
   - rid: 3241000913535238408
   - rid: 3241000913535238409
@@ -3063,7 +3063,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FPS.EnemyDetector
   eyes: {fileID: 483085865}
-  viewDistance: 5
+  viewDistance: 0.1
   viewAngle: 100
   targetMask:
     serializedVersion: 2
@@ -3176,7 +3176,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 854ca3023cf378c4eae212774f3e7bac, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FPS.AiPatrol
-  _graphAgent: {fileID: 0}
   _points:
   - {fileID: 1084671677}
   - {fileID: 1854080801}
