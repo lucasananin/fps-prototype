@@ -14,9 +14,7 @@ public partial class AiRotateTowardsMovementAction : Action
     protected override Status OnStart()
     {
         if (_rotator == null)
-        {
             _rotator = GameObject.GetComponent<AiRotator>();
-        }
 
         return Status.Running;
     }

@@ -3149,6 +3149,7 @@ MonoBehaviour:
   _navAgent: {fileID: 612923016}
   _smoothness: 15
   _minSpeed: 0.1
+  _angleThreshold: 2
 --- !u!1 &615117847
 GameObject:
   m_ObjectHideFlags: 0
