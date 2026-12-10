@@ -2866,6 +2866,7 @@ GameObject:
   - component: {fileID: 612923018}
   - component: {fileID: 612923020}
   - component: {fileID: 612923023}
+  - component: {fileID: 612923024}
   m_Layer: 6
   m_Name: Enemy_1
   m_TagString: Enemy
@@ -2938,6 +2939,8 @@ Transform:
   m_Children:
   - {fileID: 1539821598}
   - {fileID: 483085865}
+  - {fileID: 1084671678}
+  - {fileID: 1854080802}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 180, z: 0}
 --- !u!195 &612923016
@@ -2951,7 +2954,7 @@ NavMeshAgent:
   m_AgentTypeID: 0
   m_Radius: 0.35
   m_Speed: 3.5
-  m_Acceleration: 8
+  m_Acceleration: 32
   avoidancePriority: 50
   m_AngularSpeed: 120
   m_StoppingDistance: 0
@@ -2982,6 +2985,7 @@ MonoBehaviour:
   - rid: 3241000935669891290
   - rid: 3241000935669891291
   - rid: 3241000939793417089
+  - rid: 3241000982371631931
   m_OriginalGraph: {fileID: 0}
   m_IsInitialised: 0
   m_IsStarted: 0
@@ -3036,6 +3040,16 @@ MonoBehaviour:
           m_Value1: 10388377650052550129
         Name: Collider
         m_Value: {fileID: 612923011}
+    - rid: 3241000982371631931
+      type: {class: 'BlackboardVariable`1[[System.Collections.Generic.List`1[[UnityEngine.GameObject, UnityEngine.CoreModule]], mscorlib]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 18212108204494972883
+          m_Value1: 12096328065360765581
+        Name: PatrolPoints
+        m_Value:
+        - {fileID: 1084671677}
+        - {fileID: 1854080801}
 --- !u!114 &612923018
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3049,7 +3063,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FPS.EnemyDetector
   eyes: {fileID: 483085865}
-  viewDistance: 10
+  viewDistance: 5
   viewAngle: 100
   targetMask:
     serializedVersion: 2
@@ -3150,6 +3164,22 @@ MonoBehaviour:
   _smoothness: 15
   _minSpeed: 0.1
   _angleThreshold: 2
+--- !u!114 &612923024
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 612923010}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 854ca3023cf378c4eae212774f3e7bac, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FPS.AiPatrol
+  _graphAgent: {fileID: 0}
+  _points:
+  - {fileID: 1084671677}
+  - {fileID: 1854080801}
 --- !u!1 &615117847
 GameObject:
   m_ObjectHideFlags: 0
@@ -5800,6 +5830,37 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1074093270}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &1084671677
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1084671678}
+  m_Layer: 6
+  m_Name: PatrolPoint_1
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1084671678
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1084671677}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 3, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 612923013}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1094126847
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -8185,6 +8246,37 @@ Transform:
   m_Children: []
   m_Father: {fileID: 490967406}
   m_LocalEulerAnglesHint: {x: -30, y: 0, z: 0}
+--- !u!1 &1854080801
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1854080802}
+  m_Layer: 6
+  m_Name: PatrolPoint_2
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1854080802
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1854080801}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -3, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 612923013}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1899048795
 GameObject:
   m_ObjectHideFlags: 0

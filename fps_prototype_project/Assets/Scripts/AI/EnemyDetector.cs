@@ -1,6 +1,5 @@
 using Unity.Behavior;
 using UnityEngine;
-using static UnityEngine.InputSystem.OnScreen.OnScreenStick;
 
 namespace FPS
 {
