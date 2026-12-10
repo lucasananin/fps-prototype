@@ -16,11 +16,6 @@ namespace FPS
             _navAgent.updateRotation = false;
         }
 
-        private void Update()
-        {
-            RotateToMovement();
-        }
-
         public void RotateToMovement()
         {
             var _movementDirection = _navAgent.desiredVelocity;

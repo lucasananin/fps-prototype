@@ -2862,7 +2862,6 @@ GameObject:
   - component: {fileID: 612923016}
   - component: {fileID: 612923022}
   - component: {fileID: 612923019}
-  - component: {fileID: 612923014}
   - component: {fileID: 612923021}
   - component: {fileID: 612923018}
   - component: {fileID: 612923020}
@@ -2939,27 +2938,8 @@ Transform:
   m_Children:
   - {fileID: 1539821598}
   - {fileID: 483085865}
-  - {fileID: 1584205668}
-  - {fileID: 912142339}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 180, z: 0}
---- !u!114 &612923014
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 612923010}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 49fca068fe163d9479ec991bb8b93bfe, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::FPS.PingPongMover
-  _rigidbody: {fileID: 612923012}
-  _pointA: {fileID: 1584205668}
-  _pointB: {fileID: 912142339}
-  _speed: 3
-  _waitTime: 0.5
 --- !u!195 &612923016
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -3167,7 +3147,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FPS.AiRotator
   _navAgent: {fileID: 612923016}
-  smoothness: 15
+  _smoothness: 15
   _minSpeed: 0.1
 --- !u!1 &615117847
 GameObject:
@@ -5595,37 +5575,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FPS.WeaponAmmoDisplay
   _text: {fileID: 700574742}
---- !u!1 &912142338
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 912142339}
-  m_Layer: 6
-  m_Name: PatrolPoint_2
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &912142339
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 912142338}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -2.5, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 612923013}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &957374746
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7722,37 +7671,6 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 1
   _depenetrationIterations: 3
---- !u!1 &1584205667
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1584205668}
-  m_Layer: 6
-  m_Name: PatrolPoint_1
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1584205668
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1584205667}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 2.5, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 612923013}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1604774620
 GameObject:
   m_ObjectHideFlags: 0
