@@ -1,34 +1,36 @@
 using UnityEngine;
-using UnityEngine.AI;
+//using UnityEngine.AI;
 
 namespace FPS
 {
     public class AiRotator : MonoBehaviour
     {
-        [SerializeField] NavMeshAgent _navAgent = null;
+        //[SerializeField] NavMeshAgent _navAgent = null;
         [SerializeField] private float _smoothness = 15f;
 
-        [Header("// ROTATE TOWARDS MOVEMENT")]
-        [SerializeField] float _minSpeed = 0.1f;
+        //[Header("// ROTATE TOWARDS MOVEMENT")]
+        //[SerializeField] float _minSpeed = 0.1f;
 
-        [Header("// ROTATE TOWARDS TARGET")]
-        [SerializeField] float _angleThreshold = 2f;
+        //[Header("// ROTATE TOWARDS TARGET")]
+        private float _angleThreshold = 2f;
 
-        private void Awake()
-        {
-            _navAgent.updateRotation = false;
-        }
+        public float AngleThreshold { get => _angleThreshold; set => _angleThreshold = value; }
 
-        public void RotateToMovement()
-        {
-            var _movementDirection = _navAgent.desiredVelocity;
-            _movementDirection.y = 0f;
+        //private void Awake()
+        //{
+        //    _navAgent.updateRotation = false;
+        //}
 
-            if (_movementDirection.sqrMagnitude > _minSpeed * _minSpeed)
-            {
-                RotateTo(_movementDirection);
-            }
-        }
+        //public void RotateToMovement()
+        //{
+        //    var _movementDirection = _navAgent.desiredVelocity;
+        //    _movementDirection.y = 0f;
+
+        //    if (_movementDirection.sqrMagnitude > _minSpeed * _minSpeed)
+        //    {
+        //        RotateTo(_movementDirection);
+        //    }
+        //}
 
         public void RotateTo(Vector3 _direction)
         {

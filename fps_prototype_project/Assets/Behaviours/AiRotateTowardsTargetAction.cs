@@ -10,6 +10,7 @@ using Action = Unity.Behavior.Action;
 public partial class AiRotateTowardsTargetAction : Action
 {
     [SerializeReference] public BlackboardVariable<Transform> Target;
+    [SerializeReference] public BlackboardVariable<float> AngleThreshold = new(2f);
 
     private AiRotator _rotator = null;
 
@@ -18,6 +19,7 @@ public partial class AiRotateTowardsTargetAction : Action
         if (_rotator == null)
             _rotator = GameObject.GetComponent<AiRotator>();
 
+        _rotator.AngleThreshold = AngleThreshold;
         return _rotator.IsAligned(Target.Value.transform) ? Status.Success : Status.Running;
     }
 

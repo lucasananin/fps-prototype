@@ -21,7 +21,7 @@ public partial class AiRotateTowardsMovementAction : Action
 
     protected override Status OnUpdate()
     {
-        _rotator.RotateToMovement();
+        //_rotator.RotateToMovement();
         return Status.Running;
     }
 

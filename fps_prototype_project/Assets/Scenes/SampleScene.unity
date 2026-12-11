@@ -2194,6 +2194,96 @@ MonoBehaviour:
   m_ShadowLayerMask: 1
   m_RenderingLayers: 1
   m_ShadowRenderingLayers: 1
+--- !u!1 &419326824
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 419326825}
+  - component: {fileID: 419326827}
+  - component: {fileID: 419326826}
+  m_Layer: 6
+  m_Name: Cube
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 0
+--- !u!4 &419326825
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 419326824}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 1}
+  m_LocalScale: {x: 0.3, y: 0.3, z: 2}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1783784542}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!23 &419326826
+MeshRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 419326824}
+  m_Enabled: 1
+  m_CastShadows: 1
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 2
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: 31321ba15b8f8eb4c954353edc038b1d, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 3
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_MaskInteraction: 0
+  m_AdditionalVertexStreams: {fileID: 0}
+--- !u!33 &419326827
+MeshFilter:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 419326824}
+  m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
 --- !u!1 &426020499
 GameObject:
   m_ObjectHideFlags: 0
@@ -3365,10 +3455,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: eb089f9ef58b58d4aafa70fe836550f2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FPS.AiRotator
-  _navAgent: {fileID: 612923016}
   _smoothness: 15
-  _minSpeed: 0.1
-  _angleThreshold: 2
 --- !u!114 &612923024
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7802,7 +7889,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: AstarPathfindingProject::AstarPath
   version: 1
   data:
-    dataString: UEsDBBQAAAgIAACon+saO0KNTwIAAA4FAAALACQAZ3JhcGgwLmpzb24KACAAAAAAAAEAGAAAgD7V3rGdAQCAPtXesZ0BAIA+1d6xnQGFVE1z2jAQ/SuMzk3GphCc3lpDSA8EJqSTCxdhrbEGWfLog49k+O9dyTZ2yaEnzNu3u2/frv1JuDQVZFbpueZsoRiQHwPin8m3QRd8hhPdKbnmH9By3jmzhSfRwHmllivEY59mVAlW8+yn3AlPjhB0kudKlzO2g1QZaxDOqTCAIa2sz5YIfQ7IqUk4N78f/ndwwacMpAX9P5aTmaBlBcyr7cjjlj2uaRLnaBjR/dhXV0Jw08gg9lyFMVNaGYdDIIFximMFAdH9BIEC+K6w+HfYT1/muQHbyNL0POUa/anrkl+qNq2kZl9rO1Dh4Cq+Lrn4Er2LQzjXqnxuu8aR72ALnu1f6TmjxvY87cPTTngcDDpSsadbAe8FyBc118pJhkGrnU91BobTXqnrZGkB2b7j1VpvQFd93U/c7ecSZj+lgpfb4OOoBtZCBb9HfhOgcTe/UXC4CtNUQNSL+GPgje7659MEnrg2FkMNXXp1W+W0p5JZ8MwP42yqtIQAN5orkFTY8wrL2NsF3sR6bW8iT9S/KE3zJtbe/01KgDt+FN2EVup4XZYp1HEBplg6K7iETrQPvKBPqZKyvq++J23a2umcZr20nePs39MikEQPySQZUYjjJMnpHZskD/Ho+3AcJY8wftyScHtc4pxUrGqhjT24NdkVl3hn7fdjMNe0CrfOND3O+UepepZzmat1pgHksq5wFQ4am+B7yWaMo0FrsJbLsG/yuSFCZXtgm2uhTZh0drKa9sGKH5T1wIak4aOxIR6+XvJKw4HD0fdu0y7k8hdQSwMEFAAACAgAAKif6wH3MtRtAAAAeAAAAAkAJABtZXRhLmpzb24KACAAAAAAAAEAGAAAgD7V3rGdAQCAPtXesZ0BAIA+1d6xnQGrVipLLSrOzM9TslIw0TPSMzTXUVBKL0osyCgGihiCOKWZKSB2tFKqhYGZhbmFSWKqoaGFRVqiboq5hZmhibGRqYGFZaqpZZJSLFB9SWVBql9ibipET0BiSUZaZl5KZl66nntRZoo7yGil2FoAUEsBAi0AFAAACAgAAKif6xo7Qo1PAgAADgUAAAsAJAAAAAAAAAAAAAAAAAAAAGdyYXBoMC5qc29uCgAgAAAAAAABABgAAIA+1d6xnQEAgD7V3rGdAQCAPtXesZ0BUEsBAi0AFAAACAgAAKif6wH3MtRtAAAAeAAAAAkAJAAAAAAAAAAAAAAAnAIAAG1ldGEuanNvbgoAIAAAAAAAAQAYAACAPtXesZ0BAIA+1d6xnQEAgD7V3rGdAVBLBQYAAAAAAgACALgAAABUAwAAAAA=
+    dataString: UEsDBBQAAAgIAACon+sw1LU/UgIAAA8FAAALACQAZ3JhcGgwLmpzb24KACAAAAAAAAEAGAAAgD7V3rGdAQCAPtXesZ0BAIA+1d6xnQGFVE1zmzAQ/SsenZsMpHZMemuJ4/SQ2BOnkwsXGS1GYyEx+oi/xv+9KwGGOoeejN++3X37duFEuDQ15FbpuebsRTEgP0bEP5Nvoz74DHu6UXLFj9BxPjizpSfRwHmjlivEY59mVAVW8/yn3AhPjhB0khdKVzO2gVQZaxAuqDCAIa2sz5YInUZk3yYc2t+j/x2d8SkHaUH/j+VkLmhVA/Nqe/KkY08amsQ5WkZ0O/HVlRDctDKIPdRhzJTWxuEQSGCc4lhBQHQ7RaAEvikt/r0bpi+KwoBtZWl6eOQa/Wnqkl+qMa2iZtto+6TCwUV8U/LlS/QmDuFCq+q56xpHvoMteb59o4ecGjvwdAg/9sLjYNCOii1dC/goQb6quVZOMgxa7XyqM3D3OCh1mSwtId/2vEbrFejqr/uJ+/2cw+z7VPBqHXwcN8BKqOD32G8CNO7mNwoOV2HaCoh6EX8MvNPN8HzawBPXxmKopUuvbq2c9lQyC575YZxNlZYQ4FZzDZIKe1hiGXu9wKvYoO1V5In6F6Vt3sa6+79KCXDPj6Kr0FLtLssypdq9gCkXzgouoRftA6/oU6qkbO5r6EmXtnK6oPkgbeM4+/e0CCTRfTJNxhTiOEkKesOmyX08/n43iZIHmDysSbg9LnFOKpaN0NYe3Jrsi0u8s+77MZprWodbZ5ru5vxYqYHlXBZqlWsAuWgqXISDxib4XrIZ42jQCqzlMuybnDIiVL4Fll0KZWHS2d5qmvVVMlLzT2U9kpE0fDUy4uHLKS81fHLY+eZdsTM5/wVQSwMEFAAACAgAAKif6wH3MtRtAAAAeAAAAAkAJABtZXRhLmpzb24KACAAAAAAAAEAGAAAgD7V3rGdAQCAPtXesZ0BAIA+1d6xnQGrVipLLSrOzM9TslIw0TPSMzTXUVBKL0osyCgGihiCOKWZKSB2tFKqhYGZhbmFSWKqoaGFRVqiboq5hZmhibGRqYGFZaqpZZJSLFB9SWVBql9ibipET0BiSUZaZl5KZl66nntRZoo7yGil2FoAUEsBAi0AFAAACAgAAKif6zDUtT9SAgAADwUAAAsAJAAAAAAAAAAAAAAAAAAAAGdyYXBoMC5qc29uCgAgAAAAAAABABgAAIA+1d6xnQEAgD7V3rGdAQCAPtXesZ0BUEsBAi0AFAAACAgAAKif6wH3MtRtAAAAeAAAAAkAJAAAAAAAAAAAAAAAnwIAAG1ldGEuanNvbgoAIAAAAAAAAQAYAACAPtXesZ0BAIA+1d6xnQEAgD7V3rGdAVBLBQYAAAAAAgACALgAAABXAwAAAAA=
     upgradeData: 
     file_cachedStartup: {fileID: 0}
     data_cachedStartup: 
@@ -9060,7 +9147,6 @@ GameObject:
   - component: {fileID: 1783784541}
   - component: {fileID: 1783784540}
   - component: {fileID: 1783784539}
-  - component: {fileID: 1783784538}
   - component: {fileID: 1783784537}
   - component: {fileID: 1783784536}
   - component: {fileID: 1783784535}
@@ -9077,7 +9163,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &1783784531
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -9100,15 +9186,12 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1783784530}
-  m_Enabled: 0
+  m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: eb089f9ef58b58d4aafa70fe836550f2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FPS.AiRotator
-  _navAgent: {fileID: 1783784538}
   _smoothness: 15
-  _minSpeed: 0.1
-  _angleThreshold: 2
 --- !u!114 &1783784533
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -9137,7 +9220,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FPS.EnemyDetector
   eyes: {fileID: 2115624743}
-  viewDistance: 0.1
+  viewDistance: 5
   viewAngle: 100
   targetMask:
     serializedVersion: 2
@@ -9207,28 +9290,6 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
---- !u!195 &1783784538
-NavMeshAgent:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1783784530}
-  m_Enabled: 0
-  m_AgentTypeID: 0
-  m_Radius: 0.35
-  m_Speed: 3.5
-  m_Acceleration: 32
-  avoidancePriority: 50
-  m_AngularSpeed: 120
-  m_StoppingDistance: 0
-  m_AutoTraverseOffMeshLink: 1
-  m_AutoBraking: 1
-  m_AutoRepath: 1
-  m_Height: 2
-  m_BaseOffset: 0
-  m_WalkableMask: 1
-  m_ObstacleAvoidanceType: 4
 --- !u!114 &1783784539
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -9250,7 +9311,6 @@ MonoBehaviour:
   - rid: 3241000935669891291
   - rid: 3241000939793417089
   - rid: 3241000982371631931
-  - rid: 3241000985569002344
   m_OriginalGraph: {fileID: 0}
   m_IsInitialised: 0
   m_IsStarted: 0
@@ -9315,14 +9375,6 @@ MonoBehaviour:
         m_Value:
         - {fileID: 426020499}
         - {fileID: 505154330}
-    - rid: 3241000985569002344
-      type: {class: 'BlackboardVariable`1[[UnityEngine.Transform, UnityEngine.CoreModule]]', ns: Unity.Behavior, asm: Unity.Behavior}
-      data:
-        GUID:
-          m_Value0: 11898818611741387878
-          m_Value1: 1179808691396545603
-        Name: MoveTarget
-        m_Value: {fileID: 426020500}
 --- !u!136 &1783784540
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -9390,6 +9442,7 @@ Transform:
   - {fileID: 2115624743}
   - {fileID: 426020500}
   - {fileID: 505154331}
+  - {fileID: 419326825}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 180, z: 0}
 --- !u!114 &1783784543
