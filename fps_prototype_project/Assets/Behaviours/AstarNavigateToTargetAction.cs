@@ -24,7 +24,7 @@ public partial class AstarNavigateToTargetAction : Action
         anim = anim != null ? anim : Agent.Value.GetComponent<AiAnimator>();
         ai = ai != null ? ai : Agent.Value.GetComponent<AIPath>();
 
-        ai.isStopped = false;
+        //ai.isStopped = false;
         ai.maxSpeed = Speed;
         ai.slowdownDistance = SlowDownDistance;
         ai.endReachedDistance = EndReachedDistance;
