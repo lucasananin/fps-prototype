@@ -4,7 +4,6 @@ using UnityEngine;
 using Action = Unity.Behavior.Action;
 using Unity.Properties;
 using FPS;
-using Pathfinding;
 
 [Serializable, GeneratePropertyBag]
 [NodeDescription(name: "AstarNavigateToTarget", story: "[Agent] navigates to [Target]", category: "Action", id: "cacccda1ee50aac08d5b4259f708b1c6")]
@@ -16,27 +15,21 @@ public partial class AstarNavigateToTargetAction : Action
     [SerializeReference] public BlackboardVariable<float> EndReachedDistance = new(0.2f);
     [SerializeReference] public BlackboardVariable<float> SlowDownDistance = new(0.6f);
 
-    private AIPath ai;
-    private AiAnimator anim;
+    private AiNavigator _nav;
 
     protected override Status OnStart()
     {
-        anim = anim != null ? anim : Agent.Value.GetComponent<AiAnimator>();
-        ai = ai != null ? ai : Agent.Value.GetComponent<AIPath>();
+        _nav = _nav != null ? _nav : Agent.Value.GetComponent<AiNavigator>();
 
-        //ai.isStopped = false;
-        ai.maxSpeed = Speed;
-        ai.slowdownDistance = SlowDownDistance;
-        ai.endReachedDistance = EndReachedDistance;
-        ai.destination = Target.Value.position;
-        ai.SearchPath();
+        _nav.Setup(Speed, SlowDownDistance, EndReachedDistance);
+        _nav.SetDestination(Target.Value.position);
 
         return Status.Running;
     }
 
     protected override Status OnUpdate()
     {
-        if (!ai.pathPending && (ai.reachedEndOfPath || !ai.hasPath))
+        if (_nav.HasReachedDestination())
         {
             return Status.Success;
         }
@@ -46,8 +39,7 @@ public partial class AstarNavigateToTargetAction : Action
 
     protected override void OnEnd()
     {
-        ai.destination = Agent.Value.transform.position;
-        ai.SearchPath();
+        _nav.ClearDestination();
     }
 }
 

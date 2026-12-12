@@ -5,6 +5,7 @@ using UnityEngine;
 using Action = Unity.Behavior.Action;
 using Unity.Properties;
 using Pathfinding;
+using FPS;
 
 [Serializable, GeneratePropertyBag]
 [NodeDescription(name: "AstarPatrol", story: "Patrol through [Waypoints] with [WaitTime] wait", category: "Action", id: "32870ed73bce16a5f0522a7cc8c38c16")]
@@ -16,28 +17,31 @@ public partial class AstarPatrolAction : Action
     [SerializeReference] public BlackboardVariable<float> EndReachedDistance = new(0.2f);
     [SerializeReference] public BlackboardVariable<float> SlowDownDistance = new(0.6f);
 
-    private AIPath _aiPath;
+    private AiNavigator _nav;
+    //private AIPath _aiPath;
     private int _currentWaypointIndex;
     private float _waitUntil;
     private bool _isWaiting;
 
     protected override Status OnStart()
     {
-        _aiPath = GameObject.GetComponent<AIPath>();
+        _nav = _nav != null ? _nav : GameObject.GetComponent<AiNavigator>();
+        //_aiPath = GameObject.GetComponent<AIPath>();
 
-        if (_aiPath == null || Waypoints?.Value == null || Waypoints.Value.Count == 0)
-        {
-            return Status.Failure;
-        }
+        //if (_nav == null || Waypoints?.Value == null || Waypoints.Value.Count == 0)
+        //{
+        //    return Status.Failure;
+        //}
 
         _currentWaypointIndex = 0;
         _isWaiting = false;
 
-        _aiPath.isStopped = false;
-        _aiPath.maxSpeed = Speed;
-        _aiPath.slowdownDistance = SlowDownDistance;
-        _aiPath.endReachedDistance = EndReachedDistance;
+        //_aiPath.isStopped = false;
+        //_aiPath.maxSpeed = Speed;
+        //_aiPath.slowdownDistance = SlowDownDistance;
+        //_aiPath.endReachedDistance = EndReachedDistance;
 
+        _nav.Setup(Speed, SlowDownDistance, EndReachedDistance);
         SetNextDestination();
 
         return Status.Running;
@@ -45,8 +49,8 @@ public partial class AstarPatrolAction : Action
 
     protected override Status OnUpdate()
     {
-        if (_aiPath == null)
-            return Status.Failure;
+        //if (_aiPath == null)
+        //    return Status.Failure;
 
         // Handle waiting at a waypoint.
         if (_isWaiting)
@@ -63,7 +67,8 @@ public partial class AstarPatrolAction : Action
         }
 
         // Wait until the agent reaches its destination.
-        if (_aiPath.pathPending || !_aiPath.reachedDestination)
+        //if (_aiPath.pathPending || !_aiPath.reachedDestination)
+        if (!_nav.HasReachedDestination())
             return Status.Running;
 
         // Stop at the current waypoint.
@@ -95,8 +100,9 @@ public partial class AstarPatrolAction : Action
             return;
 
         //_aiPath.isStopped = false;
-        _aiPath.destination = waypoint.transform.position;
-        _aiPath.SearchPath();
+        //_aiPath.destination = waypoint.transform.position;
+        //_aiPath.SearchPath();
+        _nav.SetDestination(waypoint.transform.position);
     }
 
     protected override void OnEnd()
@@ -105,7 +111,8 @@ public partial class AstarPatrolAction : Action
         //    _aiPath.isStopped = true;
 
         _isWaiting = false;
-        _aiPath.destination = GameObject.transform.position;
-        _aiPath.SearchPath();
+        //_aiPath.destination = GameObject.transform.position;
+        //_aiPath.SearchPath();
+        _nav.ClearDestination();
     }
 }

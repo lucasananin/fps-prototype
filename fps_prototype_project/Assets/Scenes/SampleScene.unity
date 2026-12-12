@@ -9152,6 +9152,7 @@ GameObject:
   - component: {fileID: 1783784535}
   - component: {fileID: 1783784534}
   - component: {fileID: 1783784533}
+  - component: {fileID: 1783784547}
   - component: {fileID: 1783784532}
   - component: {fileID: 1783784531}
   - component: {fileID: 1783784544}
@@ -9528,6 +9529,18 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FPS.AiAnimator
   dampTime: 0
+--- !u!114 &1783784547
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1783784530}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 29256f32240c7274b8351c78b636f83e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FPS.AiNavigator
 --- !u!114 &1792639468
 MonoBehaviour:
   m_ObjectHideFlags: 0
