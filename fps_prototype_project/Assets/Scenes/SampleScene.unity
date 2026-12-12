@@ -9528,7 +9528,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a8481ab35030d2c4a9e33d2989d97ae4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FPS.AiAnimator
-  dampTime: 0
+  _movementDampTime: 0
 --- !u!114 &1783784547
 MonoBehaviour:
   m_ObjectHideFlags: 0
