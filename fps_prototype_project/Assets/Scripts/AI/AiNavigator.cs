@@ -1,3 +1,4 @@
+using System;
 using Pathfinding;
 using UnityEngine;
 
@@ -34,6 +35,11 @@ namespace FPS
         public bool HasReachedDestination()
         {
             return !_aiPath.pathPending && (_aiPath.reachedEndOfPath || !_aiPath.hasPath);
+        }
+
+        internal void EnableRotation(bool value)
+        {
+            _aiPath.enableRotation = value;
         }
     }
 }

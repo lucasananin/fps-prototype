@@ -11,6 +11,8 @@ public partial class AiRotateTowardsTargetAction : Action
 {
     [SerializeReference] public BlackboardVariable<Transform> Target;
     [SerializeReference] public BlackboardVariable<float> AngleThreshold = new(2f);
+    [SerializeReference] public BlackboardVariable<bool> KeepRotating = new(false);
+    [SerializeReference] public BlackboardVariable<bool> DisableAIPathRotation = new(false);
 
     private AiRotator _rotator = null;
 
@@ -18,6 +20,8 @@ public partial class AiRotateTowardsTargetAction : Action
     {
         if (_rotator == null)
             _rotator = GameObject.GetComponent<AiRotator>();
+
+        if (KeepRotating) return Status.Running;
 
         _rotator.AngleThreshold = AngleThreshold;
         return _rotator.IsAligned(Target.Value.transform) ? Status.Success : Status.Running;
@@ -27,6 +31,8 @@ public partial class AiRotateTowardsTargetAction : Action
     {
         var target = Target.Value.transform;
         _rotator.RotateTo(target);
+
+        if (KeepRotating) return Status.Running;
 
         return _rotator.IsAligned(target) ? Status.Success : Status.Running;
     }

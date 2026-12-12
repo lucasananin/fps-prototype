@@ -13,13 +13,15 @@ namespace FPS
         [SerializeField] float checkInterval = 0.15f;
 
         private int myFaction = 1;
+        private readonly Collider[] hits = new Collider[16];   // preallocated, no GC
+        private float nextCheck, cosHalfFov;
 
         public Targetable CurrentTarget { get; private set; }
 
-        readonly Collider[] hits = new Collider[16];   // preallocated, no GC
-        float nextCheck, cosHalfFov;
-
-        void Awake() => cosHalfFov = Mathf.Cos(viewAngle * 0.5f * Mathf.Deg2Rad);
+        private void Awake()
+        {
+            cosHalfFov = Mathf.Cos(viewAngle * 0.5f * Mathf.Deg2Rad);
+        }
 
         private void Start()
         {
@@ -82,6 +84,11 @@ namespace FPS
                 if (!Physics.Linecast(origin, t.GetPoint(p), obstacleMask, QueryTriggerInteraction.Ignore))
                     return true;
             return false;
+        }
+
+        public bool IsCurrentTargetVisible()
+        {
+            return IsVisible(eyes.position, CurrentTarget);
         }
 
         public void SetCurrentTarget(Targetable _t)

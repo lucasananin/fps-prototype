@@ -10,7 +10,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 4fb0511ea4ce00c45b3442421862c039, type: 3}
-  m_Name: _Ammo-
+  m_Name: Ammo-1
   m_EditorClassIdentifier: Assembly-CSharp::FPS.AmmoSO
   _id: default
   _displayName: Default
