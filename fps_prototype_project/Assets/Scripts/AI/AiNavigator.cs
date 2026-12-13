@@ -1,4 +1,3 @@
-using System;
 using Pathfinding;
 using UnityEngine;
 
@@ -13,11 +12,12 @@ namespace FPS
             _aiPath = gameObject.GetComponent<AIPath>();
         }
 
-        public void Setup(float maxSpeed, float slowDownDistance, float endReachedDistance)
+        public void Setup(float maxSpeed, float slowDownDistance, float endReachedDistance, bool enableRotation)
         {
             _aiPath.maxSpeed = maxSpeed;
             _aiPath.slowdownDistance = slowDownDistance;
             _aiPath.endReachedDistance = endReachedDistance;
+            _aiPath.enableRotation = enableRotation;
         }
 
         public void SetDestination(Vector3 position)

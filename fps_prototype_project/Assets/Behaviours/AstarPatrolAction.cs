@@ -15,6 +15,7 @@ public partial class AstarPatrolAction : Action
     [SerializeReference] public BlackboardVariable<float> Speed = new(2f);
     [SerializeReference] public BlackboardVariable<float> EndReachedDistance = new(0.2f);
     [SerializeReference] public BlackboardVariable<float> SlowDownDistance = new(0.6f);
+    [SerializeReference] public BlackboardVariable<bool> EnableAstarRotation = new(true);
 
     private AiNavigator _nav;
     private int _currentWaypointIndex;
@@ -28,7 +29,7 @@ public partial class AstarPatrolAction : Action
         _currentWaypointIndex = 0;
         _isWaiting = false;
 
-        _nav.Setup(Speed, SlowDownDistance, EndReachedDistance);
+        _nav.Setup(Speed, SlowDownDistance, EndReachedDistance, EnableAstarRotation);
         SetNextDestination();
 
         return Status.Running;

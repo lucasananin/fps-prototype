@@ -14,6 +14,7 @@ public partial class AstarNavigateToTargetAction : Action
     [SerializeReference] public BlackboardVariable<float> Speed = new(2f);
     [SerializeReference] public BlackboardVariable<float> EndReachedDistance = new(0.2f);
     [SerializeReference] public BlackboardVariable<float> SlowDownDistance = new(0.6f);
+    [SerializeReference] public BlackboardVariable<bool> EnableAstarRotation = new(true);
 
     private AiNavigator _nav;
 
@@ -21,7 +22,7 @@ public partial class AstarNavigateToTargetAction : Action
     {
         _nav = _nav != null ? _nav : Agent.Value.GetComponent<AiNavigator>();
 
-        _nav.Setup(Speed, SlowDownDistance, EndReachedDistance);
+        _nav.Setup(Speed, SlowDownDistance, EndReachedDistance, EnableAstarRotation);
         _nav.SetDestination(Target.Value.position);
 
         return Status.Running;
