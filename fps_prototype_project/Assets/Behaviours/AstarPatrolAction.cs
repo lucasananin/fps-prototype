@@ -36,6 +36,8 @@ public partial class AstarPatrolAction : Action
 
     protected override Status OnUpdate()
     {
+        if (Waypoints.Value == null || Waypoints.Value.Count <= 0) return Status.Running;
+
         // Handle waiting at a waypoint.
         if (_isWaiting)
         {
@@ -74,6 +76,8 @@ public partial class AstarPatrolAction : Action
 
     private void SetNextDestination()
     {
+        if (Waypoints.Value == null || Waypoints.Value.Count <= 0) return;
+
         GameObject waypoint = Waypoints.Value[_currentWaypointIndex];
         _nav.SetDestination(waypoint.transform.position);
     }
