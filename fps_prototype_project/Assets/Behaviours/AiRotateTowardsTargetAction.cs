@@ -12,7 +12,6 @@ public partial class AiRotateTowardsTargetAction : Action
     [SerializeReference] public BlackboardVariable<Transform> Target;
     [SerializeReference] public BlackboardVariable<float> AngleThreshold = new(2f);
     [SerializeReference] public BlackboardVariable<bool> KeepRotating = new(false);
-    [SerializeReference] public BlackboardVariable<bool> DisableAIPathRotation = new(false);
 
     private AiRotator _rotator = null;
 

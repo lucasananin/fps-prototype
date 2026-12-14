@@ -1051,7 +1051,7 @@ Animator:
   m_GameObject: {fileID: 175177141}
   m_Enabled: 1
   m_Avatar: {fileID: 9000000, guid: ce10a2a4ac53b834583e286e37c80512, type: 3}
-  m_Controller: {fileID: 9100000, guid: 471206f44c06a3d4a8596c1248132ff2, type: 2}
+  m_Controller: {fileID: 22100000, guid: 5d60dd43d8d00ab47a5fe2efef28bdd8, type: 2}
   m_CullingMode: 0
   m_UpdateMode: 0
   m_ApplyRootMotion: 0
@@ -4075,7 +4075,6 @@ MonoBehaviour:
   - rid: 3241000935669891291
   - rid: 3241000939793417089
   - rid: 3241000982371631931
-  - rid: 3241000985569002344
   m_OriginalGraph: {fileID: 0}
   m_IsInitialised: 0
   m_IsStarted: 0
@@ -4140,14 +4139,6 @@ MonoBehaviour:
         m_Value:
         - {fileID: 1084671677}
         - {fileID: 1854080801}
-    - rid: 3241000985569002344
-      type: {class: 'BlackboardVariable`1[[UnityEngine.Transform, UnityEngine.CoreModule]]', ns: Unity.Behavior, asm: Unity.Behavior}
-      data:
-        GUID:
-          m_Value0: 11898818611741387878
-          m_Value1: 1179808691396545603
-        Name: MoveTarget
-        m_Value: {fileID: 1084671678}
 --- !u!114 &612923018
 MonoBehaviour:
   m_ObjectHideFlags: 0
