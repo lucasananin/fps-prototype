@@ -2883,6 +2883,37 @@ MonoBehaviour:
   m_MinRegionArea: 2
   m_NavMeshData: {fileID: 0}
   m_BuildHeightMesh: 0
+--- !u!1 &497053682
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 497053683}
+  m_Layer: 0
+  m_Name: SweepPoint_1
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &497053683
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 497053682}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: -0.55, z: -0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 892813527}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &505154330
 GameObject:
   m_ObjectHideFlags: 0
@@ -6268,7 +6299,7 @@ GameObject:
   - component: {fileID: 892813528}
   - component: {fileID: 892813531}
   m_Layer: 0
-  m_Name: Cylinder
+  m_Name: MeleeWeapon
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -6286,7 +6317,10 @@ Transform:
   m_LocalPosition: {x: -0.2, y: -0, z: 0}
   m_LocalScale: {x: 0.1, y: 0.25, z: 0.1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 497053683}
+  - {fileID: 1824324115}
+  - {fileID: 1269173607}
   m_Father: {fileID: 1116083660}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 90}
 --- !u!136 &892813528
@@ -6378,12 +6412,21 @@ MonoBehaviour:
   m_GameObject: {fileID: 892813526}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: af7662a8a874fbc4e9f381b5a4a081a4, type: 3}
+  m_Script: {fileID: 11500000, guid: 5d4fbd041382217439b6ca46cef9a22b, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp-firstpass::lutilities.Damage.DamageOnTrigger
-  _damage: 1
-  _damageOncePerTarget: 0
+  m_EditorClassIdentifier: Assembly-CSharp::lutilities.Damage.DamageOnSweep
+  _damage: 10
   _instigator: {fileID: 1783784530}
+  _sweepPoints:
+  - {fileID: 497053683}
+  - {fileID: 1824324115}
+  - {fileID: 1269173607}
+  _radius: 0.1
+  _hitLayers:
+    serializedVersion: 2
+    m_Bits: 193
+  _ignoreOwnHierarchy: 1
+  _drawGizmos: 1
 --- !u!1 &900785348
 GameObject:
   m_ObjectHideFlags: 0
@@ -7342,6 +7385,37 @@ CapsuleCollider:
   m_Height: 0.27686977
   m_Direction: 1
   m_Center: {x: 0, y: 0.13843489, z: 0}
+--- !u!1 &1269173606
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1269173607}
+  m_Layer: 0
+  m_Name: SweepPoint_3
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1269173607
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1269173606}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 1.16, z: -0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 892813527}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1271879353
 GameObject:
   m_ObjectHideFlags: 0
@@ -8935,6 +9009,7 @@ GameObject:
   - component: {fileID: 1783784544}
   - component: {fileID: 1783784543}
   - component: {fileID: 1783784546}
+  - component: {fileID: 1783784548}
   m_Layer: 6
   m_Name: Enemy_1*
   m_TagString: Enemy
@@ -9319,6 +9394,48 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 29256f32240c7274b8351c78b636f83e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FPS.AiNavigator
+--- !u!114 &1783784548
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1783784530}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 071c5854d12c9414c937cffde88e22c7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FPS.AiAnimEvents
+  OnBeginSweep:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 892813531}
+        m_TargetAssemblyTypeName: lutilities.Damage.DamageOnSweep, Assembly-CSharp
+        m_MethodName: BeginSweep
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+  OnEndSweep:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 892813531}
+        m_TargetAssemblyTypeName: lutilities.Damage.DamageOnSweep, Assembly-CSharp
+        m_MethodName: EndSweep
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &1792639468
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -9356,6 +9473,37 @@ CapsuleCollider:
   m_Height: 0.07756375
   m_Direction: 0
   m_Center: {x: 0.038781874, y: 0, z: 0}
+--- !u!1 &1824324114
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1824324115}
+  m_Layer: 0
+  m_Name: SweepPoint_2
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1824324115
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1824324114}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0.32, z: -0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 892813527}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1840539583
 MonoBehaviour:
   m_ObjectHideFlags: 0

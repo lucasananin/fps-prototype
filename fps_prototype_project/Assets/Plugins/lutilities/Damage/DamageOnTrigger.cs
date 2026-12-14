@@ -47,7 +47,6 @@ namespace lutilities.Damage
             );
 
             health.TakeDamage(damageInfo);
-            ResetHitTargets();
         }
 
         public void ResetHitTargets()
