@@ -8,6 +8,7 @@ namespace FPS
     {
         [SerializeField] protected WeaponSO _so = null;
         [SerializeField] protected Transform _muzzle = null;
+        [SerializeField] private float _minAimDistance = 1f; // extra distance past the muzzle
         //[SerializeField] private bool _alignToScreenCenter = true;
 
         private Camera _camera;
@@ -218,8 +219,6 @@ namespace FPS
             var _isLastShotFromMagazine = _so.UseMagazine() ? _magazineAmmo - _so.Stats.AmmoPerShot <= 0 : _ammoHandler.GetAmmoAmount(_so.AmmoSO) - _so.Stats.AmmoPerShot <= 0;
             return _isLastShotBeforeOverheat || _isLastShotFromMagazine;
         }
-
-        [SerializeField] private float _minAimDistance = 1f; // extra distance past the muzzle
 
         protected Quaternion GetAimRotation()
         {

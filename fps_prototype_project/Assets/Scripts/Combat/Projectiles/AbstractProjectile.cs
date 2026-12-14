@@ -262,5 +262,31 @@ namespace FPS
         {
             return Random.Range(0, 100) < _stats.BounceChance;
         }
+
+        protected static readonly IComparer<RaycastHit> _distanceComparer = Comparer<RaycastHit>.Create((a, b) => a.distance.CompareTo(b.distance));
+
+        /// <summary>
+        /// SphereCast returns point = (0,0,0) and distance = 0 when the sphere starts
+        /// overlapping a collider. Replace it with a usable point.
+        /// </summary>
+        protected static RaycastHit FixOverlapHit(RaycastHit hit, Vector3 origin)
+        {
+            if (hit.distance > 0f || hit.point != Vector3.zero)
+                return hit; // normal hit, nothing to fix
+
+            var col = hit.collider;
+            Vector3 point = origin;
+
+            // ClosestPoint only works on primitives and convex mesh colliders
+            bool supportsClosestPoint =
+                col is BoxCollider || col is SphereCollider || col is CapsuleCollider ||
+                (col is MeshCollider mc && mc.convex);
+
+            if (supportsClosestPoint)
+                point = col.ClosestPoint(origin);
+
+            hit.point = point; // RaycastHit.point has a setter
+            return hit;
+        }
     }
 }
