@@ -193,6 +193,9 @@ namespace FPS
             OnShoot?.Invoke();
         }
 
+        private bool _isBehindMuzzle = false;
+        private Vector3 _pointPosition = default;
+
         private void PrepareProjectile(ProjectileSO _projectileSO)
         {
             var _aimRotation = GetAimRotation();
@@ -201,7 +204,7 @@ namespace FPS
             {
                 var _position = CalculateProjectilePosition(_projectileSO);
                 var _rotation = _aimRotation * _so.GetProjectileRotation(_currentSpreadAngle, i);
-                var _projectileInstance = Instantiate(_projectileSO.Prefab, _position, _rotation);
+                var _projectileInstance = Instantiate(_projectileSO.Prefab, !_isBehindMuzzle ? _position : _pointPosition, _rotation);
                 var _shootInfo = new ShootInfo(_entitySource, this, _projectileSO, IsLastShot());
                 _projectileInstance.Init(_shootInfo);
             }
@@ -216,41 +219,49 @@ namespace FPS
             return _isLastShotBeforeOverheat || _isLastShotFromMagazine;
         }
 
+        [SerializeField] private float _minAimDistance = 1f; // extra distance past the muzzle
+
         protected Quaternion GetAimRotation()
         {
-            //if (!_alignToScreenCenter)
-            //    return transform.rotation;
-
             if (_camera == null)
                 _camera = Camera.main;
 
             if (_camera == null)
                 return transform.rotation;
 
-            Ray _ray = _camera.ViewportPointToRay(new Vector3(0.5f, 0.5f, 0f));
+            Ray ray = _camera.ViewportPointToRay(new Vector3(0.5f, 0.5f, 0f));
+            Vector3 aimPoint = ray.GetPoint(_maxAimDistance);
 
-            Vector3 _aimPoint;
-            if (Physics.Raycast(_ray, out RaycastHit _hit, _maxAimDistance, _aimMask, QueryTriggerInteraction.Ignore))
-                _aimPoint = _hit.point;
-            else
-                _aimPoint = _ray.GetPoint(_maxAimDistance);
+            if (Physics.Raycast(ray, out RaycastHit hit, _maxAimDistance, _aimMask, QueryTriggerInteraction.Ignore))
+            {
+                // How far the muzzle is along the camera's aim ray
+                float muzzleDepth = Vector3.Dot(_muzzle.position - ray.origin, ray.direction);
 
-            Vector3 _direction = _aimPoint - _muzzle.position;
+                // Only converge on the hit if it's clearly beyond the muzzle
+                if (hit.distance > muzzleDepth + _minAimDistance)
+                    aimPoint = hit.point;
+            }
 
-            // Aim point is too close or behind the muzzle (e.g. wall right in front of the camera)
-            if (_direction.sqrMagnitude < 0.01f || Vector3.Dot(_direction, _camera.transform.forward) < 0f)
-                return transform.rotation;
+            Vector3 direction = aimPoint - _muzzle.position;
 
-            return Quaternion.LookRotation(_direction, Vector3.up);
+            if (direction.sqrMagnitude < 0.0001f)
+                direction = ray.direction;
+
+            return Quaternion.LookRotation(direction.normalized, Vector3.up);
         }
 
         protected Vector3 CalculateProjectilePosition(ProjectileSO _projectileSO)
         {
-            var _spawnOffset = _projectileSO.SpawnPositionOffset;
-            Vector3 _xOffset = transform.right * _spawnOffset.x;
-            Vector3 _yOffset = transform.up * _spawnOffset.y;
-            Vector3 _zOffset = transform.forward * _spawnOffset.z;
-            return _muzzle.position + _xOffset + _yOffset + _zOffset;
+            Vector3 muzzlePos = _muzzle.position + _muzzle.forward * _projectileSO.SpawnPositionOffset.z;
+
+            if (_camera != null)
+            {
+                Vector3 camPos = _camera.transform.position;
+                if (Physics.Linecast(camPos, muzzlePos, out RaycastHit hit, _aimMask, QueryTriggerInteraction.Ignore))
+                    return hit.point + hit.normal * 0.01f; // spawn at the wall surface instead of behind it
+            }
+
+            return muzzlePos;
         }
 
         #region PRECISION
