@@ -25,6 +25,11 @@ namespace lutilities.Damage
                 _instigator = gameObject;
         }
 
+        private void OnDisable()
+        {
+            ResetHitTargets();
+        }
+
         private void OnTriggerEnter(Collider other)
         {
             AbstractHealth health = other.GetComponentInParent<AbstractHealth>();
@@ -42,6 +47,7 @@ namespace lutilities.Damage
             );
 
             health.TakeDamage(damageInfo);
+            ResetHitTargets();
         }
 
         public void ResetHitTargets()

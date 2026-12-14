@@ -17,8 +17,6 @@ namespace FPS
 
         private void Play()
         {
-            //InstantShow();
-            //Hide();
             ShowAndHide();
         }
     }

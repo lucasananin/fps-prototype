@@ -3,7 +3,7 @@ using Unity.Behavior;
 
 namespace FPS
 {
-    public class AIHealth : AbstractHealth
+    public class AiHealth : AbstractHealth
     {
         private BehaviorGraphAgent _agent = null;
         private EnemyDetector _detector = null;
