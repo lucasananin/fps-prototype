@@ -782,6 +782,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FPS.AiEntity
   _so: {fileID: 11400000, guid: 8ec6a5a4a62627b4ba0737a34c02b102, type: 2}
+  _graphAgent: {fileID: 0}
 --- !u!95 &175177152
 Animator:
   serializedVersion: 7
@@ -1969,6 +1970,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FPS.AiEntity
   _so: {fileID: 11400000, guid: cb65484e569a09741bc9cae153697075, type: 2}
+  _graphAgent: {fileID: 0}
 --- !u!195 &403413095
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -7823,7 +7825,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!114 &1783784531
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7928,6 +7930,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FPS.AiEntity
   _so: {fileID: 11400000, guid: 8ec6a5a4a62627b4ba0737a34c02b102, type: 2}
+  _graphAgent: {fileID: 1783784539}
 --- !u!95 &1783784537
 Animator:
   serializedVersion: 7

@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using FPS;
 using UnityEngine;
 
 namespace lutilities.Damage
@@ -12,7 +13,7 @@ namespace lutilities.Damage
     /// Sweep Points. Call BeginSweep() / EndSweep() from animation events.
     /// No collider or Rigidbody is needed on the weapon.
     /// </summary>
-    public class DamageOnSweep : MonoBehaviour
+    public class DamageOnSweep : MonoBehaviour, IGraphResettable
     {
         private const int BufferSize = 16;
         private const float MinSweepDistance = 0.0001f;
@@ -52,8 +53,7 @@ namespace lutilities.Damage
 
         private void OnDisable()
         {
-            _isSweeping = false;
-            ResetHitTargets();
+            OnGraphStarted();
         }
 
         // Runs after the Animator has posed the bones for this frame.
@@ -174,6 +174,12 @@ namespace lutilities.Damage
                 if (point != null)
                     Gizmos.DrawWireSphere(point.position, _radius);
             }
+        }
+
+        public void OnGraphStarted()
+        {
+            _isSweeping = false;
+            ResetHitTargets();
         }
     }
 }
