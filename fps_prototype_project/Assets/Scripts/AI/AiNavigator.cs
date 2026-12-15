@@ -33,10 +33,6 @@ namespace FPS
             _aiPath.canMove = false;
             _aiPath.isStopped = true;
             _aiPath.SetPath(null);
-            //_aiPath.Teleport(transform.position, true);
-            //_aiPath.destination = transform.position;
-            //_aiPath.SearchPath();
-            Debug.Log($"End");
         }
 
         public bool HasReachedDestination()

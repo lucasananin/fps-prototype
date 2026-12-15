@@ -8273,6 +8273,8 @@ MonoBehaviour:
   - rid: 3241000935669891291
   - rid: 3241000939793417089
   - rid: 3241000982371631931
+  - rid: 3241001095688356228
+  - rid: 3241001095688356229
   m_OriginalGraph: {fileID: 0}
   m_IsInitialised: 0
   m_IsStarted: 0
@@ -8337,6 +8339,22 @@ MonoBehaviour:
         m_Value:
         - {fileID: 426020499}
         - {fileID: 505154330}
+    - rid: 3241001095688356228
+      type: {class: 'BlackboardVariable`1[[System.Single, mscorlib]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 15231558841607192592
+          m_Value1: 5753452718092109929
+        Name: MinDistance
+        m_Value: 1
+    - rid: 3241001095688356229
+      type: {class: 'BlackboardVariable`1[[System.Single, mscorlib]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 5278007475923381262
+          m_Value1: 9335329331417233507
+        Name: SlowDownDistance
+        m_Value: 1.5
 --- !u!136 &1783784540
 CapsuleCollider:
   m_ObjectHideFlags: 0
