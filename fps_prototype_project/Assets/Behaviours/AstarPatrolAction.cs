@@ -8,29 +8,30 @@ using FPS;
 
 [Serializable, GeneratePropertyBag]
 [NodeDescription(name: "AstarPatrol", story: "Patrol through [Waypoints] with [WaitTime] wait", category: "Action", id: "32870ed73bce16a5f0522a7cc8c38c16")]
-public partial class AstarPatrolAction : Action
+public partial class AstarPatrolAction : AstarNavBase
 {
     [SerializeReference] public BlackboardVariable<List<GameObject>> Waypoints;
     [SerializeReference] public BlackboardVariable<float> WaitTime = new(1f);
-    [SerializeReference] public BlackboardVariable<float> Speed = new(2f);
-    [SerializeReference] public BlackboardVariable<float> EndReachedDistance = new(0.2f);
-    [SerializeReference] public BlackboardVariable<float> SlowDownDistance = new(0.6f);
-    [SerializeReference] public BlackboardVariable<bool> EnableAstarRotation = new(true);
-    [SerializeReference] public BlackboardVariable<bool> StopImmediatelyOnEnd = new(false);
+    //[SerializeReference] public BlackboardVariable<float> Speed = new(2f);
+    //[SerializeReference] public BlackboardVariable<float> EndReachedDistance = new(0.2f);
+    //[SerializeReference] public BlackboardVariable<float> SlowDownDistance = new(0.6f);
+    //[SerializeReference] public BlackboardVariable<bool> EnableAstarRotation = new(true);
+    //[SerializeReference] public BlackboardVariable<bool> StopImmediatelyOnEnd = new(false);
 
-    private AiNavigator _nav;
+    //private AiNavigator _nav;
     private int _currentWaypointIndex;
     private float _waitUntil;
     private bool _isWaiting;
 
     protected override Status OnStart()
     {
-        _nav = _nav != null ? _nav : GameObject.GetComponent<AiNavigator>();
+        base.OnStart();
+        //_nav = _nav != null ? _nav : GameObject.GetComponent<AiNavigator>();
 
         _currentWaypointIndex = 0;
         _isWaiting = false;
 
-        _nav.Setup(Speed, SlowDownDistance, EndReachedDistance, EnableAstarRotation);
+        //_nav.Setup(Speed, SlowDownDistance, EndReachedDistance, EnableAstarRotation);
         SetNextDestination();
 
         return Status.Running;
@@ -86,9 +87,10 @@ public partial class AstarPatrolAction : Action
 
     protected override void OnEnd()
     {
+        base.OnEnd();
         _isWaiting = false;
 
-        if (StopImmediatelyOnEnd)
-            _nav.StopAgent();
+        //if (StopImmediatelyOnEnd)
+        //    _nav.StopAgent();
     }
 }
