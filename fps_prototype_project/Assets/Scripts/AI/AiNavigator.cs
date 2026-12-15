@@ -22,14 +22,21 @@ namespace FPS
 
         public void SetDestination(Vector3 position)
         {
+            _aiPath.canMove = true;
+            _aiPath.isStopped = false;
             _aiPath.destination = position;
             _aiPath.SearchPath();
         }
 
-        public void ClearDestination()
+        public void StopAgent()
         {
-            _aiPath.destination = transform.position;
-            _aiPath.SearchPath();
+            _aiPath.canMove = false;
+            _aiPath.isStopped = true;
+            _aiPath.SetPath(null);
+            //_aiPath.Teleport(transform.position, true);
+            //_aiPath.destination = transform.position;
+            //_aiPath.SearchPath();
+            Debug.Log($"End");
         }
 
         public bool HasReachedDestination()

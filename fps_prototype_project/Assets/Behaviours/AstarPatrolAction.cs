@@ -16,6 +16,7 @@ public partial class AstarPatrolAction : Action
     [SerializeReference] public BlackboardVariable<float> EndReachedDistance = new(0.2f);
     [SerializeReference] public BlackboardVariable<float> SlowDownDistance = new(0.6f);
     [SerializeReference] public BlackboardVariable<bool> EnableAstarRotation = new(true);
+    [SerializeReference] public BlackboardVariable<bool> StopImmediatelyOnEnd = new(false);
 
     private AiNavigator _nav;
     private int _currentWaypointIndex;
@@ -86,6 +87,8 @@ public partial class AstarPatrolAction : Action
     protected override void OnEnd()
     {
         _isWaiting = false;
-        _nav.ClearDestination();
+
+        if (StopImmediatelyOnEnd)
+            _nav.StopAgent();
     }
 }

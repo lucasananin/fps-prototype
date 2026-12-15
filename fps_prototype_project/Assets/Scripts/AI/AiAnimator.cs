@@ -23,7 +23,7 @@ namespace FPS
 
         void LateUpdate()
         {
-            Vector3 worldVelocity = _aiPath.velocity;
+            Vector3 worldVelocity = _aiPath.canMove ? _aiPath.velocity : Vector3.zero;
 
             // Convert to the character's local space so "forward" always means
             // the direction the character is facing, no matter where it's heading.
