@@ -1,3 +1,4 @@
+using Unity.VisualScripting;
 using UnityEngine;
 
 namespace FPS
@@ -71,6 +72,10 @@ namespace FPS
             _line.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
             _line.receiveShadows = false;
             _line.material = new Material(Shader.Find("Sprites/Default"));
+
+            var _pos = Vector3.one * -12345;
+            _line.SetPosition(0, _pos);
+            _line.SetPosition(1, _pos);
         }
 
         private void UpdateDebugLine(bool hasHit)

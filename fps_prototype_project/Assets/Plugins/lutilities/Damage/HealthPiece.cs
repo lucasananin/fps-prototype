@@ -9,16 +9,19 @@ namespace lutilities.Damage
 
         public AbstractHealth Health { get => _health; }
 
-        private void OnValidate()
-        {
-            _health = transform.root.GetComponent<AbstractHealth>();
-        }
+        //private void OnValidate()
+        //{
+        //    _health = transform.root.GetComponent<AbstractHealth>();
+        //}
 
-        private void Awake()
-        {
-            if (_health == null)
-                _health = transform.root.GetComponent<AbstractHealth>();
-        }
+        //private void Awake()
+        //{
+        //    if (_health == null)
+        //        _health = transform.root.GetComponent<AbstractHealth>();
+
+        //    if (_health == null)
+        //        _health = transform.GetComponent<AbstractHealth>();
+        //}
 
         public void TakeDamage(DamageInfo _damageInfo)
         {
