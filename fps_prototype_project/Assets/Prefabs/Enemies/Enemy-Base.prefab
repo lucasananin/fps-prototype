@@ -232,6 +232,7 @@ GameObject:
   - component: {fileID: 7140011009395415187}
   - component: {fileID: 1796321313610224672}
   - component: {fileID: 8657066493561105228}
+  - component: {fileID: 2768666822974166155}
   m_Layer: 6
   m_Name: Enemy-Base
   m_TagString: Enemy
@@ -495,6 +496,7 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 1
   checkInterval: 0.15
+  _targetVariableName: EnemyTarget
 --- !u!114 &3671635498056525247
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -676,6 +678,20 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+--- !u!114 &2768666822974166155
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2233224001961981581}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 364ffa4c6a2dd4648ae064a64af62df8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FPS.AiWeaponHandler
+  _entitySource: {fileID: 4194569657141182932}
+  _weaponsList: []
 --- !u!1 &2706143550106808733
 GameObject:
   m_ObjectHideFlags: 0

@@ -7,7 +7,6 @@ namespace FPS
 {
     public class PlayerWeaponHandler : AbstractWeaponHandler
     {
-        [SerializeField] AbstractEntity _entitySource = null;
         [SerializeField] AmmoHandler _ammoHandler = null;
         [SerializeField] PlayerInputReader _input = null;
         [SerializeField, Range(1, 9)] int _maxWeaponAmount = 2;
@@ -16,12 +15,7 @@ namespace FPS
         [SerializeField] private float _maxAimDistance = 100f;
         [SerializeField] private LayerMask _aimMask = default;
 
-        [Header("// Debug")]
-        [SerializeField] List<WeaponBehaviour> _weaponsList = null;
-
         private Camera _camera = null;
-        private WeaponBehaviour _currentWeapon = null;
-        private int _currentWeaponIndex = 0;
         private bool _isWaitingChangeWeaponDelay = false;
 
         public event UnityAction OnWeaponAdded = null;
