@@ -3289,10 +3289,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FPS.PlayerWeaponHandler
   _entitySource: {fileID: 787119906}
-  _ammoHandler: {fileID: 787119907}
-  _input: {fileID: 787119901}
-  _maxWeaponAmount: 2
-  _changeWeaponInputDelay: 0.3
   _maxAimDistance: 100
   _aimMask:
     serializedVersion: 2
@@ -3300,6 +3296,10 @@ MonoBehaviour:
   _weaponsList:
   - {fileID: 1572981059}
   - {fileID: 1562047268}
+  _ammoHandler: {fileID: 787119907}
+  _input: {fileID: 787119901}
+  _maxWeaponAmount: 2
+  _changeWeaponInputDelay: 0.3
 --- !u!114 &787119906
 MonoBehaviour:
   m_ObjectHideFlags: 0

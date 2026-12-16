@@ -7,7 +7,11 @@ namespace FPS
     {
         private void Awake()
         {
-            _currentWeapon = _weaponsList[_currentWeaponIndex];
+            if (_weaponsList.Count <= 0) return;
+
+            //var _initInfo = new WeaponInitInfo(_entitySource, null, null, _aimMask, _maxAimDistance);
+            //_currentWeapon = _weaponsList[_currentWeaponIndex];
+            //_currentWeapon.Init(_initInfo);
         }
 
         public void Shoot()

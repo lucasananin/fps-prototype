@@ -35,9 +35,5 @@ public partial class AiRotateTowardsTargetAction : Action
 
         return _rotator.IsAligned(target) ? Status.Success : Status.Running;
     }
-
-    //protected override void OnEnd()
-    //{
-    //}
 }
 

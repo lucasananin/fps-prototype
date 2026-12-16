@@ -12,9 +12,6 @@ namespace FPS
         [SerializeField, Range(1, 9)] int _maxWeaponAmount = 2;
         [SerializeField, Range(0f, 1f)] float _changeWeaponInputDelay = 0.3f;
 
-        [SerializeField] private float _maxAimDistance = 100f;
-        [SerializeField] private LayerMask _aimMask = default;
-
         private Camera _camera = null;
         private bool _isWaitingChangeWeaponDelay = false;
 

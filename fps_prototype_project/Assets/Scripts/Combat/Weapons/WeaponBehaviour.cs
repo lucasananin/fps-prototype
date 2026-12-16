@@ -11,7 +11,7 @@ namespace FPS
         [SerializeField] private float _minAimDistance = 1f; // extra distance past the muzzle
         //[SerializeField] private bool _alignToScreenCenter = true;
 
-        private Camera _camera;
+        private Transform _camera;
         private LayerMask _aimMask = default;
         private float _maxAimDistance = 100f;
 
@@ -67,7 +67,7 @@ namespace FPS
         {
             _entitySource = _info.entity;
             _ammoHandler = _info.ammoHandler;
-            _camera = _info.camera;
+            _camera = _info.camera.transform;
             _aimMask = _info.aimMask;
             _maxAimDistance = _info.maxAimDistance;
             _playerLook = _camera != null ? _entitySource.GetComponent<PlayerLook>() : null;
@@ -222,13 +222,14 @@ namespace FPS
 
         protected Quaternion GetAimRotation()
         {
-            if (_camera == null)
-                _camera = Camera.main;
+            //if (_camera == null)
+            //    _camera = Camera.main;
 
             if (_camera == null)
                 return transform.rotation;
 
-            Ray ray = _camera.ViewportPointToRay(new Vector3(0.5f, 0.5f, 0f));
+            //Ray ray = _camera.ViewportPointToRay(new Vector3(0.5f, 0.5f, 0f));
+            Ray ray = new Ray(_camera.position, _camera.forward);
             Vector3 aimPoint = ray.GetPoint(_maxAimDistance);
 
             if (Physics.Raycast(ray, out RaycastHit hit, _maxAimDistance, _aimMask, QueryTriggerInteraction.Ignore))
@@ -255,7 +256,7 @@ namespace FPS
 
             if (_camera != null)
             {
-                Vector3 camPos = _camera.transform.position;
+                Vector3 camPos = _camera.position;
                 if (Physics.Linecast(camPos, muzzlePos, out RaycastHit hit, _aimMask, QueryTriggerInteraction.Ignore))
                     return hit.point + hit.normal * 0.01f; // spawn at the wall surface instead of behind it
             }

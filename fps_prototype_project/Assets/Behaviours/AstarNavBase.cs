@@ -11,7 +11,7 @@ public partial class AstarNavBase : Action
     [SerializeReference] public BlackboardVariable<float> EndReachedDistance = new(0.2f);
     [SerializeReference] public BlackboardVariable<float> SlowDownDistance = new(0.6f);
     [SerializeReference] public BlackboardVariable<bool> EnableAstarRotation = new(true);
-    [SerializeReference] public BlackboardVariable<bool> StopImmediatelyOnEnd = new(false);
+    [SerializeReference] public BlackboardVariable<bool> StopImmediatelyOnEnd = new(true);
 
     protected AiNavigator _nav;
 
