@@ -12,6 +12,9 @@ namespace FPS
         [SerializeField] LayerMask obstacleMask;   // walls/props only, NOT targets
         [SerializeField] float checkInterval = 0.15f;
 
+        [Header("// BEHAVIOUR GRAPH")]
+        [SerializeField] string _targetVariableName = "EnemyTarget";
+
         private int myFaction = 1;
         private readonly Collider[] hits = new Collider[16];   // preallocated, no GC
         private float nextCheck, cosHalfFov;
@@ -41,7 +44,7 @@ namespace FPS
                 if (CurrentTarget != null)
                 {
                     var behaviour = GetComponent<BehaviorGraphAgent>();
-                    behaviour.BlackboardReference.SetVariableValue("Target", CurrentTarget.transform);
+                    behaviour.BlackboardReference.SetVariableValue(_targetVariableName, CurrentTarget.transform);
                     //Debug.Log($"{CurrentTarget}");
                 }
             }
