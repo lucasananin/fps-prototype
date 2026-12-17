@@ -697,7 +697,7 @@ MonoBehaviour:
     m_Bits: 193
   _weaponsList: []
   _aim: {fileID: 3392860918963886717}
-  _aimOffset: {x: 0, y: 1, z: 0}
+  _aimOffset: {x: 0, y: -0.5, z: 0}
   _debug: 0
   _line: {fileID: 5598561535469488017}
 --- !u!1 &2706143550106808733

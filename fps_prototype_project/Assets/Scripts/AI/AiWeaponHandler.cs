@@ -1,4 +1,3 @@
-using System.Collections.Generic;
 using UnityEngine;
 
 namespace FPS
@@ -29,7 +28,7 @@ namespace FPS
         {
             if (_detector.CurrentTarget != null)
             {
-                var _targetPosition = _detector.CurrentTarget.transform.position + _aimOffset;
+                var _targetPosition = _detector.CurrentTarget.GetPoint(0) + _aimOffset;
                 _aim.LookAt(_targetPosition);
                 DebugLine(_targetPosition);
             }
@@ -37,8 +36,7 @@ namespace FPS
 
         public void Shoot()
         {
-            //_currentWeapon.Shoot();
-            Debug.Log($"SHOOT!");
+            _currentWeapon.Shoot();
         }
 
         private void DebugLine(Vector3 _endPosition)

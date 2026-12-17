@@ -20,8 +20,8 @@ MonoBehaviour:
   _ammoSO: {fileID: 11400000, guid: 1ab1f6580a9f376408bfb1cc3170c25a, type: 2}
   _stats:
     _triggerType: 0
-    _damage: 1
-    _explosiveDamage: 10
+    _damage: 10
+    _explosiveDamage: 99
     _useLastShotBonus: 0
     _lastShotMultiplier: 5
     _useDistanceBonus: 0

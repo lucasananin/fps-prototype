@@ -13,5 +13,4 @@ MonoBehaviour:
   m_Name: Entity-Enemy-1
   m_EditorClassIdentifier: Assembly-CSharp::FPS.PlayerEntitySO
   _faction: 1
-  _damageableTags: {fileID: 11400000, guid: 71e39f0944684664e926b841bfcf15ba, type: 2}
-  _opponentTags: {fileID: 0}
+  _damageableTags: {fileID: 11400000, guid: 6938bb5eac4c0f04b9ff9eebbd60600d, type: 2}

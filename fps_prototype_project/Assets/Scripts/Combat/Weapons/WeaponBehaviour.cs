@@ -37,6 +37,9 @@ namespace FPS
         protected float _currentSpreadAngle = 0f;
         protected float _precisionRecoveryTimer = 0f;
 
+        protected bool _isBehindMuzzle = false;
+        protected Vector3 _pointPosition = default;
+
         public event UnityAction<WeaponBehaviour> OnInit = null;
         public event UnityAction OnShoot = null;
         public event UnityAction OnPullTrigger = null;
@@ -193,9 +196,6 @@ namespace FPS
 
             OnShoot?.Invoke();
         }
-
-        private bool _isBehindMuzzle = false;
-        private Vector3 _pointPosition = default;
 
         private void PrepareProjectile(ProjectileSO _projectileSO)
         {
