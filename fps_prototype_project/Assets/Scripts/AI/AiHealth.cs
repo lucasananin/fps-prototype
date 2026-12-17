@@ -26,7 +26,10 @@ namespace FPS
             }
 
             if (_detector.CurrentTarget == null)
-                _detector.SetCurrentTarget(damageInfo.Instigator.GetComponentInChildren<Targetable>());
+            {
+                var _target = damageInfo.Instigator.GetComponentInChildren<Targetable>();
+                _detector.SetCurrentTarget(_target);
+            }
         }
 
         protected override void OnDied()

@@ -1,5 +1,6 @@
 using Unity.Behavior;
 using UnityEngine;
+using static UnityEngine.InputSystem.OnScreen.OnScreenStick;
 
 namespace FPS
 {
@@ -18,12 +19,14 @@ namespace FPS
         private int myFaction = 1;
         private readonly Collider[] hits = new Collider[16];   // preallocated, no GC
         private float nextCheck, cosHalfFov;
+        private BehaviorGraphAgent _graphAgent = null;
 
         public Targetable CurrentTarget { get; private set; }
 
         private void Awake()
         {
             cosHalfFov = Mathf.Cos(viewAngle * 0.5f * Mathf.Deg2Rad);
+            _graphAgent = GetComponent<BehaviorGraphAgent>();
         }
 
         private void Start()
@@ -37,17 +40,16 @@ namespace FPS
             if (Time.time < nextCheck) return;
             nextCheck = Time.time + checkInterval + Random.Range(0f, 0.05f);
 
-            if (CurrentTarget == null)
-            {
-                CurrentTarget = FindBestTarget();
+            if (CurrentTarget != null) return;
 
-                if (CurrentTarget != null)
-                {
-                    var behaviour = GetComponent<BehaviorGraphAgent>();
-                    behaviour.BlackboardReference.SetVariableValue(_targetVariableName, CurrentTarget.transform);
-                    //Debug.Log($"{CurrentTarget}");
-                }
+            CurrentTarget = FindBestTarget();
+
+            if (CurrentTarget != null)
+            {
+                SetCurrentTarget(CurrentTarget);
             }
+
+            //Debug.Log($"{CurrentTarget}");
         }
 
         Targetable FindBestTarget()
@@ -97,6 +99,12 @@ namespace FPS
         public void SetCurrentTarget(Targetable _t)
         {
             CurrentTarget = _t;
+            SetGraphVariable();
+        }
+
+        private void SetGraphVariable()
+        {
+            _graphAgent.BlackboardReference.SetVariableValue(_targetVariableName, CurrentTarget.transform);
         }
 
         internal Node.Status UpdateDetector()
