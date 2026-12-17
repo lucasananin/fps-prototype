@@ -196,7 +196,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5d4fbd041382217439b6ca46cef9a22b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::lutilities.Damage.DamageOnSweep
-  _damage: 10
+  _so: {fileID: 0}
   _instigator: {fileID: 2233224001961981581}
   _sweepPoints:
   - {fileID: 5487355721663124339}
@@ -461,6 +461,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FPS.AIHealth
   _maxHealth: 5
   _startAtFullHealth: 1
+  _currentHealth: 0
+  _isDead: 0
   _onDamageTaken:
     m_PersistentCalls:
       m_Calls: []
@@ -1240,66 +1242,99 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 1082271958561512970, guid: ce10a2a4ac53b834583e286e37c80512, type: 3}
       insertIndex: -1
       addedObject: {fileID: 3793787711898856043}
+    - targetCorrespondingSourceObject: {fileID: 1082271958561512970, guid: ce10a2a4ac53b834583e286e37c80512, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2974445455531152133}
     - targetCorrespondingSourceObject: {fileID: 3135921509060577837, guid: ce10a2a4ac53b834583e286e37c80512, type: 3}
       insertIndex: -1
       addedObject: {fileID: 2282239424192639470}
     - targetCorrespondingSourceObject: {fileID: 3135921509060577837, guid: ce10a2a4ac53b834583e286e37c80512, type: 3}
       insertIndex: -1
       addedObject: {fileID: 8461789036487103965}
+    - targetCorrespondingSourceObject: {fileID: 3135921509060577837, guid: ce10a2a4ac53b834583e286e37c80512, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 8535539148632606372}
     - targetCorrespondingSourceObject: {fileID: -6170625038081293824, guid: ce10a2a4ac53b834583e286e37c80512, type: 3}
       insertIndex: -1
       addedObject: {fileID: 5826664178832046407}
     - targetCorrespondingSourceObject: {fileID: -6170625038081293824, guid: ce10a2a4ac53b834583e286e37c80512, type: 3}
       insertIndex: -1
       addedObject: {fileID: 638377425681111124}
+    - targetCorrespondingSourceObject: {fileID: -6170625038081293824, guid: ce10a2a4ac53b834583e286e37c80512, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 8874375513058415705}
     - targetCorrespondingSourceObject: {fileID: -3086436065929644917, guid: ce10a2a4ac53b834583e286e37c80512, type: 3}
       insertIndex: -1
       addedObject: {fileID: 7155370656731936686}
     - targetCorrespondingSourceObject: {fileID: -3086436065929644917, guid: ce10a2a4ac53b834583e286e37c80512, type: 3}
       insertIndex: -1
       addedObject: {fileID: 7520780313162464931}
+    - targetCorrespondingSourceObject: {fileID: -3086436065929644917, guid: ce10a2a4ac53b834583e286e37c80512, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 8068253482428420214}
     - targetCorrespondingSourceObject: {fileID: -4332706925441422008, guid: ce10a2a4ac53b834583e286e37c80512, type: 3}
       insertIndex: -1
       addedObject: {fileID: 3042762608324386947}
     - targetCorrespondingSourceObject: {fileID: -4332706925441422008, guid: ce10a2a4ac53b834583e286e37c80512, type: 3}
       insertIndex: -1
       addedObject: {fileID: 4448448887469383814}
+    - targetCorrespondingSourceObject: {fileID: -4332706925441422008, guid: ce10a2a4ac53b834583e286e37c80512, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 4795092011151209875}
     - targetCorrespondingSourceObject: {fileID: -7657966619581158213, guid: ce10a2a4ac53b834583e286e37c80512, type: 3}
       insertIndex: -1
       addedObject: {fileID: 4898350383895267977}
     - targetCorrespondingSourceObject: {fileID: -7657966619581158213, guid: ce10a2a4ac53b834583e286e37c80512, type: 3}
       insertIndex: -1
       addedObject: {fileID: 8713510088845778058}
+    - targetCorrespondingSourceObject: {fileID: -7657966619581158213, guid: ce10a2a4ac53b834583e286e37c80512, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 8909000284811802732}
     - targetCorrespondingSourceObject: {fileID: 8817898888258712963, guid: ce10a2a4ac53b834583e286e37c80512, type: 3}
       insertIndex: -1
       addedObject: {fileID: 7898487401491751546}
     - targetCorrespondingSourceObject: {fileID: 8817898888258712963, guid: ce10a2a4ac53b834583e286e37c80512, type: 3}
       insertIndex: -1
       addedObject: {fileID: 971983489161713405}
+    - targetCorrespondingSourceObject: {fileID: 8817898888258712963, guid: ce10a2a4ac53b834583e286e37c80512, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 4516053815752377071}
     - targetCorrespondingSourceObject: {fileID: 3948933247560734027, guid: ce10a2a4ac53b834583e286e37c80512, type: 3}
       insertIndex: -1
       addedObject: {fileID: 5200878982108428355}
     - targetCorrespondingSourceObject: {fileID: 3948933247560734027, guid: ce10a2a4ac53b834583e286e37c80512, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1208615444205078408}
+    - targetCorrespondingSourceObject: {fileID: 3948933247560734027, guid: ce10a2a4ac53b834583e286e37c80512, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 5814749097485348317}
     - targetCorrespondingSourceObject: {fileID: -1552236528443304843, guid: ce10a2a4ac53b834583e286e37c80512, type: 3}
       insertIndex: -1
       addedObject: {fileID: 7420758849203913167}
     - targetCorrespondingSourceObject: {fileID: -1552236528443304843, guid: ce10a2a4ac53b834583e286e37c80512, type: 3}
       insertIndex: -1
       addedObject: {fileID: 7183244392045257206}
+    - targetCorrespondingSourceObject: {fileID: -1552236528443304843, guid: ce10a2a4ac53b834583e286e37c80512, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 5956124248111363954}
     - targetCorrespondingSourceObject: {fileID: -9070493210130169274, guid: ce10a2a4ac53b834583e286e37c80512, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1634103209376088424}
     - targetCorrespondingSourceObject: {fileID: -9070493210130169274, guid: ce10a2a4ac53b834583e286e37c80512, type: 3}
       insertIndex: -1
       addedObject: {fileID: 5831743711535655971}
+    - targetCorrespondingSourceObject: {fileID: -9070493210130169274, guid: ce10a2a4ac53b834583e286e37c80512, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2246396873876555251}
     - targetCorrespondingSourceObject: {fileID: -290750445479886849, guid: ce10a2a4ac53b834583e286e37c80512, type: 3}
       insertIndex: -1
       addedObject: {fileID: 7079100289255981200}
     - targetCorrespondingSourceObject: {fileID: -290750445479886849, guid: ce10a2a4ac53b834583e286e37c80512, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1458778981249243066}
+    - targetCorrespondingSourceObject: {fileID: -290750445479886849, guid: ce10a2a4ac53b834583e286e37c80512, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1907168925069867795}
   m_SourcePrefab: {fileID: 100100000, guid: ce10a2a4ac53b834583e286e37c80512, type: 3}
 --- !u!1 &19728964477276302 stripped
 GameObject:
@@ -1343,6 +1378,20 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp-firstpass::lutilities.Damage.HealthPiece
   _health: {fileID: 4135612545934408144}
   _damageMultiplier: 1
+--- !u!114 &1907168925069867795
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 19728964477276302}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dd6ccff7f81f4054ea67ba8cc1176c82, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HitVfxHolder
+  _prefab: {fileID: 6247187283104546242, guid: c9a7b71ed4847304782e81683f5f9d15, type: 3}
+  _isBlocked: 0
 --- !u!1 &139157696546790130 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 8817898888258712963, guid: ce10a2a4ac53b834583e286e37c80512, type: 3}
@@ -1385,6 +1434,20 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp-firstpass::lutilities.Damage.HealthPiece
   _health: {fileID: 4135612545934408144}
   _damageMultiplier: 1
+--- !u!114 &4516053815752377071
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 139157696546790130}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dd6ccff7f81f4054ea67ba8cc1176c82, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HitVfxHolder
+  _prefab: {fileID: 6247187283104546242, guid: c9a7b71ed4847304782e81683f5f9d15, type: 3}
+  _isBlocked: 0
 --- !u!1 &1280221277903551236 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: -1552236528443304843, guid: ce10a2a4ac53b834583e286e37c80512, type: 3}
@@ -1425,6 +1488,20 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp-firstpass::lutilities.Damage.HealthPiece
   _health: {fileID: 4135612545934408144}
   _damageMultiplier: 1
+--- !u!114 &5956124248111363954
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1280221277903551236}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dd6ccff7f81f4054ea67ba8cc1176c82, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HitVfxHolder
+  _prefab: {fileID: 6247187283104546242, guid: c9a7b71ed4847304782e81683f5f9d15, type: 3}
+  _isBlocked: 0
 --- !u!1 &3358521634751847418 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: -3086436065929644917, guid: ce10a2a4ac53b834583e286e37c80512, type: 3}
@@ -1467,6 +1544,20 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp-firstpass::lutilities.Damage.HealthPiece
   _health: {fileID: 4135612545934408144}
   _damageMultiplier: 1
+--- !u!114 &8068253482428420214
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3358521634751847418}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dd6ccff7f81f4054ea67ba8cc1176c82, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HitVfxHolder
+  _prefab: {fileID: 6247187283104546242, guid: c9a7b71ed4847304782e81683f5f9d15, type: 3}
+  _isBlocked: 0
 --- !u!1 &4066250598388220473 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: -4332706925441422008, guid: ce10a2a4ac53b834583e286e37c80512, type: 3}
@@ -1509,6 +1600,20 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp-firstpass::lutilities.Damage.HealthPiece
   _health: {fileID: 4135612545934408144}
   _damageMultiplier: 1
+--- !u!114 &4795092011151209875
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4066250598388220473}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dd6ccff7f81f4054ea67ba8cc1176c82, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HitVfxHolder
+  _prefab: {fileID: 6247187283104546242, guid: c9a7b71ed4847304782e81683f5f9d15, type: 3}
+  _isBlocked: 0
 --- !u!1 &5583468188311517754 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 3948933247560734027, guid: ce10a2a4ac53b834583e286e37c80512, type: 3}
@@ -1551,6 +1656,20 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp-firstpass::lutilities.Damage.HealthPiece
   _health: {fileID: 4135612545934408144}
   _damageMultiplier: 1
+--- !u!114 &5814749097485348317
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5583468188311517754}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dd6ccff7f81f4054ea67ba8cc1176c82, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HitVfxHolder
+  _prefab: {fileID: 6247187283104546242, guid: c9a7b71ed4847304782e81683f5f9d15, type: 3}
+  _isBlocked: 0
 --- !u!1 &5779275689882953052 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 3135921509060577837, guid: ce10a2a4ac53b834583e286e37c80512, type: 3}
@@ -1593,6 +1712,20 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp-firstpass::lutilities.Damage.HealthPiece
   _health: {fileID: 4135612545934408144}
   _damageMultiplier: 1
+--- !u!114 &8535539148632606372
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5779275689882953052}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dd6ccff7f81f4054ea67ba8cc1176c82, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HitVfxHolder
+  _prefab: {fileID: 6247187283104546242, guid: c9a7b71ed4847304782e81683f5f9d15, type: 3}
+  _isBlocked: 0
 --- !u!1 &5903254124649950577 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: -6170625038081293824, guid: ce10a2a4ac53b834583e286e37c80512, type: 3}
@@ -1635,6 +1768,20 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp-firstpass::lutilities.Damage.HealthPiece
   _health: {fileID: 4135612545934408144}
   _damageMultiplier: 1
+--- !u!114 &8874375513058415705
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5903254124649950577}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dd6ccff7f81f4054ea67ba8cc1176c82, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HitVfxHolder
+  _prefab: {fileID: 6247187283104546242, guid: c9a7b71ed4847304782e81683f5f9d15, type: 3}
+  _isBlocked: 0
 --- !u!4 &7062972063190732985 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 1852576806548013000, guid: ce10a2a4ac53b834583e286e37c80512, type: 3}
@@ -1680,6 +1827,20 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp-firstpass::lutilities.Damage.HealthPiece
   _health: {fileID: 4135612545934408144}
   _damageMultiplier: 1
+--- !u!114 &8909000284811802732
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7928715302580700106}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dd6ccff7f81f4054ea67ba8cc1176c82, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HitVfxHolder
+  _prefab: {fileID: 6247187283104546242, guid: c9a7b71ed4847304782e81683f5f9d15, type: 3}
+  _isBlocked: 0
 --- !u!1 &8409377179359179131 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 1082271958561512970, guid: ce10a2a4ac53b834583e286e37c80512, type: 3}
@@ -1720,6 +1881,20 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp-firstpass::lutilities.Damage.HealthPiece
   _health: {fileID: 4135612545934408144}
   _damageMultiplier: 1
+--- !u!114 &2974445455531152133
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8409377179359179131}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dd6ccff7f81f4054ea67ba8cc1176c82, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HitVfxHolder
+  _prefab: {fileID: 6247187283104546242, guid: c9a7b71ed4847304782e81683f5f9d15, type: 3}
+  _isBlocked: 0
 --- !u!1 &8768008310467030327 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: -9070493210130169274, guid: ce10a2a4ac53b834583e286e37c80512, type: 3}
@@ -1762,6 +1937,20 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp-firstpass::lutilities.Damage.HealthPiece
   _health: {fileID: 4135612545934408144}
   _damageMultiplier: 1
+--- !u!114 &2246396873876555251
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8768008310467030327}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dd6ccff7f81f4054ea67ba8cc1176c82, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HitVfxHolder
+  _prefab: {fileID: 6247187283104546242, guid: c9a7b71ed4847304782e81683f5f9d15, type: 3}
+  _isBlocked: 0
 --- !u!4 &8951926928209299610 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: ce10a2a4ac53b834583e286e37c80512, type: 3}

@@ -1,4 +1,5 @@
 using System;
+using lutilities.EditorAttributes;
 using UnityEngine;
 using UnityEngine.Events;
 
@@ -9,15 +10,14 @@ namespace lutilities.Damage
         [Header("Health")]
         [SerializeField, Min(1f)] protected float _maxHealth = 100f;
         [SerializeField] protected bool _startAtFullHealth = true;
+        [SerializeField, ReadOnly] protected float _currentHealth;
+        [SerializeField, ReadOnly] protected bool _isDead;
 
         [Header("Unity Events")]
-        [SerializeField] private DamageTakenEvent _onDamageTaken = new();
-        [SerializeField] private HealedEvent _onHealed = new();
-        [SerializeField] private UnityEvent _onDied = new();
-        [SerializeField] private HealthChangedEvent _onHealthChanged = new();
-
-        protected float _currentHealth;
-        protected bool _isDead;
+        [SerializeField] protected DamageTakenEvent _onDamageTaken = new();
+        [SerializeField] protected HealedEvent _onHealed = new();
+        [SerializeField] protected UnityEvent _onDied = new();
+        [SerializeField] protected HealthChangedEvent _onHealthChanged = new();
 
         // C# events (code subscriptions)
         public event UnityAction<AbstractHealth, DamageInfo> DamageTaken;
