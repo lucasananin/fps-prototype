@@ -18,8 +18,7 @@ namespace lutilities.Damage
         private const int BufferSize = 16;
         private const float MinSweepDistance = 0.0001f;
 
-        [Header("Damage")]
-        [SerializeField, Min(0f)] private float _damage = 10f;
+        [SerializeField] WeaponSO _so = null;
 
         [Header("Source")]
         [SerializeField] private GameObject _instigator;
@@ -153,7 +152,7 @@ namespace lutilities.Damage
             if (!_hitTargets.Add(health)) return;
 
             DamageInfo damageInfo = new(
-                amount: _damage,
+                amount: _so.Stats.Damage,
                 source: gameObject,
                 instigator: _instigator,
                 hitPoint: hitPoint,
