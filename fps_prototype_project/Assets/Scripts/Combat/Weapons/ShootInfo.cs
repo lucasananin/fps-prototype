@@ -5,18 +5,18 @@ namespace FPS
     [System.Serializable]
     public class ShootInfo
     {
-        [SerializeField] AbstractEntity _entitySource = null;
+        [SerializeField] AbstractEntity _sourceEntity = null;
         [SerializeField] WeaponBehaviour _weaponSource = null;
         [SerializeField] ProjectileSO _projectileSO = null;
         [SerializeField] bool _isLastShot = false;
 
-        public AbstractEntity EntitySource { get => _entitySource; }
+        public AbstractEntity SourceEntity { get => _sourceEntity; }
         public WeaponBehaviour WeaponSource { get => _weaponSource; }
         public ProjectileSO ProjectileSO { get => _projectileSO; }
 
-        public ShootInfo(AbstractEntity _entitySource, WeaponBehaviour _weaponSource, ProjectileSO _projectileSO, bool _isLastShot)
+        public ShootInfo(AbstractEntity _sourceEntity, WeaponBehaviour _weaponSource, ProjectileSO _projectileSO, bool _isLastShot)
         {
-            this._entitySource = _entitySource;
+            this._sourceEntity = _sourceEntity;
             this._weaponSource = _weaponSource;
             this._projectileSO = _projectileSO;
             this._isLastShot = _isLastShot;

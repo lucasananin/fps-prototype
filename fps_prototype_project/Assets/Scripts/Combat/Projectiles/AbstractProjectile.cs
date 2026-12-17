@@ -109,7 +109,7 @@ namespace FPS
                 if (HasObstacleBetween(_point, _colliderHit.transform.position))
                     _damageMultiplier *= 0.5f;
 
-                var _instigator = _shootInfo.EntitySource.gameObject;
+                var _instigator = _shootInfo.SourceEntity.gameObject;
                 var _damage = _shootInfo.GetExplosiveDamage() * GetAllyMultiplier(_healthPiece) * _damageMultiplier;
                 var _hitDirection = (_colliderHit.transform.position - transform.position).normalized;
                 var _damageInfo = new DamageInfo(_damage, gameObject, _instigator, _closestPoint, _hitDirection);
@@ -131,7 +131,7 @@ namespace FPS
         {
             if (_healthPiece == null) return;
 
-            var _instigator = _shootInfo.EntitySource.gameObject;
+            var _instigator = _shootInfo.SourceEntity.gameObject;
             var _damage = _shootInfo.GetDamage(_hitDistance) * GetAllyMultiplier(_healthPiece);
             var _damageInfo = new DamageInfo(_damage, gameObject, _instigator, _raycastHit.point, transform.forward);
             _healthPiece.TakeDamage(_damageInfo);
@@ -141,7 +141,7 @@ namespace FPS
         {
             if (_healthPiece.Health.TryGetComponent(out AbstractEntity _entity))
             {
-                return _entity.Faction == _shootInfo.EntitySource.Faction ? 0 : 1;
+                return _entity.Faction == _shootInfo.SourceEntity.Faction ? 0 : 1;
             }
 
             return 1;
@@ -222,7 +222,9 @@ namespace FPS
 
         public bool HasHitSource(GameObject _gameobjectHit)
         {
-            return _gameobjectHit == _shootInfo.EntitySource.gameObject;
+            var _source = _shootInfo.SourceEntity;
+            return _gameobjectHit == _source.gameObject 
+                || _gameobjectHit.transform.IsChildOf(_source.transform);
         }
 
         //public bool HasDamageableTag(GameObject _gameObjectHit)
