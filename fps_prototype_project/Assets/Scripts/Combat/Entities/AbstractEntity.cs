@@ -27,10 +27,10 @@ namespace FPS
         //    return _healthBehaviour.IsAlive();
         //}
 
-        public List<string> GetDamageableTags()
-        {
-            return _so.DamageableTags.GetTags();
-        }
+        //public List<string> GetDamageableTags()
+        //{
+        //    return _so.DamageableTags.GetTags();
+        //}
 
         //public List<string> GetOpponentTags()
         //{

@@ -55,9 +55,10 @@ namespace FPS
                 var _colliderHit = _raycastHit.collider;
 
                 if (HasHitSource(_colliderHit.gameObject)) continue;
-                if (_colliderHit.TryGetComponent(out HealthPiece _healthPiece) && !HasDamageableTag(_colliderHit.gameObject)) continue;
+                //if (_colliderHit.TryGetComponent(out HealthPiece _healthPiece) && !HasDamageableTag(_colliderHit.gameObject)) continue;
 
                 AbstractHealth _mainHealth = null;
+                _colliderHit.TryGetComponent(out HealthPiece _healthPiece);
                 if (_healthPiece != null) _mainHealth = _healthPiece.Health;
                 if (_mainHealth != null && _healthsHit.Contains(_mainHealth)) continue;
 

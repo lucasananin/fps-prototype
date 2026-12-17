@@ -16,7 +16,7 @@ namespace FPS
         [SerializeField] protected float _destroyTimer = 0f;
         [SerializeField] protected int _pierceCount = 0;
         [SerializeField] protected int _bounceCount = 0;
-        [SerializeField] protected List<string> _tagsList = null;
+        //[SerializeField] protected List<string> _tagsList = null;
 
         protected readonly Collider[] _explosionResults = new Collider[99];
         protected readonly RaycastHit[] _obstacleResults = new RaycastHit[99];
@@ -44,7 +44,7 @@ namespace FPS
             _stats = _shootInfoValue.WeaponSource.SO.ProjectileStats;
             _healthsHit.Clear();
             _healthsExploded.Clear();
-            UpdateTagsList();
+            //UpdateTagsList();
             SetDestroyTimer();
             //TryAutoRotate();
         }
@@ -110,7 +110,7 @@ namespace FPS
                     _damageMultiplier *= 0.5f;
 
                 var _instigator = _shootInfo.EntitySource.gameObject;
-                var _damage = _shootInfo.GetExplosiveDamage() * _damageMultiplier;
+                var _damage = _shootInfo.GetExplosiveDamage() * GetAllyMultiplier(_healthPiece) * _damageMultiplier;
                 var _hitDirection = (_colliderHit.transform.position - transform.position).normalized;
                 var _damageInfo = new DamageInfo(_damage, gameObject, _instigator, _closestPoint, _hitDirection);
                 _healthPiece.TakeDamage(_damageInfo);
@@ -127,14 +127,24 @@ namespace FPS
             return _hitObstacle;
         }
 
-        protected void TryDamage(HealthPiece _health, RaycastHit _raycastHit, float _hitDistance)
+        protected void TryDamage(HealthPiece _healthPiece, RaycastHit _raycastHit, float _hitDistance)
         {
-            if (_health == null) return;
+            if (_healthPiece == null) return;
 
             var _instigator = _shootInfo.EntitySource.gameObject;
-            var _damage = _shootInfo.GetDamage(_hitDistance);
+            var _damage = _shootInfo.GetDamage(_hitDistance) * GetAllyMultiplier(_healthPiece);
             var _damageInfo = new DamageInfo(_damage, gameObject, _instigator, _raycastHit.point, transform.forward);
-            _health.TakeDamage(_damageInfo);
+            _healthPiece.TakeDamage(_damageInfo);
+        }
+
+        private float GetAllyMultiplier(HealthPiece _healthPiece)
+        {
+            if (_healthPiece.Health.TryGetComponent(out AbstractEntity _entity))
+            {
+                return _entity.Faction == _shootInfo.EntitySource.Faction ? 0 : 1;
+            }
+
+            return 1;
         }
 
         //private void TryAutoRotate()
@@ -191,14 +201,14 @@ namespace FPS
             _bounceCount++;
         }
 
-        protected void UpdateTagsList()
-        {
-            _tagsList.Clear();
-            _tagsList.AddRange(_shootInfo.EntitySource.GetDamageableTags());
+        //protected void UpdateTagsList()
+        //{
+        //    _tagsList.Clear();
+        //    _tagsList.AddRange(_shootInfo.EntitySource.GetDamageableTags());
 
-            //if (_stats.CanDamageProjectiles)
-            //    _tagsList.Add(PROJECTILE_TAG);
-        }
+        //    //if (_stats.CanDamageProjectiles)
+        //    //    _tagsList.Add(PROJECTILE_TAG);
+        //}
 
         protected bool HasReachedMaxPierceCount()
         {
@@ -215,10 +225,10 @@ namespace FPS
             return _gameobjectHit == _shootInfo.EntitySource.gameObject;
         }
 
-        public bool HasDamageableTag(GameObject _gameObjectHit)
-        {
-            return GeneralMethods.HasAvailableTag(_gameObjectHit, _tagsList);
-        }
+        //public bool HasDamageableTag(GameObject _gameObjectHit)
+        //{
+        //    return GeneralMethods.HasAvailableTag(_gameObjectHit, _tagsList);
+        //}
 
         //public bool HasBounceTag(GameObject _gameObjectHit)
         //{
