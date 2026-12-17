@@ -67,7 +67,7 @@ namespace FPS
         {
             _entitySource = _info.entity;
             _ammoHandler = _info.ammoHandler;
-            _camera = _info.camera.transform;
+            _camera = _info.camera;
             _aimMask = _info.aimMask;
             _maxAimDistance = _info.maxAimDistance;
             _playerLook = _camera != null ? _entitySource.GetComponent<PlayerLook>() : null;
@@ -229,7 +229,7 @@ namespace FPS
                 return transform.rotation;
 
             //Ray ray = _camera.ViewportPointToRay(new Vector3(0.5f, 0.5f, 0f));
-            Ray ray = new Ray(_camera.position, _camera.forward);
+            Ray ray = new(_camera.position, _camera.forward);
             Vector3 aimPoint = ray.GetPoint(_maxAimDistance);
 
             if (Physics.Raycast(ray, out RaycastHit hit, _maxAimDistance, _aimMask, QueryTriggerInteraction.Ignore))

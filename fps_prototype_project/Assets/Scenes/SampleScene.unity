@@ -1249,12 +1249,24 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 848240535594125556, guid: e0bbf7835d5e3ea43a4759dcf399d6f9, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 1290625780132677960, guid: e0bbf7835d5e3ea43a4759dcf399d6f9, type: 3}
       propertyPath: m_Name
       value: Enemy-2
       objectReference: {fileID: 0}
     - target: {fileID: 1290625780132677960, guid: e0bbf7835d5e3ea43a4759dcf399d6f9, type: 3}
       propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2989123397652065102, guid: e0bbf7835d5e3ea43a4759dcf399d6f9, type: 3}
+      propertyPath: _eyes
+      value: 
+      objectReference: {fileID: 378866357}
+    - target: {fileID: 2989123397652065102, guid: e0bbf7835d5e3ea43a4759dcf399d6f9, type: 3}
+      propertyPath: _debug
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5843466718309895824, guid: e0bbf7835d5e3ea43a4759dcf399d6f9, type: 3}
@@ -1302,6 +1314,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: e0bbf7835d5e3ea43a4759dcf399d6f9, type: 3}
+--- !u!4 &378866357 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 2306657941697144248, guid: e0bbf7835d5e3ea43a4759dcf399d6f9, type: 3}
+  m_PrefabInstance: {fileID: 378866356}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &410087039
 GameObject:
   m_ObjectHideFlags: 0

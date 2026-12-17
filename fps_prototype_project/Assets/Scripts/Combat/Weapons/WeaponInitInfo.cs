@@ -6,11 +6,11 @@ namespace FPS
     {
         public AbstractEntity entity;
         public AmmoHandler ammoHandler;
-        public Camera camera;
+        public Transform camera;
         public LayerMask aimMask;
         public float maxAimDistance;
 
-        public WeaponInitInfo(AbstractEntity entity, AmmoHandler ammoHandler, Camera camera, LayerMask aimMask, float maxAimDistance)
+        public WeaponInitInfo(AbstractEntity entity, AmmoHandler ammoHandler, Transform camera, LayerMask aimMask, float maxAimDistance)
         {
             this.entity = entity;
             this.ammoHandler = ammoHandler;

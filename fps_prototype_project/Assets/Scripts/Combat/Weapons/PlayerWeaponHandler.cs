@@ -105,7 +105,7 @@ namespace FPS
         {
             if (_weaponsList.Count <= 0) return;
 
-            var _initInfo = new WeaponInitInfo(_entitySource, _ammoHandler, _camera, _aimMask, _maxAimDistance);
+            var _initInfo = new WeaponInitInfo(_entitySource, _ammoHandler, _camera.transform, _aimMask, _maxAimDistance);
             _currentWeapon = _weaponsList[_currentWeaponIndex];
             _currentWeapon.Init(_initInfo);
 
