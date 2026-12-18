@@ -7,9 +7,6 @@ namespace FPS
         [SerializeField] AbstractProjectile _projectile = null;
         [SerializeField] ParticleSystem _defaultVfx = null;
 
-        //[Header("// DECAL")]
-        //[SerializeField] GameObject _decalPrefab = null;
-
         private void OnValidate()
         {
             _projectile = GetComponent<AbstractProjectile>();
@@ -34,10 +31,6 @@ namespace FPS
             var _prefab = _holder == null ? _defaultVfx : _holder.Prefab;
             var _instance = Instantiate(_prefab, _hitInfo.point, Quaternion.identity);
             _instance.transform.forward = _hitInfo.normal;
-
-            //var _decal = _holder == null ? _decalPrefab : _holder.DecalPrefab;
-            //var _decalInstance = Instantiate(_decal, _hitInfo.point + _hitInfo.transform.forward * -0.05f, Quaternion.identity);
-            //_decalInstance.transform.forward = _hitInfo.normal;
         }
     }
 }
