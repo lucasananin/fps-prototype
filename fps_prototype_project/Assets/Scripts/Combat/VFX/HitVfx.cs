@@ -7,6 +7,9 @@ namespace FPS
         [SerializeField] AbstractProjectile _projectile = null;
         [SerializeField] ParticleSystem _defaultVfx = null;
 
+        [Header("// DECAL")]
+        [SerializeField] GameObject _decalPrefab = null;
+
         private void OnValidate()
         {
             _projectile = GetComponent<AbstractProjectile>();

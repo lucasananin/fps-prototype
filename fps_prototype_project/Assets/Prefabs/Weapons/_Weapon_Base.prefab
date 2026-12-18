@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 6358472333704122319}
   - component: {fileID: 4590902213457818482}
   m_Layer: 31
-  m_Name: Point Light
+  m_Name: MuzzleLight
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -139,6 +139,7 @@ GameObject:
   - component: {fileID: 2439619888282398069}
   - component: {fileID: 4909806811914527915}
   - component: {fileID: 4647494006809500947}
+  - component: {fileID: 4250132778268203582}
   m_Layer: 31
   m_Name: _Weapon_Base
   m_TagString: Untagged
@@ -187,7 +188,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1648579665668486660}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 15d1983dd9608f64ababc89945ad54bd, type: 3}
   m_Name: 
@@ -244,6 +245,36 @@ MonoBehaviour:
   _debugLineWidth: 0.01
   _freeColor: {r: 0, g: 1, b: 0, a: 1}
   _hitColor: {r: 1, g: 0, b: 0, a: 1}
+--- !u!114 &4250132778268203582
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1648579665668486660}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ae77530e61bcbe744bc695faae83cdad, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FPS.MuzzleFlashVfx
+  _spriteRenderer: {fileID: 5063076188786094660}
+  _light: {fileID: 6358472333704122319}
+  _duration: 0.1
+  _playOnStart: 0
+  _startScale: {x: 1, y: 1, z: 1}
+  _endScale: {x: 0, y: 0, z: 0}
+  _scaleEase: 6
+  _startAlpha: 1
+  _endAlpha: 0
+  _alphaEase: 6
+  _randomZRotation: {x: 0, y: 360}
+  _animateLightIntensity: 1
+  _startIntensity: 10
+  _endIntensity: 0
+  _lightIntensityEase: 6
+  _lightStartAlpha: 1
+  _lightEndAlpha: 0
+  _lightAlphaEase: 6
 --- !u!1 &2606206049452787086
 GameObject:
   m_ObjectHideFlags: 0
@@ -255,7 +286,7 @@ GameObject:
   - component: {fileID: 6113428101180482202}
   - component: {fileID: 5063076188786094660}
   m_Layer: 31
-  m_Name: circle393
+  m_Name: MuzzleSprite
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -271,7 +302,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0.133, y: -0.10099995, z: 0.782}
-  m_LocalScale: {x: 0.3, y: 0.3, z: 0.3}
+  m_LocalScale: {x: 0.6, y: 0.6, z: 0.6}
   m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 7018944704717117143}

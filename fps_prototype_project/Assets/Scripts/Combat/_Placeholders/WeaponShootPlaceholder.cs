@@ -12,20 +12,20 @@ namespace FPS
 
         private readonly List<int> _angles = new() { 45, 135, 225, 315, };
 
-        private void Awake()
-        {
-            _content.SetActive(false);
-        }
+        //private void Awake()
+        //{
+        //    _content.SetActive(false);
+        //}
 
-        private void OnEnable()
-        {
-            _weapon.OnShoot += Weapon_OnShoot;
-        }
+        //private void OnEnable()
+        //{
+        //    _weapon.OnShoot += Weapon_OnShoot;
+        //}
 
-        private void OnDisable()
-        {
-            _weapon.OnShoot -= Weapon_OnShoot;
-        }
+        //private void OnDisable()
+        //{
+        //    _weapon.OnShoot -= Weapon_OnShoot;
+        //}
 
         private void Weapon_OnShoot()
         {

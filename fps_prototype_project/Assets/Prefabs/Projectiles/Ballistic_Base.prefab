@@ -386,8 +386,8 @@ GameObject:
   - component: {fileID: 7911047677401967070}
   - component: {fileID: 6908632021696668795}
   - component: {fileID: 4686243445508069299}
-  - component: {fileID: -5598941562624617484}
   - component: {fileID: 8967048097756396531}
+  - component: {fileID: -5598941562624617484}
   m_Layer: 0
   m_Name: Ballistic_Base
   m_TagString: Untagged
@@ -474,7 +474,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FPS.BallisticProjectile
   _shootInfo:
-    _entitySource: {fileID: 0}
+    _sourceEntity: {fileID: 0}
     _weaponSource: {fileID: 0}
     _projectileSO: {fileID: 0}
     _isLastShot: 0
@@ -498,24 +498,9 @@ MonoBehaviour:
   _destroyTimer: 0
   _pierceCount: 0
   _bounceCount: 0
-  _tagsList: []
   _moveSpeed: 0
   _rb: {fileID: 7911047677401967070}
   _dummyCollider: {fileID: 6908632021696668795}
---- !u!114 &-5598941562624617484
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8658762403338029607}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1150792bfdf32124bbd0a12464215314, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::FPS.HitVfx
-  _projectile: {fileID: 4686243445508069299}
-  _defaultVfx: {fileID: 6247187283104546242, guid: 927650eeeca980649abd2e5929786bf7, type: 3}
 --- !u!114 &8967048097756396531
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -530,3 +515,17 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FPS.ProjectileExplosion
   _projectile: {fileID: 4686243445508069299}
   _simpleExplosionPrefab: {fileID: 4820556221068932533, guid: fe8a7994ce66182479498e4cc6471c94, type: 3}
+--- !u!114 &-5598941562624617484
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8658762403338029607}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1150792bfdf32124bbd0a12464215314, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FPS.HitVfx
+  _projectile: {fileID: 4686243445508069299}
+  _defaultVfx: {fileID: 6247187283104546242, guid: 927650eeeca980649abd2e5929786bf7, type: 3}
