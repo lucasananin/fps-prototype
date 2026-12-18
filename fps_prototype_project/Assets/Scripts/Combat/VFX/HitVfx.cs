@@ -4,10 +4,11 @@ namespace FPS
 {
     public class HitVfx : MonoBehaviour
     {
-        [SerializeField] AbstractProjectile _projectile = null;
         [SerializeField] ParticleSystem _defaultVfx = null;
 
-        private void OnValidate()
+        private AbstractProjectile _projectile = null;
+
+        private void Awake()
         {
             _projectile = GetComponent<AbstractProjectile>();
         }
@@ -26,9 +27,9 @@ namespace FPS
         {
             var _holder = _hitInfo.collider.GetComponent<HitVfxHolder>();
 
-            if (_holder != null && _holder.IsBlocked) return;
+            if (_holder != null && !_holder.CanSpawn) return;
 
-            var _prefab = _holder == null ? _defaultVfx : _holder.Prefab;
+            var _prefab = _holder == null ? _defaultVfx : _holder.ParticlePrefab;
             var _instance = Instantiate(_prefab, _hitInfo.point, Quaternion.identity);
             _instance.transform.forward = _hitInfo.normal;
         }

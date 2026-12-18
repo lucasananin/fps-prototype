@@ -1,4 +1,5 @@
 using DG.Tweening;
+using UnityEditor.PackageManager;
 using UnityEngine;
 using UnityEngine.Rendering.Universal;
 
@@ -37,31 +38,24 @@ namespace FPS
 
         public void Spawn(RaycastHit hit)
         {
-            if (_decalPrefab == null)
-                return;
+            if (_decalPrefab == null) return;
 
             Vector3 position = hit.point + hit.normal * _surfaceOffset;
-
-            Quaternion rotation = Quaternion.LookRotation(
-                -hit.normal,
-                Vector3.up
-            );
-
-            float randomRotation = Random.Range(
-                _randomZRotation.x,
-                _randomZRotation.y
-            );
-
+            Quaternion rotation = Quaternion.LookRotation(-hit.normal, Vector3.up);
+            float randomRotation = Random.Range(_randomZRotation.x, _randomZRotation.y);
             rotation *= Quaternion.Euler(0f, 0f, randomRotation);
 
-            var decalInstance = Instantiate(
-                _decalPrefab,
-                position,
-                rotation
-            );
+            var holder = hit.collider.GetComponent<HitVfxHolder>();
+
+            if (holder != null && !holder.CanSpawn) return;
+            if (holder != null && !holder.UseDecal) return;
+
+            var prefab = holder == null ? _decalPrefab : holder.DecalPrefab;
+            var decalInstance = Instantiate(prefab, position, rotation);
 
             if (decalInstance != null)
             {
+                decalInstance.transform.SetParent(hit.collider.transform);
                 decalInstance.fadeFactor = _decalPrefab.fadeFactor;
                 RandomizeSize(decalInstance);
 

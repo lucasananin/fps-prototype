@@ -1,12 +1,16 @@
 using UnityEngine;
+using UnityEngine.Rendering.Universal;
 
 public class HitVfxHolder : MonoBehaviour
 {
-    [SerializeField] ParticleSystem _prefab = null;
-    //[SerializeField] GameObject _decalPrefab = null;
-    [SerializeField] bool _isBlocked = false;
+    [SerializeField] ParticleSystem _particlePrefab = null;
+    [SerializeField] DecalProjector _decalPrefab = null;
+    [Space]
+    [SerializeField] bool _canSpawn = true;
+    [SerializeField] bool _useDecal = false;
 
-    public ParticleSystem Prefab { get => _prefab; }
-    //public GameObject DecalPrefab { get => _decalPrefab; }
-    public bool IsBlocked { get => _isBlocked; }
+    public ParticleSystem ParticlePrefab { get => _particlePrefab; }
+    public DecalProjector DecalPrefab { get => _decalPrefab; }
+    public bool CanSpawn { get => _canSpawn; }
+    public bool UseDecal { get => _useDecal; }
 }

@@ -1261,7 +1261,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1290625780132677960, guid: e0bbf7835d5e3ea43a4759dcf399d6f9, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 2973196549583890243, guid: e0bbf7835d5e3ea43a4759dcf399d6f9, type: 3}
       propertyPath: m_IsActive
@@ -1448,6 +1448,75 @@ MonoBehaviour:
   m_ShadowLayerMask: 1
   m_RenderingLayers: 1
   m_ShadowRenderingLayers: 1
+--- !u!1001 &431095079
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 2167156099162876660, guid: 9b1531dea5a191d4096030cfd906e00b, type: 3}
+      propertyPath: m_Name
+      value: BloodHit
+      objectReference: {fileID: 0}
+    - target: {fileID: 2167156099162876660, guid: 9b1531dea5a191d4096030cfd906e00b, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6585892398965780652, guid: 9b1531dea5a191d4096030cfd906e00b, type: 3}
+      propertyPath: m_Size.z
+      value: 0.1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6585892398965780652, guid: 9b1531dea5a191d4096030cfd906e00b, type: 3}
+      propertyPath: m_Offset.z
+      value: 0.05
+      objectReference: {fileID: 0}
+    - target: {fileID: 6905614738419692933, guid: 9b1531dea5a191d4096030cfd906e00b, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -3.0512
+      objectReference: {fileID: 0}
+    - target: {fileID: 6905614738419692933, guid: 9b1531dea5a191d4096030cfd906e00b, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 2.1270804
+      objectReference: {fileID: 0}
+    - target: {fileID: 6905614738419692933, guid: 9b1531dea5a191d4096030cfd906e00b, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -7.0521
+      objectReference: {fileID: 0}
+    - target: {fileID: 6905614738419692933, guid: 9b1531dea5a191d4096030cfd906e00b, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6905614738419692933, guid: 9b1531dea5a191d4096030cfd906e00b, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6905614738419692933, guid: 9b1531dea5a191d4096030cfd906e00b, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6905614738419692933, guid: 9b1531dea5a191d4096030cfd906e00b, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6905614738419692933, guid: 9b1531dea5a191d4096030cfd906e00b, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6905614738419692933, guid: 9b1531dea5a191d4096030cfd906e00b, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6905614738419692933, guid: 9b1531dea5a191d4096030cfd906e00b, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 9b1531dea5a191d4096030cfd906e00b, type: 3}
 --- !u!1 &432279365
 GameObject:
   m_ObjectHideFlags: 0
@@ -1813,8 +1882,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dd6ccff7f81f4054ea67ba8cc1176c82, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HitVfxHolder
-  _prefab: {fileID: 0}
-  _isBlocked: 1
+  _particlePrefab: {fileID: 0}
+  _decalPrefab: {fileID: 0}
+  _useDecal: 0
+  _canSpawn: 0
 --- !u!1 &529690983
 GameObject:
   m_ObjectHideFlags: 0
@@ -6563,3 +6634,4 @@ SceneRoots:
   - {fileID: 378866356}
   - {fileID: 1802656678}
   - {fileID: 7050729381524941465}
+  - {fileID: 431095079}

@@ -121,7 +121,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1150792bfdf32124bbd0a12464215314, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FPS.HitVfx
-  _projectile: {fileID: 4789089623247058025}
   _defaultVfx: {fileID: 6247187283104546242, guid: 927650eeeca980649abd2e5929786bf7, type: 3}
 --- !u!114 &-7874394082355888839
 MonoBehaviour:
@@ -138,5 +137,6 @@ MonoBehaviour:
   _decalPrefab: {fileID: 6585892398965780652, guid: 34d65ebf2a9d66c4e9cf8ad89b68897e, type: 3}
   _lifetime: 10
   _fadeDuration: 1
-  _surfaceOffset: 0.01
+  _surfaceOffset: 0.05
   _randomZRotation: {x: 0, y: 360}
+  _randomSize: {x: 0.2, y: 0.4}

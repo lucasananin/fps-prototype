@@ -1441,8 +1441,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dd6ccff7f81f4054ea67ba8cc1176c82, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HitVfxHolder
-  _prefab: {fileID: 6247187283104546242, guid: c9a7b71ed4847304782e81683f5f9d15, type: 3}
-  _isBlocked: 0
+  _particlePrefab: {fileID: 6247187283104546242, guid: c9a7b71ed4847304782e81683f5f9d15, type: 3}
+  _decalPrefab: {fileID: 6585892398965780652, guid: 9b1531dea5a191d4096030cfd906e00b, type: 3}
+  _canSpawn: 1
+  _useDecal: 0
 --- !u!1 &139157696546790130 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 8817898888258712963, guid: ce10a2a4ac53b834583e286e37c80512, type: 3}
@@ -1497,8 +1499,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dd6ccff7f81f4054ea67ba8cc1176c82, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HitVfxHolder
-  _prefab: {fileID: 6247187283104546242, guid: c9a7b71ed4847304782e81683f5f9d15, type: 3}
-  _isBlocked: 0
+  _particlePrefab: {fileID: 6247187283104546242, guid: c9a7b71ed4847304782e81683f5f9d15, type: 3}
+  _decalPrefab: {fileID: 6585892398965780652, guid: 9b1531dea5a191d4096030cfd906e00b, type: 3}
+  _canSpawn: 1
+  _useDecal: 0
 --- !u!1 &1280221277903551236 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: -1552236528443304843, guid: ce10a2a4ac53b834583e286e37c80512, type: 3}
@@ -1551,8 +1555,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dd6ccff7f81f4054ea67ba8cc1176c82, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HitVfxHolder
-  _prefab: {fileID: 6247187283104546242, guid: c9a7b71ed4847304782e81683f5f9d15, type: 3}
-  _isBlocked: 0
+  _particlePrefab: {fileID: 6247187283104546242, guid: c9a7b71ed4847304782e81683f5f9d15, type: 3}
+  _decalPrefab: {fileID: 6585892398965780652, guid: 9b1531dea5a191d4096030cfd906e00b, type: 3}
+  _canSpawn: 1
+  _useDecal: 0
 --- !u!1 &3358521634751847418 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: -3086436065929644917, guid: ce10a2a4ac53b834583e286e37c80512, type: 3}
@@ -1607,8 +1613,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dd6ccff7f81f4054ea67ba8cc1176c82, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HitVfxHolder
-  _prefab: {fileID: 6247187283104546242, guid: c9a7b71ed4847304782e81683f5f9d15, type: 3}
-  _isBlocked: 0
+  _particlePrefab: {fileID: 6247187283104546242, guid: c9a7b71ed4847304782e81683f5f9d15, type: 3}
+  _decalPrefab: {fileID: 6585892398965780652, guid: 9b1531dea5a191d4096030cfd906e00b, type: 3}
+  _canSpawn: 1
+  _useDecal: 0
 --- !u!1 &4066250598388220473 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: -4332706925441422008, guid: ce10a2a4ac53b834583e286e37c80512, type: 3}
@@ -1663,8 +1671,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dd6ccff7f81f4054ea67ba8cc1176c82, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HitVfxHolder
-  _prefab: {fileID: 6247187283104546242, guid: c9a7b71ed4847304782e81683f5f9d15, type: 3}
-  _isBlocked: 0
+  _particlePrefab: {fileID: 6247187283104546242, guid: c9a7b71ed4847304782e81683f5f9d15, type: 3}
+  _decalPrefab: {fileID: 6585892398965780652, guid: 9b1531dea5a191d4096030cfd906e00b, type: 3}
+  _canSpawn: 1
+  _useDecal: 0
 --- !u!1 &5583468188311517754 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 3948933247560734027, guid: ce10a2a4ac53b834583e286e37c80512, type: 3}
@@ -1719,8 +1729,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dd6ccff7f81f4054ea67ba8cc1176c82, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HitVfxHolder
-  _prefab: {fileID: 6247187283104546242, guid: c9a7b71ed4847304782e81683f5f9d15, type: 3}
-  _isBlocked: 0
+  _particlePrefab: {fileID: 6247187283104546242, guid: c9a7b71ed4847304782e81683f5f9d15, type: 3}
+  _decalPrefab: {fileID: 6585892398965780652, guid: 9b1531dea5a191d4096030cfd906e00b, type: 3}
+  _canSpawn: 1
+  _useDecal: 0
 --- !u!1 &5779275689882953052 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 3135921509060577837, guid: ce10a2a4ac53b834583e286e37c80512, type: 3}
@@ -1775,8 +1787,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dd6ccff7f81f4054ea67ba8cc1176c82, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HitVfxHolder
-  _prefab: {fileID: 6247187283104546242, guid: c9a7b71ed4847304782e81683f5f9d15, type: 3}
-  _isBlocked: 0
+  _particlePrefab: {fileID: 6247187283104546242, guid: c9a7b71ed4847304782e81683f5f9d15, type: 3}
+  _decalPrefab: {fileID: 6585892398965780652, guid: 9b1531dea5a191d4096030cfd906e00b, type: 3}
+  _canSpawn: 1
+  _useDecal: 0
 --- !u!1 &5903254124649950577 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: -6170625038081293824, guid: ce10a2a4ac53b834583e286e37c80512, type: 3}
@@ -1831,8 +1845,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dd6ccff7f81f4054ea67ba8cc1176c82, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HitVfxHolder
-  _prefab: {fileID: 6247187283104546242, guid: c9a7b71ed4847304782e81683f5f9d15, type: 3}
-  _isBlocked: 0
+  _particlePrefab: {fileID: 6247187283104546242, guid: c9a7b71ed4847304782e81683f5f9d15, type: 3}
+  _decalPrefab: {fileID: 6585892398965780652, guid: 9b1531dea5a191d4096030cfd906e00b, type: 3}
+  _canSpawn: 1
+  _useDecal: 0
 --- !u!4 &7062972063190732985 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 1852576806548013000, guid: ce10a2a4ac53b834583e286e37c80512, type: 3}
@@ -1890,8 +1906,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dd6ccff7f81f4054ea67ba8cc1176c82, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HitVfxHolder
-  _prefab: {fileID: 6247187283104546242, guid: c9a7b71ed4847304782e81683f5f9d15, type: 3}
-  _isBlocked: 0
+  _particlePrefab: {fileID: 6247187283104546242, guid: c9a7b71ed4847304782e81683f5f9d15, type: 3}
+  _decalPrefab: {fileID: 6585892398965780652, guid: 9b1531dea5a191d4096030cfd906e00b, type: 3}
+  _canSpawn: 1
+  _useDecal: 0
 --- !u!1 &8409377179359179131 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 1082271958561512970, guid: ce10a2a4ac53b834583e286e37c80512, type: 3}
@@ -1944,8 +1962,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dd6ccff7f81f4054ea67ba8cc1176c82, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HitVfxHolder
-  _prefab: {fileID: 6247187283104546242, guid: c9a7b71ed4847304782e81683f5f9d15, type: 3}
-  _isBlocked: 0
+  _particlePrefab: {fileID: 6247187283104546242, guid: c9a7b71ed4847304782e81683f5f9d15, type: 3}
+  _decalPrefab: {fileID: 6585892398965780652, guid: 9b1531dea5a191d4096030cfd906e00b, type: 3}
+  _canSpawn: 1
+  _useDecal: 0
 --- !u!1 &8768008310467030327 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: -9070493210130169274, guid: ce10a2a4ac53b834583e286e37c80512, type: 3}
@@ -2000,8 +2020,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dd6ccff7f81f4054ea67ba8cc1176c82, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HitVfxHolder
-  _prefab: {fileID: 6247187283104546242, guid: c9a7b71ed4847304782e81683f5f9d15, type: 3}
-  _isBlocked: 0
+  _particlePrefab: {fileID: 6247187283104546242, guid: c9a7b71ed4847304782e81683f5f9d15, type: 3}
+  _decalPrefab: {fileID: 6585892398965780652, guid: 9b1531dea5a191d4096030cfd906e00b, type: 3}
+  _canSpawn: 1
+  _useDecal: 0
 --- !u!4 &8951926928209299610 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: ce10a2a4ac53b834583e286e37c80512, type: 3}
