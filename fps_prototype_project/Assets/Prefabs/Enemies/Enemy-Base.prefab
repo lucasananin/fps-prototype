@@ -1542,7 +1542,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp-firstpass::lutilities.Damage.HealthPiece
   _health: {fileID: 4135612545934408144}
-  _damageMultiplier: 1
+  _damageMultiplier: 2
 --- !u!114 &5956124248111363954
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1555,7 +1555,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dd6ccff7f81f4054ea67ba8cc1176c82, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HitVfxHolder
-  _particlePrefab: {fileID: 6247187283104546242, guid: c9a7b71ed4847304782e81683f5f9d15, type: 3}
+  _particlePrefab: {fileID: 6247187283104546242, guid: 5d395b1eeb27cf047a5875827d82eeae, type: 3}
   _decalPrefab: {fileID: 6585892398965780652, guid: 9b1531dea5a191d4096030cfd906e00b, type: 3}
   _canSpawn: 1
   _useDecal: 0
