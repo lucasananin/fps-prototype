@@ -233,6 +233,7 @@ GameObject:
   - component: {fileID: 1796321313610224672}
   - component: {fileID: 8657066493561105228}
   - component: {fileID: 2768666822974166155}
+  - component: {fileID: 1132145034524021447}
   m_Layer: 6
   m_Name: Enemy-Base
   m_TagString: Enemy
@@ -703,6 +704,36 @@ MonoBehaviour:
   _aimOffset: {x: 0, y: -0.5, z: 0}
   _debug: 0
   _line: {fileID: 5598561535469488017}
+--- !u!114 &1132145034524021447
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2233224001961981581}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cfc3571e8278138429acb3c85e0329f1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FPS.BloodPoolVfx
+  _raycastOrigin: {fileID: 7718806324199477109}
+  _bloodPoolPrefab: {fileID: 6969870293961038720, guid: 2fd1c7e705c8aee4d81256c61f1da733, type: 3}
+  _bloodPoolSprites:
+  - {fileID: 21300000, guid: 4a807fa9c1e8c1742af134239b42f47b, type: 3}
+  - {fileID: 21300000, guid: c7be3ec1db498c043b960822eb5a4457, type: 3}
+  - {fileID: 21300000, guid: 5b6352d3d50c2cc4797ffe378911a4c3, type: 3}
+  - {fileID: 21300000, guid: 12a2b834208b78c4fb89557820e14470, type: 3}
+  - {fileID: 21300000, guid: 164be23e96a10304faf145b7cacdb4bf, type: 3}
+  _groundLayer:
+    serializedVersion: 2
+    m_Bits: 1
+  _raycastDistance: 0.5
+  _surfaceOffset: 0.01
+  _timeUntilCast: 2
+  _spawnDelay: 0.1
+  _scaleDuration: 5
+  _endScale: {x: 4, y: 4, z: 4}
+  _randomYRotation: {x: 0, y: 360}
 --- !u!1 &2706143550106808733
 GameObject:
   m_ObjectHideFlags: 0
@@ -1852,6 +1883,11 @@ MonoBehaviour:
 --- !u!4 &7062972063190732985 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 1852576806548013000, guid: ce10a2a4ac53b834583e286e37c80512, type: 3}
+  m_PrefabInstance: {fileID: 8912935244686307185}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &7718806324199477109 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8021001004253913084, guid: ce10a2a4ac53b834583e286e37c80512, type: 3}
   m_PrefabInstance: {fileID: 8912935244686307185}
   m_PrefabAsset: {fileID: 0}
 --- !u!1 &7928715302580700106 stripped
