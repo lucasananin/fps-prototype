@@ -20,7 +20,7 @@ namespace FPS
             base.OnDamageTaken(damageInfo);
             //Debug.Log($"{name} took {damageInfo.Amount} damage!", this);
 
-            if (_agent.GetVariable("OnStagger", out BlackboardVariable<OnStagger> evt))
+            if (_agent.GetVariable(AiVariableNames.ON_STAGGER_EVENT, out BlackboardVariable<OnStagger> evt))
             {
                 evt.Value.SendEventMessage();
             }
@@ -37,7 +37,7 @@ namespace FPS
             base.OnDied();
             //Debug.Log($"{name} died!", this);
 
-            if (_agent.GetVariable("OnDie", out BlackboardVariable<OnDie> evt))
+            if (_agent.GetVariable(AiVariableNames.ON_DIE_EVENT, out BlackboardVariable<OnDie> evt))
             {
                 evt.Value.SendEventMessage();
             }

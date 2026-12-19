@@ -1,6 +1,5 @@
 using Unity.Behavior;
 using UnityEngine;
-using static UnityEngine.InputSystem.OnScreen.OnScreenStick;
 
 namespace FPS
 {
@@ -13,8 +12,8 @@ namespace FPS
         [SerializeField] LayerMask obstacleMask;   // walls/props only, NOT targets
         [SerializeField] float checkInterval = 0.15f;
 
-        [Header("// BEHAVIOUR GRAPH")]
-        [SerializeField] string _targetVariableName = "EnemyTarget";
+        //[Header("// BEHAVIOUR GRAPH")]
+        //[SerializeField] string _targetVariableName = "EnemyTarget";
 
         private int myFaction = 1;
         private readonly Collider[] hits = new Collider[16];   // preallocated, no GC
@@ -104,7 +103,7 @@ namespace FPS
 
         private void SetGraphVariable()
         {
-            _graphAgent.BlackboardReference.SetVariableValue(_targetVariableName, CurrentTarget.transform);
+            _graphAgent.SetVariableValue(AiVariableNames.ENEMY_TARGET, CurrentTarget.transform);
         }
 
         internal Node.Status UpdateDetector()

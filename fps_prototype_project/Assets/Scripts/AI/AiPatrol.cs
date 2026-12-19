@@ -13,7 +13,7 @@ namespace FPS
         private void Awake()
         {
             _graphAgent = GetComponent<BehaviorGraphAgent>();
-            _graphAgent.SetVariableValue("PatrolPoints", _points);
+            _graphAgent.SetVariableValue(AiVariableNames.PATROL_POINTS_LIST, _points);
 
             int _count = _points.Count;
 
