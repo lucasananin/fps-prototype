@@ -49,7 +49,7 @@ MonoBehaviour:
     _ammoPerShot: 1
     _magazineSize: 0
     _autoFireOnFullCharge: 0
-    _burstRate: 1
+    _burstRate: 0.5
     _shotsPerBurst: 0
   _projectileStats:
     _destroyTimeRange: {x: 3, y: 3}

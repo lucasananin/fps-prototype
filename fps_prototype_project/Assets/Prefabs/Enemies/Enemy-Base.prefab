@@ -491,7 +491,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FPS.EnemyDetector
   eyes: {fileID: 3392860918963886717}
   viewDistance: 10
-  viewAngle: 100
+  viewAngle: 135
   targetMask:
     serializedVersion: 2
     m_Bits: 64

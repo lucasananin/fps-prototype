@@ -45,7 +45,7 @@ Light:
   m_Type: 2
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_Intensity: 10
-  m_Range: 2
+  m_Range: 10
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
   m_CookieSize2D: {x: 0.5, y: 0.5}
@@ -259,13 +259,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FPS.MuzzleFlashVfx
   _spriteRenderer: {fileID: 5063076188786094660}
   _light: {fileID: 6358472333704122319}
-  _duration: 0.1
+  _duration: 0.05
   _playOnStart: 0
-  _startScale: {x: 1, y: 1, z: 1}
-  _endScale: {x: 0, y: 0, z: 0}
+  _startScale: {x: 0.2, y: 0.2, z: 0.2}
+  _endScale: {x: 0.6, y: 0.6, z: 0.6}
   _scaleEase: 6
   _startAlpha: 1
-  _endAlpha: 0
+  _endAlpha: 1
   _alphaEase: 6
   _randomZRotation: {x: 0, y: 360}
   _animateLightIntensity: 1
