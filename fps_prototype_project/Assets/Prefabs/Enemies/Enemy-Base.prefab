@@ -499,7 +499,6 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 1
   checkInterval: 0.15
-  _targetVariableName: EnemyTarget
 --- !u!114 &3671635498056525247
 MonoBehaviour:
   m_ObjectHideFlags: 0
