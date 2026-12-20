@@ -762,6 +762,11 @@ MonoBehaviour:
   _startAtFullHealth: 1
   _currentHealth: 0
   _isDead: 0
+  _maxPoise: 100
+  _currentPoise: 0
+  _poiseRecoveryDelay: 3
+  _poiseRecoveryRate: 25
+  _poiseRecoveryTimer: 0
   _onDamageTaken:
     m_PersistentCalls:
       m_Calls: []
@@ -1323,7 +1328,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1290625780132677960, guid: e0bbf7835d5e3ea43a4759dcf399d6f9, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 2973196549583890243, guid: e0bbf7835d5e3ea43a4759dcf399d6f9, type: 3}
       propertyPath: m_IsActive
@@ -3679,6 +3684,11 @@ MonoBehaviour:
   _startAtFullHealth: 1
   _currentHealth: 0
   _isDead: 0
+  _maxPoise: 100
+  _currentPoise: 0
+  _poiseRecoveryDelay: 3
+  _poiseRecoveryRate: 25
+  _poiseRecoveryTimer: 0
   _onDamageTaken:
     m_PersistentCalls:
       m_Calls: []

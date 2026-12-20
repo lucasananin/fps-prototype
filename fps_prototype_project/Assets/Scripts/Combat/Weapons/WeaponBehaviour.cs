@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using UnityEngine;
 using UnityEngine.Events;
@@ -455,6 +456,11 @@ namespace FPS
         public int GetExplosiveDamage()
         {
             return _so.Stats.ExplosiveDamage;
+        }
+
+        public int GetPoiseDamage()
+        {
+            return _so.Stats.PoiseDamage;
         }
 
         public int GetLastShotDamage()

@@ -156,7 +156,8 @@ namespace lutilities.Damage
                 source: gameObject,
                 instigator: _instigator,
                 hitPoint: hitPoint,
-                hitDirection: hitDirection.normalized
+                hitDirection: hitDirection.normalized,
+                poiseDamage: _so.Stats.PoiseDamage
             );
 
             health.TakeDamage(damageInfo);

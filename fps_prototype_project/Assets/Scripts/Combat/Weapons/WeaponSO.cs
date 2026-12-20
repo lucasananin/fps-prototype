@@ -97,8 +97,9 @@ namespace FPS
         [SerializeField] TriggerType _triggerType = default;
 
         [Header("// Damage")]
-        [SerializeField, Range(0, 99)] int _damage = 1;
-        [SerializeField, Range(0, 99)] int _explosiveDamage = 1;
+        [SerializeField, Range(0, 100)] int _damage = 1;
+        [SerializeField, Range(0, 100)] int _explosiveDamage = 1;
+        [SerializeField, Range(0, 100)] int _poiseDamage = 1;
         [SerializeField] bool _useLastShotBonus = false;
         [SerializeField, Range(1, 10)] float _lastShotMultiplier = 1;
         [SerializeField] bool _useDistanceBonus = false;
@@ -146,6 +147,7 @@ namespace FPS
         public TriggerType TriggerType { get => _triggerType; }
         public int Damage { get => _damage; }
         public int ExplosiveDamage { get => _explosiveDamage; }
+        public int PoiseDamage { get => _poiseDamage; }
         public bool UseLastShotBonus { get => _useLastShotBonus; }
         public float LastShotMultiplier { get => _lastShotMultiplier; }
 

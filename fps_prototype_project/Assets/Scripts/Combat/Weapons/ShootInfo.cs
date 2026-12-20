@@ -57,5 +57,10 @@ namespace FPS
         {
             return _weaponSource.GetExplosiveDamage();
         }
+
+        public int GetPoiseDamage()
+        {
+            return _weaponSource.GetPoiseDamage();
+        }
     }
 }

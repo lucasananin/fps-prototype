@@ -465,6 +465,11 @@ MonoBehaviour:
   _startAtFullHealth: 1
   _currentHealth: 0
   _isDead: 0
+  _maxPoise: 1
+  _currentPoise: 0
+  _poiseRecoveryDelay: 3
+  _poiseRecoveryRate: 25
+  _poiseRecoveryTimer: 0
   _onDamageTaken:
     m_PersistentCalls:
       m_Calls: []

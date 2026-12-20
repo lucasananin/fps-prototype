@@ -20,15 +20,20 @@ namespace FPS
             base.OnDamageTaken(damageInfo);
             //Debug.Log($"{name} took {damageInfo.Amount} damage!", this);
 
-            if (_agent.GetVariable(AiVariableNames.ON_STAGGER_EVENT, out BlackboardVariable<OnStagger> evt))
-            {
-                evt.Value.SendEventMessage();
-            }
-
             if (_detector.CurrentTarget == null)
             {
                 var _target = damageInfo.Instigator.GetComponentInChildren<Targetable>();
                 _detector.SetCurrentTarget(_target);
+            }
+        }
+
+        protected override void OnStagger()
+        {
+            base.OnStagger();
+
+            if (_agent.GetVariable(AiVariableNames.ON_STAGGER_EVENT, out BlackboardVariable<OnStagger> evt))
+            {
+                evt.Value.SendEventMessage();
             }
         }
 

@@ -111,8 +111,9 @@ namespace FPS
 
                 var _instigator = _shootInfo.SourceEntity.gameObject;
                 var _damage = _shootInfo.GetExplosiveDamage() * GetAllyMultiplier(_healthPiece) * _damageMultiplier;
+                var _poiseDamage = _shootInfo.GetPoiseDamage();
                 var _hitDirection = (_colliderHit.transform.position - transform.position).normalized;
-                var _damageInfo = new DamageInfo(_damage, gameObject, _instigator, _closestPoint, _hitDirection);
+                var _damageInfo = new DamageInfo(_damage, gameObject, _instigator, _closestPoint, _hitDirection, _poiseDamage);
                 _healthPiece.TakeDamage(_damageInfo);
             }
 
@@ -133,7 +134,8 @@ namespace FPS
 
             var _instigator = _shootInfo.SourceEntity.gameObject;
             var _damage = _shootInfo.GetDamage(_hitDistance) * GetAllyMultiplier(_healthPiece);
-            var _damageInfo = new DamageInfo(_damage, gameObject, _instigator, _raycastHit.point, transform.forward);
+            var _poiseDamage = _shootInfo.GetPoiseDamage();
+            var _damageInfo = new DamageInfo(_damage, gameObject, _instigator, _raycastHit.point, transform.forward, _poiseDamage);
             _healthPiece.TakeDamage(_damageInfo);
         }
 
@@ -223,7 +225,7 @@ namespace FPS
         public bool HasHitSource(GameObject _gameobjectHit)
         {
             var _source = _shootInfo.SourceEntity;
-            return _gameobjectHit == _source.gameObject 
+            return _gameobjectHit == _source.gameObject
                 || _gameobjectHit.transform.IsChildOf(_source.transform);
         }
 
