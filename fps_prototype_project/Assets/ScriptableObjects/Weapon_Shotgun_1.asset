@@ -27,7 +27,7 @@ MonoBehaviour:
     _useDistanceBonus: 1
     maxBonusDistance: 5
     minDamageMultiplier: 1
-    maxDamageMultiplier: 10
+    maxDamageMultiplier: 2
     _fireRate: 0.01
     _useCharge: 0
     _chargeDuration: 1

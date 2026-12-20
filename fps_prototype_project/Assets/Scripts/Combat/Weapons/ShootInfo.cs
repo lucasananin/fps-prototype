@@ -44,11 +44,13 @@ namespace FPS
             // Outside the bonus area: no bonus
             if (_hitDistance > _stats.MaxBonusDistance) return 1;
 
-            // 0 at the edge of the bonus area, 1 at point blank
-            float t = 1f - (_hitDistance / _stats.MaxBonusDistance);
-            float _multiplier = Mathf.Lerp(_stats.MinDamageMultiplier, _stats.MaxDamageMultiplier, t);
+            return (int)_stats.MaxDamageMultiplier;
 
-            return (int)_multiplier;
+            //// 0 at the edge of the bonus area, 1 at point blank
+            //float t = 1f - (_hitDistance / _stats.MaxBonusDistance);
+            //float _multiplier = Mathf.Lerp(_stats.MinDamageMultiplier, _stats.MaxDamageMultiplier, t);
+
+            //return (int)_multiplier;
         }
 
         public int GetExplosiveDamage()
