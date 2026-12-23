@@ -260,22 +260,20 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FPS.MuzzleFlashVfx
   _spriteRenderer: {fileID: 5063076188786094660}
   _light: {fileID: 6358472333704122319}
-  _duration: 0.05
+  _duration: 0.09
+  _lightDuration: 0.1
   _playOnStart: 0
-  _startScale: {x: 0.2, y: 0.2, z: 0.2}
+  _startScale: {x: 0, y: 0, z: 0}
   _endScale: {x: 0.6, y: 0.6, z: 0.6}
   _scaleEase: 6
   _startAlpha: 1
-  _endAlpha: 1
+  _endAlpha: 0.5
   _alphaEase: 6
   _randomZRotation: {x: 0, y: 360}
   _animateLightIntensity: 1
   _startIntensity: 10
   _endIntensity: 0
   _lightIntensityEase: 6
-  _lightStartAlpha: 1
-  _lightEndAlpha: 0
-  _lightAlphaEase: 6
 --- !u!1 &2606206049452787086
 GameObject:
   m_ObjectHideFlags: 0

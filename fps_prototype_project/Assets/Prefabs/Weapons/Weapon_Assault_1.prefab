@@ -53,8 +53,12 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4250132778268203582, guid: a6bd85f5a423ca94898da1574ea24bb2, type: 3}
+      propertyPath: _randomZRotation.x
+      value: -2.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 4250132778268203582, guid: a6bd85f5a423ca94898da1574ea24bb2, type: 3}
       propertyPath: _randomZRotation.y
-      value: 0
+      value: 2.5
       objectReference: {fileID: 0}
     - target: {fileID: 5063076188786094660, guid: a6bd85f5a423ca94898da1574ea24bb2, type: 3}
       propertyPath: m_Sprite

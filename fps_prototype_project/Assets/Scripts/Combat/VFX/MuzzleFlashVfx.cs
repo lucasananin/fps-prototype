@@ -10,7 +10,8 @@ namespace FPS
         [SerializeField] private Light _light;
 
         [Header("Animation")]
-        [SerializeField] private float _duration = 0.5f;
+        [SerializeField] private float _duration = 0.05f;
+        [SerializeField] private float _lightDuration = 0.1f;
         [SerializeField] private bool _playOnStart;
 
         [Header("Scale")]
@@ -32,9 +33,9 @@ namespace FPS
         [SerializeField] private float _endIntensity = 0f;
         [SerializeField] private Ease _lightIntensityEase = Ease.OutQuad;
 
-        [SerializeField, Range(0f, 1f)] private float _lightStartAlpha = 1f;
-        [SerializeField, Range(0f, 1f)] private float _lightEndAlpha = 0f;
-        [SerializeField] private Ease _lightAlphaEase = Ease.OutQuad;
+        //[SerializeField, Range(0f, 1f)] private float _lightStartAlpha = 1f;
+        //[SerializeField, Range(0f, 1f)] private float _lightEndAlpha = 0f;
+        //[SerializeField] private Ease _lightAlphaEase = Ease.OutQuad;
 
         private WeaponBehaviour _weapon = null;
         private Sequence _sequence;
@@ -96,7 +97,7 @@ namespace FPS
                 _light.intensity = _startIntensity;
 
                 Color color = _light.color;
-                color.a = _lightStartAlpha;
+                //color.a = _lightStartAlpha;
                 _light.color = color;
             }
 
@@ -130,24 +131,24 @@ namespace FPS
                 if (_animateLightIntensity)
                 {
                     _sequence.Join(
-                        _light.DOIntensity(_endIntensity, _duration)
+                        _light.DOIntensity(_endIntensity, _lightDuration)
                             .SetEase(_lightIntensityEase)
                     );
                 }
 
-                _sequence.Join(
-                    DOTween.To(
-                        () => _light.color.a,
-                        value =>
-                        {
-                            Color color = _light.color;
-                            color.a = value;
-                            _light.color = color;
-                        },
-                        _lightEndAlpha,
-                        _duration
-                    ).SetEase(_lightAlphaEase)
-                );
+                //_sequence.Join(
+                //    DOTween.To(
+                //        () => _light.color.a,
+                //        value =>
+                //        {
+                //            Color color = _light.color;
+                //            color.a = value;
+                //            _light.color = color;
+                //        },
+                //        _lightEndAlpha,
+                //        _duration
+                //    ).SetEase(_lightAlphaEase)
+                //);
             }
 
             _sequence.OnComplete(() =>
