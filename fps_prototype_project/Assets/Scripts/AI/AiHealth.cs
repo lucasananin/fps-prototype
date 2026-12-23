@@ -1,5 +1,6 @@
 using lutilities.Damage;
 using Unity.Behavior;
+using UnityEngine.Events;
 
 namespace FPS
 {
@@ -7,12 +8,16 @@ namespace FPS
     {
         private BehaviorGraphAgent _agent = null;
         private EnemyDetector _detector = null;
+        private AiEntity _entity = null;
+
+        public static event UnityAction<AiHealth> OnAnyDead = null;
 
         protected override void Awake()
         {
             base.Awake();
             _agent = GetComponent<BehaviorGraphAgent>();
             _detector = GetComponent<EnemyDetector>();
+            _entity = GetComponent<AiEntity>();
         }
 
         protected override void OnDamageTaken(DamageInfo damageInfo)
@@ -46,6 +51,13 @@ namespace FPS
             {
                 evt.Value.SendEventMessage();
             }
+
+            OnAnyDead?.Invoke(this);
+        }
+
+        public bool CompareFaction(int _value)
+        {
+            return _entity.Faction == _value;
         }
     }
 }
