@@ -263,17 +263,15 @@ MonoBehaviour:
   _duration: 0.09
   _lightDuration: 0.1
   _playOnStart: 0
+  _ease: 1
   _startScale: {x: 0, y: 0, z: 0}
   _endScale: {x: 0.6, y: 0.6, z: 0.6}
-  _scaleEase: 6
   _startAlpha: 1
   _endAlpha: 0.5
-  _alphaEase: 6
   _randomZRotation: {x: 0, y: 360}
   _animateLightIntensity: 1
   _startIntensity: 10
   _endIntensity: 0
-  _lightIntensityEase: 6
 --- !u!1 &2606206049452787086
 GameObject:
   m_ObjectHideFlags: 0

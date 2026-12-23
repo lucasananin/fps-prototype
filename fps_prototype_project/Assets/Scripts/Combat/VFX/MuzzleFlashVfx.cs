@@ -13,16 +13,17 @@ namespace FPS
         [SerializeField] private float _duration = 0.05f;
         [SerializeField] private float _lightDuration = 0.1f;
         [SerializeField] private bool _playOnStart;
+        [SerializeField] private Ease _ease = Ease.Unset;
 
         [Header("Scale")]
         [SerializeField] private Vector3 _startScale = Vector3.one;
         [SerializeField] private Vector3 _endScale = Vector3.zero;
-        [SerializeField] private Ease _scaleEase = Ease.OutQuad;
+        //[SerializeField] private Ease _scaleEase = Ease.OutQuad;
 
         [Header("Sprite Alpha")]
         [SerializeField, Range(0f, 1f)] private float _startAlpha = 1f;
         [SerializeField, Range(0f, 1f)] private float _endAlpha = 0f;
-        [SerializeField] private Ease _alphaEase = Ease.OutQuad;
+        //[SerializeField] private Ease _alphaEase = Ease.OutQuad;
 
         [Header("Random Rotation")]
         [SerializeField] private Vector2 _randomZRotation = new(0f, 360f);
@@ -31,7 +32,7 @@ namespace FPS
         [SerializeField] private bool _animateLightIntensity = true;
         [SerializeField] private float _startIntensity = 1f;
         [SerializeField] private float _endIntensity = 0f;
-        [SerializeField] private Ease _lightIntensityEase = Ease.OutQuad;
+        //[SerializeField] private Ease _lightIntensityEase = Ease.OutQuad;
 
         //[SerializeField, Range(0f, 1f)] private float _lightStartAlpha = 1f;
         //[SerializeField, Range(0f, 1f)] private float _lightEndAlpha = 0f;
@@ -108,7 +109,7 @@ namespace FPS
                 _sequence.Join(
                     _spriteRenderer.transform
                         .DOScale(_endScale, _duration)
-                        .SetEase(_scaleEase)
+                        .SetEase(_ease)
                 );
 
                 _sequence.Join(
@@ -122,7 +123,7 @@ namespace FPS
                         },
                         _endAlpha,
                         _duration
-                    ).SetEase(_alphaEase)
+                    ).SetEase(_ease)
                 );
             }
 
@@ -132,7 +133,7 @@ namespace FPS
                 {
                     _sequence.Join(
                         _light.DOIntensity(_endIntensity, _lightDuration)
-                            .SetEase(_lightIntensityEase)
+                            .SetEase(_ease)
                     );
                 }
 
