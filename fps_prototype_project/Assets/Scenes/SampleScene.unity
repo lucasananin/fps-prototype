@@ -23,7 +23,7 @@ RenderSettings:
   m_AmbientSkyColor: {r: 0.212, g: 0.227, b: 0.259, a: 1}
   m_AmbientEquatorColor: {r: 0.114, g: 0.125, b: 0.133, a: 1}
   m_AmbientGroundColor: {r: 0.047, g: 0.043, b: 0.035, a: 1}
-  m_AmbientIntensity: 0
+  m_AmbientIntensity: 1
   m_AmbientMode: 0
   m_SubtractiveShadowColor: {r: 0.42, g: 0.478, b: 0.627, a: 1}
   m_SkyboxMaterial: {fileID: 2100000, guid: 6c8ef508fe63b1f438a01524ebf13844, type: 2}
@@ -4898,9 +4898,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9076960402a71c042bb20a9fe669a167, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FPS.PlayerFallDamage
+  _minimumFallHeight: 4
   _minimumFallVelocity: 15
   _damageMultiplier: 5
-  _maximumDamage: 100
+  _maximumDamage: 1000
 --- !u!1 &787292430
 GameObject:
   m_ObjectHideFlags: 0
