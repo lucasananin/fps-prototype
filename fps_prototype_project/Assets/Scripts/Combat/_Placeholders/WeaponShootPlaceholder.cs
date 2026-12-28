@@ -6,7 +6,7 @@ namespace FPS
 {
     public class WeaponShootPlaceholder : MonoBehaviour
     {
-        [SerializeField] WeaponBehaviour _weapon = null;
+        //[SerializeField] WeaponBehaviour _weapon = null;
         [SerializeField] GameObject _content = null;
         [SerializeField] float _duration = 0.05f;
 

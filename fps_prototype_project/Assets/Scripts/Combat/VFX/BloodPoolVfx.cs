@@ -19,7 +19,6 @@ namespace FPS
         [SerializeField] private float _surfaceOffset = 0.01f;
 
         [Header("Timing")]
-        [SerializeField] private float _timeUntilCast = 2f;
         [SerializeField] private float _spawnDelay = 0.1f;
         [SerializeField] private float _scaleDuration = 3f;
 

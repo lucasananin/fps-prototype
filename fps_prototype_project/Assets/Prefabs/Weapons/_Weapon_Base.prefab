@@ -137,7 +137,6 @@ GameObject:
   m_Component:
   - component: {fileID: 3505228080733617681}
   - component: {fileID: 2439619888282398069}
-  - component: {fileID: 4909806811914527915}
   - component: {fileID: 4647494006809500947}
   - component: {fileID: 4250132778268203582}
   m_Layer: 31
@@ -182,21 +181,6 @@ MonoBehaviour:
   _so: {fileID: 11400000, guid: 30c87dd07fe5cf9449fd235de1550b5b, type: 2}
   _muzzle: {fileID: 1114702106441349329}
   _minAimDistance: 1
---- !u!114 &4909806811914527915
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1648579665668486660}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 15d1983dd9608f64ababc89945ad54bd, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::FPS.WeaponShootListener
-  _weapon: {fileID: 2439619888282398069}
-  _content: {fileID: 2606206049452787086}
-  _duration: 0.05
 --- !u!114 &4647494006809500947
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -4429,6 +4429,7 @@ GameObject:
   - component: {fileID: 787119914}
   - component: {fileID: 787119915}
   - component: {fileID: 787119916}
+  - component: {fileID: 787119917}
   m_Layer: 6
   m_Name: Player
   m_TagString: Player
@@ -4885,6 +4886,21 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FPS.PlayerFlashlight
   _input: {fileID: 787119901}
   _light: {fileID: 1933444246}
+--- !u!114 &787119917
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 787119897}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9076960402a71c042bb20a9fe669a167, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FPS.PlayerFallDamage
+  _minimumFallVelocity: 15
+  _damageMultiplier: 5
+  _maximumDamage: 100
 --- !u!1 &787292430
 GameObject:
   m_ObjectHideFlags: 0
