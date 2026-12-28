@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.Events;
 using UnityEngine.InputSystem;
 
 namespace FPS
@@ -18,10 +19,13 @@ namespace FPS
         [SerializeField] private InputActionReference _reloadAction;
         [SerializeField] private InputActionReference _aim;
         [SerializeField] private InputActionReference _changeWeapon;
+        [SerializeField] private InputActionReference _flashlight;
 
         private ControlSchemeTracker _controlSchemeTracker = null;
         private bool _jumpPressed;
         private bool _dashPressed;
+
+        public event UnityAction OnFlashlightPerformed = null;
 
         public Vector2 Move { get; private set; }
         public Vector2 LookInput { get; private set; }
@@ -51,6 +55,7 @@ namespace FPS
             _reloadAction.action.Enable();
             _aim.action.Enable();
             _changeWeapon.action.Enable();
+            _flashlight.action.Enable();
 
             _jumpAction.action.performed += OnJumpPressed;
             _jumpAction.action.canceled += OnJumpReleased;
@@ -68,6 +73,7 @@ namespace FPS
             _reloadAction.action.Disable();
             _aim.action.Disable();
             _changeWeapon.action.Disable();
+            _flashlight.action.Disable();
 
             _jumpAction.action.performed -= OnJumpPressed;
             _jumpAction.action.canceled -= OnJumpReleased;
@@ -89,6 +95,11 @@ namespace FPS
             Move = _moveAction.action.ReadValue<Vector2>();
             SprintHeld = _sprintAction.action.IsPressed();
             CrouchHeld = _crouchAction.action.IsPressed();
+
+            if (_flashlight.action.WasPerformedThisFrame())
+            {
+                OnFlashlightPerformed?.Invoke();
+            }
         }
 
         public bool ConsumeJumpPressed()
