@@ -98,16 +98,21 @@ namespace FPS
                 if (_mainHealth != null) _healthsExploded.Add(_mainHealth);
 
                 float _damageMultiplier = 1f;
+                float _halfValue = 0.5f;
 
                 // 1. Far away: beyond half the radius -> half damage
                 Vector3 _closestPoint = _colliderHit.ClosestPoint(_point);
                 float _distance = Vector3.Distance(_point, _closestPoint);
                 if (_distance > _halfRadius)
-                    _damageMultiplier *= 0.5f;
+                    _damageMultiplier *= _halfValue;
 
                 // 2. Obstacle between -> half damage
                 if (HasObstacleBetween(_point, _colliderHit.transform.position))
-                    _damageMultiplier *= 0.5f;
+                    _damageMultiplier *= _halfValue;
+
+                // 2. Hit himself -> half damage
+                if (HasHitSource(_shootInfo.SourceEntity.gameObject))
+                    _damageMultiplier *= _halfValue;
 
                 var _instigator = _shootInfo.SourceEntity.gameObject;
                 var _damage = _shootInfo.GetExplosiveDamage() * GetAllyMultiplier(_healthPiece) * _damageMultiplier;
