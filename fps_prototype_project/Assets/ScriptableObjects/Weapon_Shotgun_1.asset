@@ -22,6 +22,7 @@ MonoBehaviour:
     _triggerType: 0
     _damage: 1
     _explosiveDamage: 10
+    _poiseDamage: 1
     _useLastShotBonus: 0
     _lastShotMultiplier: 5
     _useDistanceBonus: 1
@@ -38,7 +39,7 @@ MonoBehaviour:
     _overheatDuration: 2
     _overheatDecreaseMultiplier: 2
     _spreadMode: 0
-    _baseSpreadAngle: 10
+    _baseSpreadAngle: 8
     _spreadIncreasePerShot: 0
     _maxAdditionalSpread: 0
     _precisionRecoveryDelay: 0.12
