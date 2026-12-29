@@ -8,14 +8,14 @@ namespace lutilities.CameraShake
     {
         [SerializeField] bool _randomizeVelocity = true;
 
-        private CinemachineImpulseSource _impulseSource;
+        protected CinemachineImpulseSource _impulseSource;
 
         private void OnValidate()
         {
             _impulseSource = GetComponent<CinemachineImpulseSource>();
         }
 
-        private void Awake()
+        protected virtual void Awake()
         {
             if (_impulseSource == null)
                 _impulseSource = GetComponent<CinemachineImpulseSource>();
