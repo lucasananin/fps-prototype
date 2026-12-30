@@ -732,7 +732,6 @@ MonoBehaviour:
     m_Bits: 1
   _raycastDistance: 0.5
   _surfaceOffset: 0.01
-  _timeUntilCast: 2
   _spawnDelay: 0.1
   _scaleDuration: 5
   _endScale: {x: 4, y: 4, z: 4}
