@@ -48,6 +48,7 @@ namespace FPS
 
         public WeaponSO SO { get => _so; }
         public Transform Muzzle { get => _muzzle; }
+        public AbstractEntity SourceEntity { get => _entitySource; }
         public float ChargingTime { get => _so.Stats.ChargeDuration; }
 
         protected virtual void Awake()

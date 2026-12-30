@@ -110,5 +110,10 @@ namespace FPS
         {
             return CurrentTarget ? Node.Status.Success : Node.Status.Failure;
         }
+
+        internal bool HasTarget()
+        {
+            return CurrentTarget != null;
+        }
     }
 }

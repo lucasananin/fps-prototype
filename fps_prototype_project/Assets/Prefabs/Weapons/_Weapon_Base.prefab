@@ -139,6 +139,7 @@ GameObject:
   - component: {fileID: 2439619888282398069}
   - component: {fileID: 4647494006809500947}
   - component: {fileID: 4250132778268203582}
+  - component: {fileID: 8823362637274601763}
   m_Layer: 31
   m_Name: _Weapon_Base
   m_TagString: Untagged
@@ -256,6 +257,22 @@ MonoBehaviour:
   _animateLightIntensity: 1
   _startIntensity: 10
   _endIntensity: 0
+--- !u!114 &8823362637274601763
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1648579665668486660}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9e38db9156581084aa3094be38deb2c2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FPS.NoiseOnShoot
+  _source: {fileID: 0}
+  _entity: {fileID: 0}
+  _radius: 10
+  _weapon: {fileID: 2439619888282398069}
 --- !u!1 &2606206049452787086
 GameObject:
   m_ObjectHideFlags: 0

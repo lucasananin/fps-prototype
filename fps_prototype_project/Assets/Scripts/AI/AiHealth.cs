@@ -25,7 +25,7 @@ namespace FPS
             base.OnDamageTaken(damageInfo);
             //Debug.Log($"{name} took {damageInfo.Amount} damage!", this);
 
-            if (_detector.CurrentTarget == null)
+            if (!_detector.HasTarget())
             {
                 var _target = damageInfo.Instigator.GetComponentInChildren<Targetable>();
                 _detector.SetCurrentTarget(_target);

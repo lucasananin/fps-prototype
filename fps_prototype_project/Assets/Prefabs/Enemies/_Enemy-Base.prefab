@@ -234,8 +234,9 @@ GameObject:
   - component: {fileID: 8657066493561105228}
   - component: {fileID: 2768666822974166155}
   - component: {fileID: 1132145034524021447}
+  - component: {fileID: -1591486548931239317}
   m_Layer: 6
-  m_Name: Enemy-Base
+  m_Name: _Enemy-Base
   m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -736,6 +737,28 @@ MonoBehaviour:
   _scaleDuration: 5
   _endScale: {x: 4, y: 4, z: 4}
   _randomYRotation: {x: 0, y: 360}
+--- !u!114 &-1591486548931239317
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2233224001961981581}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1e186791562f6a94aa5dcb97d8b175f2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FPS.AIHearing
+  _hearingSensitivity: 1
+  _minimumAudibility: 0.1
+  _checkObstructions: 1
+  _obstructionMask:
+    serializedVersion: 2
+    m_Bits: 1
+  _obstructionAttenuation: 0.5
+  _onNoiseHeard:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!1 &2706143550106808733
 GameObject:
   m_ObjectHideFlags: 0
