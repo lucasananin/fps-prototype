@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: ce949fcb3219aa94f936a9b025ae0426
+guid: 187ddc5fcb51e0245adb29153e578b00
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 1579530021125658921
-    second: Damage Direction Indicator_0
+      213: -1216781593833039287
+    second: Damage Direction Indicator 2_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -51,7 +51,7 @@ TextureImporter:
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 256
+  spritePixelsToUnits: 1024
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -102,13 +102,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Damage Direction Indicator_0
+      name: Damage Direction Indicator 2_0
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 256
-        height: 128
+        width: 1024
+        height: 512
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -117,8 +117,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 929924d7f2e9be510800000000000000
-      internalID: 1579530021125658921
+      spriteID: 94a1952569f1d1fe0800000000000000
+      internalID: -1216781593833039287
       vertices: []
       indices: 
       edges: []

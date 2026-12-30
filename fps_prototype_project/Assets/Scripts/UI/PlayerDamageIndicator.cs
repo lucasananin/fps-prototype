@@ -39,6 +39,8 @@ namespace FPS
 
         private void Show(AbstractHealth health, DamageInfo info)
         {
+            if (info.Instigator == null) return;
+
             ShowDamageIndicator(info.Instigator.transform.position);
         }
 

@@ -28,7 +28,8 @@ namespace FPS
 
         private void Play(AbstractHealth health, DamageInfo info)
         {
-            _impulseSource.DefaultVelocity = info.HitDirection;
+            var velocity = info.HitDirection == Vector3.zero ? Vector3.up : info.HitDirection;
+            _impulseSource.DefaultVelocity = velocity;
             _impulseSource.GenerateImpulseWithForce(_force);
         }
     }
