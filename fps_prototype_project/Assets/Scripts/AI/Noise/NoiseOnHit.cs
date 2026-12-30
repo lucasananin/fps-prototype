@@ -17,6 +17,11 @@ namespace FPS
             _projectile.OnRaycastHit += EmitNoise;
         }
 
+        private void OnDisable()
+        {
+            _projectile.OnRaycastHit -= EmitNoise;
+        }
+
         private void EmitNoise(RaycastHit hit)
         {
             if (_source == null)

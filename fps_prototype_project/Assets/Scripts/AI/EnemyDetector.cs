@@ -1,5 +1,6 @@
 using Unity.Behavior;
 using UnityEngine;
+using UnityEngine.Events;
 
 namespace FPS
 {
@@ -21,6 +22,8 @@ namespace FPS
         private BehaviorGraphAgent _graphAgent = null;
 
         public Targetable CurrentTarget { get; private set; }
+
+        public event UnityAction<Targetable> OnDetect = null;
 
         private void Awake()
         {
@@ -46,9 +49,8 @@ namespace FPS
             if (CurrentTarget != null)
             {
                 SetCurrentTarget(CurrentTarget);
+                OnDetect?.Invoke(CurrentTarget);
             }
-
-            //Debug.Log($"{CurrentTarget}");
         }
 
         Targetable FindBestTarget()

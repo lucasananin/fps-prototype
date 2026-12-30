@@ -235,6 +235,7 @@ GameObject:
   - component: {fileID: 2768666822974166155}
   - component: {fileID: 1132145034524021447}
   - component: {fileID: -1591486548931239317}
+  - component: {fileID: -8196305293432226111}
   m_Layer: 6
   m_Name: _Enemy-Base
   m_TagString: Enemy
@@ -759,6 +760,21 @@ MonoBehaviour:
   _onNoiseHeard:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &-8196305293432226111
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2233224001961981581}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b89545ff5fcf0d94b9348b9df8606773, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FPS.NoiseOnDetect
+  _source: {fileID: 0}
+  _radius: 10
+  _detector: {fileID: 8357085524244114507}
 --- !u!1 &2706143550106808733
 GameObject:
   m_ObjectHideFlags: 0
