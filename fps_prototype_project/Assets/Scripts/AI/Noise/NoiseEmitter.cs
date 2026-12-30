@@ -7,9 +7,9 @@ namespace FPS
         [SerializeField] protected GameObject _source = null;
         [SerializeField] protected float _radius = 10f;
 
-        public virtual void EmitNoise()
+        public virtual void EmitNoise(Vector3 position)
         {
-            NoiseSystem.EmitNoise(_source.transform.position, _radius, _source);
+            NoiseSystem.EmitNoise(position, _radius, _source);
         }
     }
 }

@@ -22,14 +22,14 @@ namespace FPS
             _weapon.OnShoot -= EmitNoise;
         }
 
-        public override void EmitNoise()
+        public void EmitNoise()
         {
             if (_source == null)
             {
                 _source = _weapon.SourceEntity.gameObject;
             }
 
-            base.EmitNoise();
+            base.EmitNoise(_source.transform.position);
         }
     }
 }

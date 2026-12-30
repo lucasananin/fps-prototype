@@ -234,6 +234,11 @@ namespace FPS
                 || _gameobjectHit.transform.IsChildOf(_source.transform);
         }
 
+        public AbstractEntity GetSource()
+        {
+            return _shootInfo.SourceEntity;
+        }
+
         //public bool HasDamageableTag(GameObject _gameObjectHit)
         //{
         //    return GeneralMethods.HasAvailableTag(_gameObjectHit, _tagsList);

@@ -14,6 +14,7 @@ GameObject:
   - component: {fileID: 8967048097756396531}
   - component: {fileID: -5598941562624617484}
   - component: {fileID: -7874394082355888839}
+  - component: {fileID: -1135057871690472366}
   m_Layer: 0
   m_Name: Hitscan_Base
   m_TagString: Untagged
@@ -140,3 +141,18 @@ MonoBehaviour:
   _surfaceOffset: 0.05
   _randomZRotation: {x: 0, y: 360}
   _randomSize: {x: 0.3, y: 0.6}
+--- !u!114 &-1135057871690472366
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8658762403338029607}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6e00ab1e3c624e9439d9eda5446717b5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FPS.NoiseOnHit
+  _source: {fileID: 0}
+  _radius: 10
+  _projectile: {fileID: 4789089623247058025}
