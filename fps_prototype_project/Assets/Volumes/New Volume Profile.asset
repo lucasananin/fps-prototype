@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 97c23e3b12dc18c42a140437e53d3951, type: 3}
   m_Name: Tonemapping
   m_EditorClassIdentifier: Unity.RenderPipelines.Universal.Runtime::UnityEngine.Rendering.Universal.Tonemapping
-  active: 0
+  active: 1
   mode:
     m_OverrideState: 1
     m_Value: 3
@@ -73,7 +73,7 @@ MonoBehaviour:
     m_Value: 0
   saturation:
     m_OverrideState: 1
-    m_Value: 100
+    m_Value: -100
 --- !u!114 &-5953921800253569061
 MonoBehaviour:
   m_ObjectHideFlags: 3
@@ -135,14 +135,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: Unity.RenderPipelines.Universal.Runtime::UnityEngine.Rendering.Universal.ScreenSpaceAmbientOcclusionVolumeOverride
   active: 1
   m_Mode:
-    m_OverrideState: 0
+    m_OverrideState: 1
     m_Value: 1
   m_Quality:
     m_OverrideState: 0
     m_Value: 1
   m_Intensity:
-    m_OverrideState: 0
-    m_Value: 0.4
+    m_OverrideState: 1
+    m_Value: 1
   m_Radius:
     m_OverrideState: 0
     m_Value: 0.3
@@ -165,7 +165,7 @@ MonoBehaviour:
     m_OverrideState: 0
     m_Value: 2
   m_Method:
-    m_OverrideState: 0
+    m_OverrideState: 1
     m_Value: 1
   m_DepthSource:
     m_OverrideState: 0
@@ -458,8 +458,8 @@ MonoBehaviour:
     m_OverrideState: 1
     m_Value: 0
   intensity:
-    m_OverrideState: 0
-    m_Value: 0
+    m_OverrideState: 1
+    m_Value: 1
   response:
     m_OverrideState: 0
     m_Value: 0.8
