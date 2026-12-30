@@ -406,6 +406,31 @@ MonoBehaviour:
   cropToFit:
     m_OverrideState: 1
     m_Value: 1
+--- !u!114 &-4018676304239850456
+MonoBehaviour:
+  m_ObjectHideFlags: 3
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 093ccc91355d4624091974b505c29ea6, type: 3}
+  m_Name: ColorDepthVolume
+  m_EditorClassIdentifier: Assembly-CSharp-firstpass::ColorDepthVolume
+  active: 1
+  redBits:
+    m_OverrideState: 1
+    m_Value: 8
+  greenBits:
+    m_OverrideState: 1
+    m_Value: 8
+  blueBits:
+    m_OverrideState: 1
+    m_Value: 8
+  dither:
+    m_OverrideState: 1
+    m_Value: 0
 --- !u!114 &-1410297666881709256
 MonoBehaviour:
   m_ObjectHideFlags: 3
@@ -658,6 +683,7 @@ MonoBehaviour:
   - {fileID: -5820659098311736722}
   - {fileID: 2224814229902458566}
   - {fileID: -8221628138973153776}
+  - {fileID: -4018676304239850456}
 --- !u!114 &853819529557874667
 MonoBehaviour:
   m_ObjectHideFlags: 3

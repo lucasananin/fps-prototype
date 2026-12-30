@@ -77,7 +77,8 @@ MonoBehaviour:
   - {fileID: -6155244812207551846}
   - {fileID: -3010934145987786302}
   - {fileID: -4241119438473196550}
-  m_RendererFeatureMap: ad6b866f10d7b46c9a8acd86742d94aac2c94dca580337d6fa0bcd53578424c5l
+  - {fileID: 1368366076508151668}
+  m_RendererFeatureMap: ad6b866f10d7b46c9a8acd86742d94aac2c94dca580337d6fa0bcd53578424c5749ff658b269fd12l
   xrSystemData: {fileID: 0}
   postProcessData: {fileID: 11400000, guid: 41439944d30ece34e96484bdb6645b55, type: 2}
   m_AssetVersion: 3
@@ -109,6 +110,20 @@ MonoBehaviour:
   m_AccurateGbufferNormals: 0
   m_IntermediateTextureMode: 0
   m_TileOnlyMode: 0
+--- !u!114 &1368366076508151668
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6a1d723750d89804a83e31ab624c35ce, type: 3}
+  m_Name: ColorDepthFeature
+  m_EditorClassIdentifier: Assembly-CSharp-firstpass::ColorDepthFeature
+  m_Active: 1
+  shader: {fileID: 4800000, guid: 04d1836a315454849bf35e12656aa95f, type: 3}
 --- !u!114 &7833122117494664109
 MonoBehaviour:
   m_ObjectHideFlags: 1
