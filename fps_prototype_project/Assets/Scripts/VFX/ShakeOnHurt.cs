@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace FPS
 {
-    public class DamagedCamShaker : CameraShake
+    public class ShakeOnHurt : CameraShake
     {
         [SerializeField] float _force = 0.01f;
 
@@ -28,8 +28,6 @@ namespace FPS
 
         private void Play(AbstractHealth health, DamageInfo info)
         {
-            var velocity = info.HitDirection == Vector3.zero ? Vector3.up : info.HitDirection;
-            _impulseSource.DefaultVelocity = velocity;
             _impulseSource.GenerateImpulseWithForce(_force);
         }
     }

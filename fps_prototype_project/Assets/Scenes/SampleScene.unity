@@ -1825,7 +1825,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1290625780132677960, guid: e0bbf7835d5e3ea43a4759dcf399d6f9, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 2973196549583890243, guid: e0bbf7835d5e3ea43a4759dcf399d6f9, type: 3}
       propertyPath: m_IsActive
@@ -4529,8 +4529,8 @@ MonoBehaviour:
   _aimZoom: {fileID: 787119913}
   _mouseSensitivity: 0.1
   _gamepadSensitivity: 150
-  _minPitch: -75
-  _maxPitch: 75
+  _minPitch: -80
+  _maxPitch: 80
   _recoilRecoveryDelay: 0
   _recoilRecoverySpeed: 1
   _recoilRecoveryCurve:
@@ -6902,7 +6902,7 @@ MonoBehaviour:
   m_FillClockwise: 1
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
-  m_PixelsPerUnitMultiplier: 0.25
+  m_PixelsPerUnitMultiplier: 0.1
 --- !u!222 &1235704905
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -7671,7 +7671,7 @@ GameObject:
   - component: {fileID: 1313537417}
   - component: {fileID: 1313537416}
   m_Layer: 6
-  m_Name: DamagedCamShaker
+  m_Name: CamShakeOnHurt
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
