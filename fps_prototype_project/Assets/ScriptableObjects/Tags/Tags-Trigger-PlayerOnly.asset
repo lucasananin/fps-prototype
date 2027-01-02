@@ -13,4 +13,4 @@ MonoBehaviour:
   m_Name: Tags-Trigger-PlayerOnly
   m_EditorClassIdentifier: Assembly-CSharp-firstpass::lutilities.TagCollections.TagCollection
   _tags:
-  - _value: Player
+  - _value: Untagged

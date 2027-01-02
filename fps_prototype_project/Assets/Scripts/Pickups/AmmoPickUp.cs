@@ -2,7 +2,7 @@ using UnityEngine;
 
 namespace FPS
 {
-    public class AmmoPickUp : AbstractTrigger
+    public class AmmoPickUp : BasePickup
     {
         [Header("// AMMO - PROPERTIES")]
         [SerializeField] AmmoSO _so = null;
@@ -15,6 +15,10 @@ namespace FPS
             if (other.TryGetComponent(out AmmoHandler handler))
             {
                 handler.RestoreAmmo(_so, _amount);
+
+                var textValue = $"{ConvertPercentToValue(_so.MaxAmount, _amount)} {_so.DisplayName} ammo";
+                var info = new PickupInfo(textValue, _color);
+                RaiseEvent(info);
             }
         }
     }

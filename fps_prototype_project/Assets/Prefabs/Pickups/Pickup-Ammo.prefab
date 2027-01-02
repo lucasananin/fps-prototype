@@ -178,6 +178,7 @@ MonoBehaviour:
   _onTriggerEnter:
     m_PersistentCalls:
       m_Calls: []
+  _color: {r: 1, g: 1, b: 1, a: 0.101960786}
   _so: {fileID: 11400000, guid: 1ab1f6580a9f376408bfb1cc3170c25a, type: 2}
   _amount: 10
 --- !u!1 &7822400890739381718
