@@ -21,7 +21,7 @@ namespace FPS
         private void Awake()
         {
             CreateModels();
-            RestoreAllAmmoModels(_initialAmmoPercentage * 10);
+            RestoreAllAmmo(_initialAmmoPercentage * 10);
         }
 
         public void CreateModels()
@@ -35,22 +35,22 @@ namespace FPS
             }
         }
 
-        public void RestoreAllAmmoModelsToMax()
+        public void RestoreAllAmmoToMax()
         {
-            RestoreAllAmmoModels(999);
+            RestoreAllAmmo(999);
         }
 
-        public void RestoreAllAmmoModels(int _percentage)
+        public void RestoreAllAmmo(int _percentage)
         {
             int _count = _models.Count;
 
             for (int i = 0; i < _count; i++)
             {
-                RestoreAmmoModel(_models[i].So, _percentage);
+                RestoreAmmo(_models[i].So, _percentage);
             }
         }
 
-        public void RestoreAmmoModel(AmmoSO _ammoType, int _percentage)
+        public void RestoreAmmo(AmmoSO _ammoType, int _percentage)
         {
             int _count = _models.Count;
 

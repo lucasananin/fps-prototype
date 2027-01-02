@@ -37,9 +37,9 @@ namespace FPS
 
             _onTriggerEnter?.Invoke();
             OnTriggerEnterEvent?.Invoke();
-            OnTriggerEnter_();
+            OnTriggerEnter_(other);
         }
 
-        public virtual void OnTriggerEnter_() { }
+        public virtual void OnTriggerEnter_(Collider other) { }
     }
 }
